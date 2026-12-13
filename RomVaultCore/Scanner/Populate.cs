@@ -59,7 +59,7 @@ namespace RomVaultCore.Scanner
             }
             else
             {
-                thWrk.Report(new bgwShowError(filename, CompressUtils.ZipErrorMessageText(zr)));
+                thWrk.Report(new bgwShowError(filename, CoreText.ArchiveError(zr)));
                 dbDir.GotStatus = GotStatus.Corrupt;
             }
             return null;

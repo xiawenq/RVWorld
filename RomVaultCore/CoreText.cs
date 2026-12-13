@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Resources;
+using Compress;
 
 namespace RomVaultCore
 {
@@ -23,6 +24,13 @@ namespace RomVaultCore
         public static string Format(string key, params object[] values)
         {
             return string.Format(CultureInfo.CurrentCulture, Get(key), values);
+        }
+
+        public static string ArchiveError(ZipReturn result)
+        {
+            if (result == ZipReturn.ZipGood)
+                return "";
+            return Resources.GetString("ArchiveError_" + result, UICulture) ?? CompressUtils.ZipErrorMessageText(result);
         }
     }
 }

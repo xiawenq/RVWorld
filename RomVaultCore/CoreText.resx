@@ -46,4 +46,35 @@
   <data name="FindFixesRequired" xml:space="preserve"><value>You Need to Find Fixes before Fixing.</value></data>
   <data name="FindFixesInvalidStatus" xml:space="preserve"><value>You Need to Find Fixes before Fixing. (Incorrect File Status's found for fixing.)</value></data>
   <data name="PrimaryToSortMissing" xml:space="preserve"><value>Your Primary ToSort directory could not be found.</value></data>
+  <data name="ArchiveError_ZipFileLocked" xml:space="preserve"><value>ZipFileLocked</value></data>
+  <data name="ArchiveError_ZipFileCountError" xml:space="preserve"><value>The number of file in the Zip does not mach the number of files in the Zips Central Directory</value></data>
+  <data name="ArchiveError_ZipSignatureError" xml:space="preserve"><value>An unknown Signature Block was found in the Zip</value></data>
+  <data name="ArchiveError_ZipExtraDataOnEndOfZip" xml:space="preserve"><value>Extra Data was found on the end of the Zip</value></data>
+  <data name="ArchiveError_ZipUnsupportedCompression" xml:space="preserve"><value>An unsupported Compression method was found in the Zip, if you re-compress this zip it will be usable</value></data>
+  <data name="ArchiveError_ZipLocalFileHeaderError" xml:space="preserve"><value>Error reading a zipped file header information</value></data>
+  <data name="ArchiveError_ZipCentralDirError" xml:space="preserve"><value>There is an error in the Zip Central Directory</value></data>
+  <data name="ArchiveError_ZipEndOfCentralDirectoryError" xml:space="preserve"><value>ZipEndOfCentralDirectoryError</value></data>
+  <data name="ArchiveError_Zip64EndOfCentralDirError" xml:space="preserve"><value>Zip64EndOfCentralDirError</value></data>
+  <data name="ArchiveError_Zip64EndOfCentralDirectoryLocatorError" xml:space="preserve"><value>Zip64EndOfCentralDirectoryLocatorError</value></data>
+  <data name="ArchiveError_ZipReadingFromOutputFile" xml:space="preserve"><value>Trying to write to a Zip file open for output only</value></data>
+  <data name="ArchiveError_ZipWritingToInputFile" xml:space="preserve"><value>Trying to read from a Zip file open for input only</value></data>
+  <data name="ArchiveError_ZipErrorGettingDataStream" xml:space="preserve"><value>Error creating Data Stream</value></data>
+  <data name="ArchiveError_ZipCRCDecodeError" xml:space="preserve"><value>CRC error</value></data>
+  <data name="ArchiveError_ZipDecodeError" xml:space="preserve"><value>Error unzipping a file</value></data>
+  <data name="ArchiveError_ZipFileNameToLong" xml:space="preserve"><value>ZipFileNameToLong</value></data>
+  <data name="ArchiveError_ZipFileAlreadyOpen" xml:space="preserve"><value>ZipFileAlreadyOpen</value></data>
+  <data name="ArchiveError_ZipCannotFastOpen" xml:space="preserve"><value>ZipCannotFastOpen</value></data>
+  <data name="ArchiveError_ZipErrorOpeningFile" xml:space="preserve"><value>ZipErrorOpeningFile</value></data>
+  <data name="ArchiveError_ZipErrorFileNotFound" xml:space="preserve"><value>ZipErrorFileNotFound</value></data>
+  <data name="ArchiveError_ZipErrorReadingFile" xml:space="preserve"><value>ZipErrorReadingFile</value></data>
+  <data name="ArchiveError_ZipErrorTimeStamp" xml:space="preserve"><value>ZipErrorTimeStamp</value></data>
+  <data name="ArchiveError_ZipErrorRollBackFile" xml:space="preserve"><value>ZipErrorRollBackFile</value></data>
+  <data name="ArchiveError_ZipTryingToAccessADirectory" xml:space="preserve"><value>ZipTryingToAccessADirectory</value></data>
+  <data name="ArchiveError_ZipErrorWritingToOutputStream" xml:space="preserve"><value>ZipErrorWritingToOutputStream</value></data>
+  <data name="ArchiveError_ZipTrrntzipIncorrectCompressionUsed" xml:space="preserve"><value>ZipTrrntzipIncorrectCompressionUsed</value></data>
+  <data name="ArchiveError_ZipTrrntzipIncorrectFileOrder" xml:space="preserve"><value>ZipTrrntzipIncorrectFileOrder</value></data>
+  <data name="ArchiveError_ZipTrrntzipIncorrectDirectoryAddedToZip" xml:space="preserve"><value>ZipTrrntzipIncorrectDirectoryAddedToZip</value></data>
+  <data name="ArchiveError_ZipTrrntZipIncorrectDataStream" xml:space="preserve"><value>ZipTrrntZipIncorrectDataStream</value></data>
+  <data name="ArchiveError_ZipTrrntZipIncorrectDirectorySeparator" xml:space="preserve"><value>ZipTrrntZipIncorrectDirectorySeparator</value></data>
+  <data name="ArchiveError_ZipUntested" xml:space="preserve"><value>ZipUntested</value></data>
 </root>

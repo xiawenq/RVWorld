@@ -46,4 +46,35 @@
   <data name="FindFixesRequired" xml:space="preserve"><value>修复前请先查找修复方案。</value></data>
   <data name="FindFixesInvalidStatus" xml:space="preserve"><value>修复前请先查找修复方案。（文件状态不适合修复。）</value></data>
   <data name="PrimaryToSortMissing" xml:space="preserve"><value>找不到主待整理目录。</value></data>
+  <data name="ArchiveError_ZipFileLocked" xml:space="preserve"><value>压缩包已被占用。</value></data>
+  <data name="ArchiveError_ZipFileCountError" xml:space="preserve"><value>压缩包文件数与中央目录中的数量不一致。</value></data>
+  <data name="ArchiveError_ZipSignatureError" xml:space="preserve"><value>压缩包中发现未知或无效的标识。</value></data>
+  <data name="ArchiveError_ZipExtraDataOnEndOfZip" xml:space="preserve"><value>压缩包末尾存在额外数据。</value></data>
+  <data name="ArchiveError_ZipUnsupportedCompression" xml:space="preserve"><value>压缩包使用了不支持的压缩方法；重新压缩后可能可以使用。</value></data>
+  <data name="ArchiveError_ZipLocalFileHeaderError" xml:space="preserve"><value>读取压缩包成员的文件头失败。</value></data>
+  <data name="ArchiveError_ZipCentralDirError" xml:space="preserve"><value>压缩包中央目录有误。</value></data>
+  <data name="ArchiveError_ZipEndOfCentralDirectoryError" xml:space="preserve"><value>读取压缩包中央目录结束记录失败。</value></data>
+  <data name="ArchiveError_Zip64EndOfCentralDirError" xml:space="preserve"><value>读取 ZIP64 中央目录结束记录失败。</value></data>
+  <data name="ArchiveError_Zip64EndOfCentralDirectoryLocatorError" xml:space="preserve"><value>读取 ZIP64 中央目录定位记录失败。</value></data>
+  <data name="ArchiveError_ZipReadingFromOutputFile" xml:space="preserve"><value>无法读取仅用于输出的压缩包。</value></data>
+  <data name="ArchiveError_ZipWritingToInputFile" xml:space="preserve"><value>无法写入仅用于输入的压缩包。</value></data>
+  <data name="ArchiveError_ZipErrorGettingDataStream" xml:space="preserve"><value>创建数据流失败。</value></data>
+  <data name="ArchiveError_ZipCRCDecodeError" xml:space="preserve"><value>CRC 校验错误。</value></data>
+  <data name="ArchiveError_ZipDecodeError" xml:space="preserve"><value>解压文件时出错。</value></data>
+  <data name="ArchiveError_ZipFileNameToLong" xml:space="preserve"><value>压缩包成员名称过长。</value></data>
+  <data name="ArchiveError_ZipFileAlreadyOpen" xml:space="preserve"><value>压缩包已打开。</value></data>
+  <data name="ArchiveError_ZipCannotFastOpen" xml:space="preserve"><value>无法快速打开压缩包。</value></data>
+  <data name="ArchiveError_ZipErrorOpeningFile" xml:space="preserve"><value>打开压缩包失败。</value></data>
+  <data name="ArchiveError_ZipErrorFileNotFound" xml:space="preserve"><value>找不到压缩包。</value></data>
+  <data name="ArchiveError_ZipErrorReadingFile" xml:space="preserve"><value>读取压缩包失败。</value></data>
+  <data name="ArchiveError_ZipErrorTimeStamp" xml:space="preserve"><value>压缩包的时间戳发生变化。</value></data>
+  <data name="ArchiveError_ZipErrorRollBackFile" xml:space="preserve"><value>回退压缩包失败。</value></data>
+  <data name="ArchiveError_ZipTryingToAccessADirectory" xml:space="preserve"><value>无法将目录作为文件读取。</value></data>
+  <data name="ArchiveError_ZipErrorWritingToOutputStream" xml:space="preserve"><value>写入输出流失败。</value></data>
+  <data name="ArchiveError_ZipTrrntzipIncorrectCompressionUsed" xml:space="preserve"><value>TorrentZip 使用了不正确的压缩方式。</value></data>
+  <data name="ArchiveError_ZipTrrntzipIncorrectFileOrder" xml:space="preserve"><value>TorrentZip 的文件顺序不正确。</value></data>
+  <data name="ArchiveError_ZipTrrntzipIncorrectDirectoryAddedToZip" xml:space="preserve"><value>TorrentZip 中包含不应添加的目录。</value></data>
+  <data name="ArchiveError_ZipTrrntZipIncorrectDataStream" xml:space="preserve"><value>TorrentZip 的数据流不正确。</value></data>
+  <data name="ArchiveError_ZipTrrntZipIncorrectDirectorySeparator" xml:space="preserve"><value>TorrentZip 的目录分隔符不正确。</value></data>
+  <data name="ArchiveError_ZipUntested" xml:space="preserve"><value>压缩包尚未验证。</value></data>
 </root>

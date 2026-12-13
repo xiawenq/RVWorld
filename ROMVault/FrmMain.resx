@@ -1843,4 +1843,10 @@
   <data name="ProgressDat" xml:space="preserve"><value>Scanning Dats</value></data>
   <data name="ProgressDirs" xml:space="preserve"><value>Scanning Dirs</value></data>
   <data name="ProgressFindFixes" xml:space="preserve"><value>Finding Fixes</value></data>
+  <data name="PrimaryFileOnly" xml:space="preserve"><value>Primary Directory Cannot be File Only.</value></data>
+  <data name="CacheFileOnly" xml:space="preserve"><value>Cache Directory Cannot be File Only.</value></data>
+  <data name="FixDatMissingOnly" xml:space="preserve"><value>Please select fixdat files destination. NOTE: reports will include Missing &amp;&amp; MIA items only (omitting any Fixable items that may be present)</value></data>
+  <data name="FixDatAll" xml:space="preserve"><value>Please select fixdat files destination. NOTE: reports will include both Missing, MIA and Fixable items</value></data>
+  <data name="OutputDirectoryMissing" xml:space="preserve"><value>Output Directory Not Found.</value></data>
+  <data name="ErrorTitle" xml:space="preserve"><value>Error</value></data>
 </root>

@@ -23,6 +23,7 @@ internal static class Program
     private static string _fixtureDirectory;
     private static readonly List<string> ProgressMessages = new List<string>();
     private static readonly List<string> WorkerErrors = new List<string>();
+    private static readonly List<string> WorkerErrorFiles = new List<string>();
     private static string _referenceSnapshot;
     private static string _referenceRepairedSnapshot;
 
@@ -51,6 +52,7 @@ internal static class Program
 
             TestOldConfig();
             TestCoreDefaultLanguage();
+            TestArchiveErrorText();
             string english = TestLanguage("en", "Set DAT Rules", "Uncompressed", "Update DATs");
             string chinese = TestLanguage("zh-Hans", "设置 DAT 规则", "不压缩", "更新 DAT");
             string fallback = TestLanguage("fr-FR", "Set DAT Rules", "Uncompressed", "Update DATs");
@@ -103,6 +105,29 @@ internal static class Program
         string value = (string)coreText.GetMethod("Get").Invoke(null, new object[] { "ScanDats" });
         Assert(value == "Scanning Dats", "核心默认语言应保持英文");
         Thread.CurrentThread.CurrentUICulture = previous;
+    }
+
+    private static void TestArchiveErrorText()
+    {
+        Assembly compress = Assembly.LoadFrom(Path.Combine(_appDirectory, "Compress.dll"));
+        Type resultType = compress.GetType("Compress.ZipReturn", true);
+        MethodInfo original = compress.GetType("Compress.CompressUtils", true).GetMethod("ZipErrorMessageText");
+        Type coreText = _core.GetType("RomVaultCore.CoreText", true);
+        MethodInfo translated = coreText.GetMethod("ArchiveError");
+        foreach (string language in new[] { "en", "fr-FR", "zh-Hans" })
+        {
+            coreText.GetProperty("UICulture").SetValue(null, CultureInfo.GetCultureInfo(language));
+            foreach (object code in Enum.GetValues(resultType))
+            {
+                string actual = (string)translated.Invoke(null, new[] { code });
+                string english = (string)original.Invoke(null, new[] { code });
+                if (language != "zh-Hans" || code.ToString() == "ZipGood")
+                    Assert(actual == english, language + " 压缩错误改变了默认内容：" + code);
+                else
+                    Assert(!string.IsNullOrWhiteSpace(actual), "缺少压缩错误译文：" + code);
+            }
+        }
+        coreText.GetProperty("UICulture").SetValue(null, CultureInfo.GetCultureInfo("en"));
     }
 
     private static string TestLanguage(string language, string expectedTitle, string expectedFirstOption, string expectedButton)
@@ -384,6 +409,30 @@ internal static class Program
             Console.WriteLine(name + (deep ? " 深扫：" : " 浅扫：") + result + " " + memberStatus);
         }
 
+        foreach (string language in new[] { "en", "zh-Hans", "fr-FR" })
+        {
+            _core.GetType("RomVaultCore.CoreText", true).GetProperty("UICulture").SetValue(null, CultureInfo.GetCultureInfo(language));
+            Type rvFile = _core.GetType("RomVaultCore.RvDB.RvFile", true);
+            object file = Activator.CreateInstance(rvFile, new[] { Enum.Parse(fileType, "Zip") });
+            string path = Path.Combine(directory, "unsupported.zip");
+            rvFile.GetField("Name").SetValue(file, path);
+            rvFile.GetField("FileModTimeStamp").SetValue(file, -1L);
+            Type workerType = _core.GetType("RomVaultCore.ThreadWorker", true);
+            Delegate start = Delegate.CreateDelegate(_core.GetType("RomVaultCore.WorkerStart", true),
+                _core.GetType("RomVaultCore.Scanner.FileScanning", true).GetMethod("ScanFiles"));
+            object worker = Activator.CreateInstance(workerType, new object[] { start });
+            workerType.GetField("wReport").SetValue(worker, Delegate.CreateDelegate(_core.GetType("RomVaultCore.WorkerReport", true),
+                typeof(Program).GetMethod(nameof(RecordProgress), BindingFlags.Static | BindingFlags.NonPublic)));
+            WorkerErrors.Clear();
+            WorkerErrorFiles.Clear();
+            object[] args = { file, Enum.Parse(_core.GetType("RomVaultCore.EScanLevel", true), "Level2"), worker };
+            object scanned = _core.GetType("RomVaultCore.Scanner.Populate", true).GetMethod("FromAZipFileArchive").Invoke(null, args);
+            string expected = language == "zh-Hans" ? "压缩包使用了不支持的压缩方法；重新压缩后可能可以使用。" :
+                "An unsupported Compression method was found in the Zip, if you re-compress this zip it will be usable";
+            Assert(scanned == null && WorkerErrors.Count == 1 && WorkerErrors[0] == expected, language + " 归档错误消息不正确：" + string.Join("; ", WorkerErrors));
+            Assert(WorkerErrorFiles.Count == 1 && WorkerErrorFiles[0] == path, language + " 归档错误的路径发生变化");
+        }
+
         string chdDirectory = Path.Combine(directory, "chd");
         if (Directory.Exists(chdDirectory))
         {
@@ -509,6 +558,7 @@ internal static class Program
         workerType.GetField("wReport").SetValue(worker, report);
         ProgressMessages.Clear();
         WorkerErrors.Clear();
+        WorkerErrorFiles.Clear();
         workerType.GetMethod("Start").Invoke(worker, null);
         if (expectFinished)
             Assert((bool)workerType.GetField("Finished").GetValue(worker), method.Name + " 未完成");
@@ -642,7 +692,10 @@ internal static class Program
         if (value != null && value.GetType().FullName == "RomVaultCore.bgwText")
             ProgressMessages.Add((string)value.GetType().GetProperty("Text").GetValue(value));
         if (value != null && value.GetType().FullName == "RomVaultCore.bgwShowError")
+        {
             WorkerErrors.Add((string)value.GetType().GetProperty("error").GetValue(value));
+            WorkerErrorFiles.Add((string)value.GetType().GetProperty("filename").GetValue(value));
+        }
         if (value != null && value.GetType().FullName == "RomVaultCore.bgwShowFixError")
             WorkerErrors.Add((string)value.GetType().GetProperty("FixError").GetValue(value));
     }

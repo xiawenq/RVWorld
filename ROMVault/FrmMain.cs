@@ -388,12 +388,12 @@ namespace ROMVault
             }
             if (_clickedTree.ToSortStatusIs(RvFile.ToSortDirType.ToSortPrimary))
             {
-                MessageBox.Show("Primary Directory Cannot be File Only.", "RomVault", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(UiStrings.GetString("PrimaryFileOnly"), "RomVault", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             if (_clickedTree.ToSortStatusIs(RvFile.ToSortDirType.ToSortCache))
             {
-                MessageBox.Show("Cache Directory Cannot be File Only.", "RomVault", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(UiStrings.GetString("CacheFileOnly"), "RomVault", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
@@ -971,7 +971,7 @@ namespace ROMVault
             FolderBrowser browse = new FolderBrowser
             {
                 ShowNewFolderButton = true,
-                Description = @"Please select fixdat files destination. NOTE: " + (redOnly ? @"reports will include Missing && MIA items only (omitting any Fixable items that may be present)" : @"reports will include both Missing, MIA and Fixable items"),
+                Description = UiStrings.GetString(redOnly ? "FixDatMissingOnly" : "FixDatAll"),
                 RootFolder = Environment.SpecialFolder.Desktop,
                 SelectedPath = Settings.rvSettings.FixDatOutPath
             };
@@ -983,7 +983,7 @@ namespace ROMVault
 
             if (!Directory.Exists(browse.SelectedPath))
             {
-                MessageBox.Show("Output Directory Not Found.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                MessageBox.Show(UiStrings.GetString("OutputDirectoryMissing"), UiStrings.GetString("ErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 return;
             }
 
