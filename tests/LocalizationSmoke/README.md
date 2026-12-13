@@ -14,3 +14,5 @@ tests\LocalizationSmoke\bin\Release\net10.0-windows\LocalizationSmoke.exe <应�
 第二个目录下每次创建随机子目录，测试会复制样本并生成配置；原始样本和应用目录不会被修改。应用必须先构建，且构建目录内包含 `zh-Hans` 卫星程序集。
 
 在本工作区的 macOS + CrossOver 环境中，也可在工作区根目录运行 `OUT_MAC="$PWD/out/i18n-branch" ./rv-smoke.sh`。脚本使用 `romvault` 容器，可通过 `BOTTLE` 指定其他容器。
+
+可选真实样本：设置 `REAL_DATA_ROOT=/Volumes/data/arcade-pool-overflow/testdata` 后运行同一命令。脚本只读原 DAT 和 `1941.zip`，生成单游戏 DAT 和 ZIP 副本，核对原始 ZIP 的 SHA256，并在两个独立副本中比较中英文 Level2 扫描结果。真实 ROM 和提取的 DAT 不应提交到仓库或分发。

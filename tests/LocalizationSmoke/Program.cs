@@ -28,8 +28,8 @@ internal static class Program
     {
         try
         {
-            if (args.Length != 3)
-                throw new ArgumentException("参数：RomVault 构建目录、独立测试输出目录、自制样本目录");
+            if (args.Length < 3 || args.Length > 4)
+                throw new ArgumentException("参数：RomVault 构建目录、独立测试输出目录、自制样本目录、可选的 FBNeo 1941 样本目录");
 
             _appDirectory = Path.GetFullPath(args[0]);
             _testDirectory = Path.Combine(Path.GetFullPath(args[1]), Guid.NewGuid().ToString("N"));
@@ -50,6 +50,12 @@ internal static class Program
             string chinese = TestLanguage("zh-Hans", "设置 DAT 规则", "不压缩", "更新 DAT");
             string fallback = TestLanguage("fr-FR", "Set DAT Rules", "Uncompressed", "Update DATs");
             Assert(english == chinese && english == fallback, "不同语言保存的规则值不一致");
+            if (args.Length == 4)
+            {
+                string realEnglish = TestRealFixture("en", args[3]);
+                string realChinese = TestRealFixture("zh-Hans", args[3]);
+                Assert(realEnglish == realChinese, "真实样本的中英文扫描结果不一致");
+            }
             Console.WriteLine("通过：旧配置、资源回退、自制样本导入和扫描、查找修复、界面选项及规则持久化");
             Console.WriteLine("独立测试数据：" + _testDirectory);
             return 0;
@@ -224,6 +230,52 @@ internal static class Program
             Directory.CreateDirectory(Path.GetDirectoryName(target));
             File.Copy(Path.Combine(_fixtureDirectory, relative), target);
         }
+    }
+
+    private static string TestRealFixture(string language, string fixture)
+    {
+        string directory = Path.Combine(_testDirectory, "FBNeo-" + language);
+        Directory.CreateDirectory(directory);
+        foreach (string relative in new[] { @"DatRoot\1941.dat", @"RomRoot\Real1941\1941.zip", "real-manifest.json" })
+        {
+            string target = Path.Combine(directory, relative);
+            Directory.CreateDirectory(Path.GetDirectoryName(target));
+            File.Copy(Path.Combine(fixture, relative), target);
+        }
+        Directory.CreateDirectory(Path.Combine(directory, "ToSort"));
+        Directory.SetCurrentDirectory(directory);
+        CultureInfo ui = CultureInfo.GetCultureInfo(language);
+        CultureInfo.DefaultThreadCurrentUICulture = ui;
+        Thread.CurrentThread.CurrentUICulture = ui;
+        _core.GetType("RomVaultCore.CoreText", true).GetProperty("UICulture").SetValue(null, ui);
+        _settingsType.GetMethod("checkdirs").Invoke(null, null);
+        object[] defaultsArgs = { null };
+        object settings = _settingsType.GetMethod("SetDefaults").Invoke(null, defaultsArgs);
+        Assert(string.IsNullOrEmpty((string)defaultsArgs[0]), "真实样本默认配置产生意外错误");
+        _settingsType.GetField("rvSettings").SetValue(null, settings);
+        _core.GetType("RomVaultCore.RepairStatus", true).GetMethod("InitStatusCheck").Invoke(null, null);
+        _core.GetType("RomVaultCore.RvDB.DB", true).GetMethod("Read").Invoke(null, new object[] { null });
+        RunWorker(_core.GetType("RomVaultCore.ReadDat.DatUpdate", true).GetMethod("UpdateDat"));
+        Assert(Counts() == "0|19|0", language + " FBNeo DAT 导入计数错误：" + Counts());
+        Type scanner = _core.GetType("RomVaultCore.Scanner.FileScanning", true);
+        scanner.GetField("EScanLevel").SetValue(null, Enum.Parse(_core.GetType("RomVaultCore.EScanLevel", true), "Level2"));
+        RunWorker(scanner.GetMethod("ScanFiles"));
+        Assert(Counts() == "19|0|0", language + " FBNeo 扫描计数错误：" + Counts());
+        using JsonDocument manifest = JsonDocument.Parse(File.ReadAllText("real-manifest.json"));
+        int checkedCount = 0;
+        foreach (JsonProperty entry in manifest.RootElement.GetProperty("members").EnumerateObject())
+        {
+            object node = FindDatFile(Root(), entry.Name);
+            Assert(node != null, language + " FBNeo 缺少 " + entry.Name);
+            Type type = node.GetType();
+            Assert(type.GetProperty("RepStatus").GetValue(node).ToString() == "Correct", language + " FBNeo 状态错误：" + entry.Name);
+            Assert(Convert.ToUInt64(type.GetField("Size").GetValue(node)) == entry.Value.GetProperty("size").GetUInt64(), language + " FBNeo 大小错误：" + entry.Name);
+            Assert(Hash(node, "CRC").Equals(entry.Value.GetProperty("crc").GetString(), StringComparison.OrdinalIgnoreCase), language + " FBNeo CRC 错误：" + entry.Name);
+            checkedCount++;
+        }
+        Assert(checkedCount == 19, language + " FBNeo 条目数错误");
+        Console.WriteLine(language + "：FBNeo 1941 的 19 个文件均匹配 DAT 大小和 CRC");
+        return TreeSnapshot();
     }
 
     private static void RunWorker(MethodInfo method)
