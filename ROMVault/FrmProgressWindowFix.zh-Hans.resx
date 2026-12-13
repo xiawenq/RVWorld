@@ -25,4 +25,22 @@
   <data name="Close" xml:space="preserve"><value>关闭</value></data>
   <data name="Cancelling" xml:space="preserve"><value>正在取消</value></data>
   <data name="ProgressTitle" xml:space="preserve"><value>正在修复文件 - 已完成 {0}%</value></data>
+  <data name="ActionDelete" xml:space="preserve"><value>删除</value></data>
+  <data name="ActionRename" xml:space="preserve"><value>重命名</value></data>
+  <data name="ActionMoveIn" xml:space="preserve"><value>&lt;--移动</value></data>
+  <data name="ActionCopyIn" xml:space="preserve"><value>&lt;--复制</value></data>
+  <data name="ActionZipMoveIn" xml:space="preserve"><value>&lt;--移动 ZIP</value></data>
+  <data name="Action7zMoveIn" xml:space="preserve"><value>&lt;--移动 7Z</value></data>
+  <data name="ActionZipMoveOut" xml:space="preserve"><value>移动 ZIP--&gt;</value></data>
+  <data name="Action7zMoveOut" xml:space="preserve"><value>移动 7Z--&gt;</value></data>
+  <data name="ActionRawOut" xml:space="preserve"><value>原样复制--&gt;</value></data>
+  <data name="ActionRawIn" xml:space="preserve"><value>&lt;--原样复制</value></data>
+  <data name="ActionRawOriginal" xml:space="preserve"><value>&lt;&lt;--原样复制</value></data>
+  <data name="ActionCompressIn" xml:space="preserve"><value>&lt;--压缩</value></data>
+  <data name="ActionCompressOriginal" xml:space="preserve"><value>&lt;&lt;--压缩</value></data>
+  <data name="FixCrcError" xml:space="preserve"><value>CRC 校验错误</value></data>
+  <data name="FixSourceCrcError" xml:space="preserve"><value>修复来源的 CRC 与预期不符</value></data>
+  <data name="FixDestinationCrcError" xml:space="preserve"><value>目标文件的 CRC 与预期不符</value></data>
+  <data name="FixCancelled" xml:space="preserve"><value>已取消</value></data>
+  <data name="FixFailed" xml:space="preserve"><value>失败</value></data>
 </root>

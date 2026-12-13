@@ -237,6 +237,8 @@ internal static class Program
         TestDatExport(language, workingDirectory);
         string presentPath = Path.Combine(workingDirectory, "RomRoot", "Synthetic", "present.zip");
         File.Delete(presentPath);
+        TestCancelScan(scanType.GetMethod("ScanFiles"), language);
+        Assert(TreeSnapshot() == scanned, language + " 立即取消扫描后不应更新已删除文件的状态");
         RunWorker(scanType.GetMethod("ScanFiles"));
         Assert(Counts() == "0|3|1", language + " 删除文件后扫描计数错误：" + Counts());
         File.Copy(Path.Combine(_fixtureDirectory, "RomRoot", "Synthetic", "present.zip"), presentPath);
@@ -280,6 +282,17 @@ internal static class Program
             {
                 Button cancel = Find<Button>(progress, "cancelButton");
                 Assert(cancel.Text == (language == "zh-Hans" ? "取消" : "Cancel"), language + " 取消按钮错误");
+                MethodInfo showProgress = progressType.GetMethod("BgwProgressChanged", BindingFlags.Instance | BindingFlags.NonPublic);
+                Type textType = _core.GetType("RomVaultCore.bgwText", true);
+                object completeMessage = Activator.CreateInstance(textType, new object[] { completed });
+                showProgress.Invoke(progress, new[] { completeMessage });
+                Assert(Find<Label>(progress, "label").Text == completed, language + " 正常扫描完成提示错误");
+                progressType.GetField("Cancelled").SetValue(progress, true);
+                showProgress.Invoke(progress, new[] { completeMessage });
+                Assert(Find<Label>(progress, "label").Text == (language == "zh-Hans" ? "已取消" : "Cancelled"), language + " 扫描取消后界面提示错误");
+                object pathMessage = Activator.CreateInstance(textType, new object[] { samplePath });
+                showProgress.Invoke(progress, new[] { pathMessage });
+                Assert(Find<Label>(progress, "label").Text == samplePath, language + " 取消后普通进度被改变");
                 progressType.GetMethod("UpdateStatusText", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(progress, null);
                 Assert(progress.Text == (language == "zh-Hans" ? title + " - 已完成 0%" : title + " - 0% complete"), language + " 进度标题错误");
                 progressType.GetMethod("HideCancelButton").Invoke(progress, null);
@@ -349,6 +362,36 @@ internal static class Program
     private static void TestAuxiliaryForms(string language, object settings)
     {
         bool chinese = language == "zh-Hans";
+        Type fixProgressType = _app.GetType("ROMVault.FrmProgressWindowFix", true);
+        MethodInfo operationText = fixProgressType.GetMethod("OperationText", BindingFlags.Static | BindingFlags.NonPublic);
+        MethodInfo fixErrorText = fixProgressType.GetMethod("FixErrorText", BindingFlags.Static | BindingFlags.NonPublic);
+        foreach ((string original, string translation) in new[] {
+            ("Delete", "删除"), ("Rename", "重命名"), ("<--Move", "<--移动"), ("<--Copy", "<--复制"),
+            ("<--ZipMove", "<--移动 ZIP"), ("<--7ZMove", "<--移动 7Z"), ("ZipMove-->", "移动 ZIP-->"),
+            ("7ZMove-->", "移动 7Z-->"), ("Raw-->", "原样复制-->"), ("<--Raw", "<--原样复制"),
+            ("<<--Raw", "<<--原样复制"), ("<--Compress", "<--压缩"), ("<<--Compress", "<<--压缩") })
+            Assert((string)operationText.Invoke(null, new object[] { original }) == (chinese ? translation : original), language + " 修复操作文字错误：" + original);
+        foreach ((string original, string translation) in new[] {
+            ("CRC Error", "CRC 校验错误"), ("Fix file CRC was not as expected", "修复来源的 CRC 与预期不符"),
+            ("Destination file CRC was not as expected", "目标文件的 CRC 与预期不符"), ("Cancelled", "已取消"), ("Failed", "失败") })
+            Assert((string)fixErrorText.Invoke(null, new object[] { original }) == (chinese ? translation : original), language + " 修复错误文字错误：" + original);
+        string unknown = @"D:\路径\source {1}.zip";
+        Assert((string)operationText.Invoke(null, new object[] { unknown }) == unknown &&
+            (string)fixErrorText.Invoke(null, new object[] { unknown }) == unknown, language + " 未识别的修复详情被改变");
+        using (Form parent = new Form())
+        using (Form fixProgress = (Form)Activator.CreateInstance(fixProgressType, new object[] { parent, false, null }))
+        {
+            MethodInfo show = fixProgressType.GetMethod("BgwProgressChanged", BindingFlags.Instance | BindingFlags.NonPublic);
+            object fix = Activator.CreateInstance(_core.GetType("RomVaultCore.bgwShowFix", true),
+                new object[] { unknown, "target.zip", "target.bin", (ulong)40, "Delete", unknown, "source.zip", "source.bin" });
+            show.Invoke(fixProgress, new[] { fix });
+            IList pages = (IList)fixProgressType.GetField("_reportPages", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(fixProgress);
+            string[] row = ((string[][])pages[0])[0];
+            Assert(row[0] == unknown && row[5] == unknown && row[4] == (chinese ? "删除" : "Delete"), language + " 修复事件的路径或操作显示错误");
+            object error = Activator.CreateInstance(_core.GetType("RomVaultCore.bgwShowFixError", true), new object[] { "CRC Error" });
+            show.Invoke(fixProgress, new[] { error });
+            Assert(row[0] == unknown && row[5] == unknown && row[4] == (chinese ? "CRC 校验错误" : "CRC Error"), language + " 修复错误事件显示错误");
+        }
         Type reportType = _app.GetType("ROMVault.Report", true);
         MethodInfo createReportDialog = reportType.GetMethod("CreateReportDialog", BindingFlags.Static | BindingFlags.NonPublic);
         foreach (bool fixing in new[] { false, true })
@@ -958,6 +1001,30 @@ internal static class Program
             Assert((bool)workerType.GetField("Finished").GetValue(_cancelWorker), language + " 取消后未结束");
             Assert(ProgressMessages.Contains(language == "zh-Hans" ? "已取消" : "Cancelled"), language + " 缺少取消提示");
             Assert(WorkerErrors.Count == 0, language + " 取消时产生错误：" + string.Join("; ", WorkerErrors));
+        }
+        finally
+        {
+            _cancelWorker = null;
+        }
+    }
+
+    private static void TestCancelScan(MethodInfo method, string language)
+    {
+        Type workerType = _core.GetType("RomVaultCore.ThreadWorker", true);
+        Delegate start = Delegate.CreateDelegate(_core.GetType("RomVaultCore.WorkerStart", true), method);
+        _cancelWorker = Activator.CreateInstance(workerType, new object[] { start });
+        Delegate report = Delegate.CreateDelegate(_core.GetType("RomVaultCore.WorkerReport", true),
+            typeof(Program).GetMethod(nameof(RecordAndCancel), BindingFlags.Static | BindingFlags.NonPublic));
+        workerType.GetField("wReport").SetValue(_cancelWorker, report);
+        ProgressMessages.Clear();
+        WorkerErrors.Clear();
+        try
+        {
+            workerType.GetMethod("Start").Invoke(_cancelWorker, null);
+            Assert((bool)workerType.GetField("Finished").GetValue(_cancelWorker) &&
+                (bool)workerType.GetField("CancellationPending").GetValue(_cancelWorker), language + " 取消扫描后工作线程状态错误");
+            Assert(WorkerErrors.Count == 0, language + " 取消扫描时产生错误：" + string.Join("; ", WorkerErrors));
+            Console.WriteLine(language + "：扫描取消后最后提示为 " + ProgressMessages[ProgressMessages.Count - 1]);
         }
         finally
         {

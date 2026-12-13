@@ -1832,4 +1832,22 @@
   <data name="Close" xml:space="preserve"><value>Close</value></data>
   <data name="Cancelling" xml:space="preserve"><value>Cancelling</value></data>
   <data name="ProgressTitle" xml:space="preserve"><value>Fixing Files - {0}% complete</value></data>
+  <data name="ActionDelete" xml:space="preserve"><value>Delete</value></data>
+  <data name="ActionRename" xml:space="preserve"><value>Rename</value></data>
+  <data name="ActionMoveIn" xml:space="preserve"><value>&lt;--Move</value></data>
+  <data name="ActionCopyIn" xml:space="preserve"><value>&lt;--Copy</value></data>
+  <data name="ActionZipMoveIn" xml:space="preserve"><value>&lt;--ZipMove</value></data>
+  <data name="Action7zMoveIn" xml:space="preserve"><value>&lt;--7ZMove</value></data>
+  <data name="ActionZipMoveOut" xml:space="preserve"><value>ZipMove--&gt;</value></data>
+  <data name="Action7zMoveOut" xml:space="preserve"><value>7ZMove--&gt;</value></data>
+  <data name="ActionRawOut" xml:space="preserve"><value>Raw--&gt;</value></data>
+  <data name="ActionRawIn" xml:space="preserve"><value>&lt;--Raw</value></data>
+  <data name="ActionRawOriginal" xml:space="preserve"><value>&lt;&lt;--Raw</value></data>
+  <data name="ActionCompressIn" xml:space="preserve"><value>&lt;--Compress</value></data>
+  <data name="ActionCompressOriginal" xml:space="preserve"><value>&lt;&lt;--Compress</value></data>
+  <data name="FixCrcError" xml:space="preserve"><value>CRC Error</value></data>
+  <data name="FixSourceCrcError" xml:space="preserve"><value>Fix file CRC was not as expected</value></data>
+  <data name="FixDestinationCrcError" xml:space="preserve"><value>Destination file CRC was not as expected</value></data>
+  <data name="FixCancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="FixFailed" xml:space="preserve"><value>Failed</value></data>
 </root>

@@ -1805,4 +1805,5 @@
   <data name="Log" xml:space="preserve"><value>Log</value></data>
   <data name="Completed" xml:space="preserve"><value>Completed: {0}</value></data>
   <data name="ProgressTitle" xml:space="preserve"><value>{0} - {1}% complete</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>Cancelled</value></data>
 </root>

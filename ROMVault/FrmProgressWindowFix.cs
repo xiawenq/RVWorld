@@ -125,6 +125,40 @@ namespace ROMVault
             _thWrk.StartAsync();
         }
 
+        private static string OperationText(string value)
+        {
+            switch (value)
+            {
+                case "Delete": return UiStrings.GetString("ActionDelete");
+                case "Rename": return UiStrings.GetString("ActionRename");
+                case "<--Move": return UiStrings.GetString("ActionMoveIn");
+                case "<--Copy": return UiStrings.GetString("ActionCopyIn");
+                case "<--ZipMove": return UiStrings.GetString("ActionZipMoveIn");
+                case "<--7ZMove": return UiStrings.GetString("Action7zMoveIn");
+                case "ZipMove-->": return UiStrings.GetString("ActionZipMoveOut");
+                case "7ZMove-->": return UiStrings.GetString("Action7zMoveOut");
+                case "Raw-->": return UiStrings.GetString("ActionRawOut");
+                case "<--Raw": return UiStrings.GetString("ActionRawIn");
+                case "<<--Raw": return UiStrings.GetString("ActionRawOriginal");
+                case "<--Compress": return UiStrings.GetString("ActionCompressIn");
+                case "<<--Compress": return UiStrings.GetString("ActionCompressOriginal");
+                default: return value;
+            }
+        }
+
+        private static string FixErrorText(string value)
+        {
+            switch (value)
+            {
+                case "CRC Error": return UiStrings.GetString("FixCrcError");
+                case "Fix file CRC was not as expected": return UiStrings.GetString("FixSourceCrcError");
+                case "Destination file CRC was not as expected": return UiStrings.GetString("FixDestinationCrcError");
+                case "Cancelled": return UiStrings.GetString("FixCancelled");
+                case "Failed": return UiStrings.GetString("FixFailed");
+                default: return value;
+            }
+        }
+
 
 
         private void BgwProgressChanged(object e)
@@ -142,7 +176,7 @@ namespace ROMVault
                 pageNow[reportLineIndex] =
                     new[]
                     {
-                        bgwSf.FixDir, bgwSf.FixZip, bgwSf.FixFile, bgwSf.Size, bgwSf.Dir,
+                        bgwSf.FixDir, bgwSf.FixZip, bgwSf.FixFile, bgwSf.Size, OperationText(bgwSf.Dir),
                         bgwSf.SourceDir, bgwSf.SourceZip, bgwSf.SourceFile,null
                     };
                 _rowCount += 1;
@@ -162,7 +196,7 @@ namespace ROMVault
                 int rowIndex = errorRowCount % 1000;
 
                 string[] errorRow = _reportPages[pageIndex][rowIndex];
-                errorRow[4] = bgwSFE.FixError;
+                errorRow[4] = FixErrorText(bgwSFE.FixError);
                 errorRow[7] = "error";
 
                 dataGridView1.Refresh();

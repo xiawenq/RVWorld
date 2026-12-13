@@ -140,9 +140,11 @@ namespace ROMVault
 
             if (obj is bgwText bgwT)
             {
-                label.Text = bgwT.Text;
+                string message = Cancelled && bgwT.Text == CoreText.Get("FileScanComplete")
+                    ? UiStrings.GetString("Cancelled") : bgwT.Text;
+                label.Text = message;
                 if (ShowTimeLog)
-                    TimeLogShow(bgwT.Text);
+                    TimeLogShow(message);
                 return;
             }
             if (obj is bgwSetRange bgwSr)

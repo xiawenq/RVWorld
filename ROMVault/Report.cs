@@ -58,39 +58,43 @@ namespace ROMVault
 
         public static void GenerateReport()
         {
-            using SaveFileDialog saveFileDialog1 = CreateReportDialog(false);
-            if (saveFileDialog1.ShowDialog() == DialogResult.OK)
+            using (SaveFileDialog saveFileDialog1 = CreateReportDialog(false))
             {
-                _ts = new StreamWriter(saveFileDialog1.FileName);
+                if (saveFileDialog1.ShowDialog() == DialogResult.OK)
+                {
+                    _ts = new StreamWriter(saveFileDialog1.FileName);
 
-                _ts.WriteLine("Complete DAT Sets");
-                _ts.WriteLine("-----------------------------------------");
-                FindAllDats(DB.DirRoot.Child(0), ReportType.Complete);
-                _ts.WriteLine("");
-                _ts.WriteLine("");
-                _ts.WriteLine("Empty DAT Sets");
-                _ts.WriteLine("-----------------------------------------");
-                FindAllDats(DB.DirRoot.Child(0), ReportType.CompletelyMissing);
-                _ts.WriteLine("");
-                _ts.WriteLine("");
-                _ts.WriteLine("Partial DAT Sets - (Listing Missing ROMs)");
-                _ts.WriteLine("-----------------------------------------");
-                FindAllDats(DB.DirRoot.Child(0), ReportType.PartialMissing);
-                _ts.Close();
+                    _ts.WriteLine("Complete DAT Sets");
+                    _ts.WriteLine("-----------------------------------------");
+                    FindAllDats(DB.DirRoot.Child(0), ReportType.Complete);
+                    _ts.WriteLine("");
+                    _ts.WriteLine("");
+                    _ts.WriteLine("Empty DAT Sets");
+                    _ts.WriteLine("-----------------------------------------");
+                    FindAllDats(DB.DirRoot.Child(0), ReportType.CompletelyMissing);
+                    _ts.WriteLine("");
+                    _ts.WriteLine("");
+                    _ts.WriteLine("Partial DAT Sets - (Listing Missing ROMs)");
+                    _ts.WriteLine("-----------------------------------------");
+                    FindAllDats(DB.DirRoot.Child(0), ReportType.PartialMissing);
+                    _ts.Close();
+                }
             }
         }
 
         public static void GenerateFixReport()
         {
-            using SaveFileDialog saveFileDialog1 = CreateReportDialog(true);
-            if (saveFileDialog1.ShowDialog() == DialogResult.OK)
+            using (SaveFileDialog saveFileDialog1 = CreateReportDialog(true))
             {
-                _ts = new StreamWriter(saveFileDialog1.FileName);
+                if (saveFileDialog1.ShowDialog() == DialogResult.OK)
+                {
+                    _ts = new StreamWriter(saveFileDialog1.FileName);
 
-                _ts.WriteLine("Listing Fixes");
-                _ts.WriteLine("-----------------------------------------");
-                FindAllDats(DB.DirRoot.Child(0), ReportType.Fixing);
-                _ts.Close();
+                    _ts.WriteLine("Listing Fixes");
+                    _ts.WriteLine("-----------------------------------------");
+                    FindAllDats(DB.DirRoot.Child(0), ReportType.Fixing);
+                    _ts.Close();
+                }
             }
         }
 

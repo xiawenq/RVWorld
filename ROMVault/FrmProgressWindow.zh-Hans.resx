@@ -16,4 +16,5 @@
   <data name="Log" xml:space="preserve"><value>日志</value></data>
   <data name="Completed" xml:space="preserve"><value>已完成：{0}</value></data>
   <data name="ProgressTitle" xml:space="preserve"><value>{0} - 已完成 {1}%</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>已取消</value></data>
 </root>
