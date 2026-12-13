@@ -6,6 +6,7 @@ using System.Globalization;
 using System.IO;
 using System.Reflection;
 using System.Runtime.Loader;
+using System.Text.Json;
 using System.Threading;
 using System.Windows.Forms;
 using System.Xml.Serialization;
@@ -17,23 +18,30 @@ internal static class Program
     private static Type _settingsType;
     private static string _appDirectory;
     private static string _testDirectory;
+    private static string _fixtureDirectory;
     private static readonly List<string> ProgressMessages = new List<string>();
+    private static readonly List<string> WorkerErrors = new List<string>();
+    private static string _referenceSnapshot;
 
     [STAThread]
     private static int Main(string[] args)
     {
         try
         {
-            if (args.Length != 2)
-                throw new ArgumentException("参数：RomVault 构建目录、独立测试输出目录");
+            if (args.Length != 3)
+                throw new ArgumentException("参数：RomVault 构建目录、独立测试输出目录、自制样本目录");
 
             _appDirectory = Path.GetFullPath(args[0]);
             _testDirectory = Path.Combine(Path.GetFullPath(args[1]), Guid.NewGuid().ToString("N"));
+            _fixtureDirectory = Path.GetFullPath(args[2]);
             Directory.CreateDirectory(_testDirectory);
             AssemblyLoadContext.Default.Resolving += ResolveAssembly;
             _core = Assembly.LoadFrom(Path.Combine(_appDirectory, "RomVaultCore.dll"));
             _app = Assembly.LoadFrom(Path.Combine(_appDirectory, "ROMVault38.dll"));
             _settingsType = _core.GetType("RomVaultCore.Settings", true);
+            Type reportError = _core.GetType("RomVaultCore.ReportError", true);
+            reportError.GetField("ErrorForm").SetValue(null, Delegate.CreateDelegate(
+                reportError.GetNestedType("ShowError"), typeof(Program).GetMethod(nameof(RecordError), BindingFlags.Static | BindingFlags.NonPublic)));
             Application.SetCompatibleTextRenderingDefault(false);
 
             TestOldConfig();
@@ -42,7 +50,7 @@ internal static class Program
             string chinese = TestLanguage("zh-Hans", "设置 DAT 规则", "不压缩", "更新 DAT");
             string fallback = TestLanguage("fr-FR", "Set DAT Rules", "Uncompressed", "Update DATs");
             Assert(english == chinese && english == fallback, "不同语言保存的规则值不一致");
-            Console.WriteLine("通过：旧配置、资源回退、扫描进度、界面选项、按钮状态和规则持久化");
+            Console.WriteLine("通过：旧配置、资源回退、自制样本导入和扫描、查找修复、界面选项及规则持久化");
             Console.WriteLine("独立测试数据：" + _testDirectory);
             return 0;
         }
@@ -84,6 +92,7 @@ internal static class Program
         string workingDirectory = Path.Combine(_testDirectory, language);
         Directory.CreateDirectory(workingDirectory);
         Directory.SetCurrentDirectory(workingDirectory);
+        CopyFixture(workingDirectory);
         CultureInfo oldCulture = Thread.CurrentThread.CurrentCulture;
         CultureInfo ui = CultureInfo.GetCultureInfo(language);
         CultureInfo.DefaultThreadCurrentUICulture = ui;
@@ -103,19 +112,45 @@ internal static class Program
         _core.GetType("RomVaultCore.RepairStatus", true).GetMethod("InitStatusCheck").Invoke(null, null);
         _core.GetType("RomVaultCore.RvDB.DB", true).GetMethod("Read").Invoke(null, new object[] { null });
 
-        Directory.CreateDirectory("RomRoot");
-        Directory.CreateDirectory("ToSort");
+        Type datUpdate = _core.GetType("RomVaultCore.ReadDat.DatUpdate", true);
+        RunWorker(datUpdate.GetMethod("UpdateDat"));
+        string datCompleted = language == "zh-Hans" ? "DAT 更新完成" : "Dat Update Complete";
+        Assert(ProgressMessages.Contains(datCompleted), language + " DAT 更新未正常完成：" + string.Join(", ", ProgressMessages));
+        Assert(Counts() == "0|3|0", language + " DAT 导入计数错误：" + Counts());
+
         Type scanType = _core.GetType("RomVaultCore.Scanner.FileScanning", true);
-        Type workerType = _core.GetType("RomVaultCore.ThreadWorker", true);
+        scanType.GetField("EScanLevel").SetValue(null, Enum.Parse(_core.GetType("RomVaultCore.EScanLevel", true), "Level2"));
         Delegate scan = Delegate.CreateDelegate(_core.GetType("RomVaultCore.WorkerStart", true), scanType.GetMethod("ScanFiles"));
-        object worker = Activator.CreateInstance(workerType, new object[] { scan });
-        Delegate report = Delegate.CreateDelegate(_core.GetType("RomVaultCore.WorkerReport", true),
-            typeof(Program).GetMethod(nameof(RecordProgress), BindingFlags.Static | BindingFlags.NonPublic));
-        workerType.GetField("wReport").SetValue(worker, report);
-        ProgressMessages.Clear();
-        workerType.GetMethod("Start").Invoke(worker, null);
+        RunWorker(scanType.GetMethod("ScanFiles"));
         string completed = language == "zh-Hans" ? "文件扫描完成" : "File Scan Complete";
         Assert(ProgressMessages.Contains(completed), language + " 扫描完成提示错误");
+        Assert(Counts() == "1|2|1", language + " 扫描计数错误：" + Counts());
+        string scanned = TreeSnapshot();
+        Assert(scanned.Contains("/present.zip/present.bin|InDatCollect|Got|Correct|35|1D848144"), language + " 完整文件状态错误");
+        Assert(scanned.Contains("/missing.zip/missing.bin|InDatCollect|NotGot|Missing|39|250562E1"), language + " 缺失文件状态错误");
+        Assert(scanned.Contains("/damaged.zip/damaged.bin|InDatCollect|NotGot|Missing|36|82FB83B7"), language + " 损坏文件的预期状态错误");
+        Assert(scanned.Contains("/damaged.zip/damaged.bin|NotInDat|Got|Unknown|36|FA0545A1"), language + " 损坏文件的实际状态错误");
+        Assert(scanned.Contains("/ToSort/alternate-name.bin|InToSort|Got|InToSort|39|250562E1"), language + " 待整理文件状态错误");
+        AssertDatHashes();
+        object readWorker = Activator.CreateInstance(_core.GetType("RomVaultCore.ThreadWorker", true), new object[] { scan });
+        _core.GetType("RomVaultCore.RvDB.DB", true).GetMethod("Read").Invoke(null, new object[] { readWorker });
+        Assert(TreeSnapshot() == scanned, language + " 重新读取缓存后文件状态或哈希发生变化");
+        Type findFix = _core.GetType("RomVaultCore.FindFix.FindFixes", true);
+        RunWorker(findFix.GetMethod("ScanFiles"));
+        string findPrefix = language == "zh-Hans" ? "完成（不同文件数：" : "Complete (Unique Files ";
+        Assert(ProgressMessages.Exists(message => message.StartsWith(findPrefix, StringComparison.Ordinal)),
+            language + " 查找修复未正常完成：" + string.Join(", ", ProgressMessages));
+        string found = TreeSnapshot();
+        Assert(found.Contains("/missing.zip/missing.bin|InDatCollect|NotGot|CanBeFixed|39|250562E1"), language + " 没有找到缺失文件的修复来源");
+        Assert(found.Contains("/ToSort/alternate-name.bin|InToSort|Got|NeededForFix|39|250562E1"), language + " 修复来源状态错误");
+        Assert(found.Contains("/damaged.zip/damaged.bin|InDatCollect|NotGot|Missing|36|82FB83B7"), language + " 无来源的损坏文件被误判为可修复");
+        string snapshot = scanned + "\n查找修复后：\n" + found;
+        if (_referenceSnapshot == null)
+        {
+            _referenceSnapshot = snapshot;
+        }
+        else
+            Assert(snapshot == _referenceSnapshot, language + " 样本扫描或修复候选状态与英文不一致");
 
         using (Form parent = new Form())
         {
@@ -179,11 +214,110 @@ internal static class Program
         return value.GetType().GetField(field).GetValue(value).ToString();
     }
 
+    private static void CopyFixture(string destination)
+    {
+        string[] files = { @"DatRoot\synthetic.dat", @"RomRoot\Synthetic\present.zip",
+            @"RomRoot\Synthetic\damaged.zip", @"ToSort\alternate-name.bin", "synthetic-manifest.json" };
+        foreach (string relative in files)
+        {
+            string target = Path.Combine(destination, relative);
+            Directory.CreateDirectory(Path.GetDirectoryName(target));
+            File.Copy(Path.Combine(_fixtureDirectory, relative), target);
+        }
+    }
+
+    private static void RunWorker(MethodInfo method)
+    {
+        Type workerType = _core.GetType("RomVaultCore.ThreadWorker", true);
+        Delegate start = Delegate.CreateDelegate(_core.GetType("RomVaultCore.WorkerStart", true), method);
+        object worker = Activator.CreateInstance(workerType, new object[] { start });
+        Delegate report = Delegate.CreateDelegate(_core.GetType("RomVaultCore.WorkerReport", true),
+            typeof(Program).GetMethod(nameof(RecordProgress), BindingFlags.Static | BindingFlags.NonPublic));
+        workerType.GetField("wReport").SetValue(worker, report);
+        ProgressMessages.Clear();
+        WorkerErrors.Clear();
+        workerType.GetMethod("Start").Invoke(worker, null);
+        Assert((bool)workerType.GetField("Finished").GetValue(worker), method.Name + " 未完成");
+        Assert(WorkerErrors.Count == 0, method.Name + " 报错：" + string.Join("; ", WorkerErrors));
+    }
+
+    private static object Root()
+    {
+        return _core.GetType("RomVaultCore.RvDB.DB", true).GetField("DirRoot").GetValue(null);
+    }
+
+    private static string Counts()
+    {
+        object root = Root();
+        object status = root.GetType().GetField("DirStatus").GetValue(root);
+        Type type = status.GetType();
+        return string.Join("|", type.GetMethod("CountCorrect").Invoke(status, null),
+            type.GetMethod("CountMissing").Invoke(status, new object[] { false }),
+            type.GetMethod("CountInToSort").Invoke(status, null));
+    }
+
+    private static string TreeSnapshot()
+    {
+        List<string> entries = new List<string>();
+        AppendNode(entries, Root(), "");
+        return string.Join("\n", entries);
+    }
+
+    private static void AppendNode(List<string> entries, object node, string parent)
+    {
+        Type type = node.GetType();
+        string path = parent + "/" + type.GetField("Name").GetValue(node);
+        entries.Add(string.Join("|", path, type.GetProperty("DatStatus").GetValue(node),
+            type.GetProperty("GotStatus").GetValue(node), type.GetProperty("RepStatus").GetValue(node),
+            type.GetField("Size").GetValue(node), Hash(node, "CRC"), Hash(node, "SHA1"), Hash(node, "MD5")));
+        int count = (int)type.GetProperty("ChildCount").GetValue(node);
+        for (int i = 0; i < count; i++)
+            AppendNode(entries, type.GetMethod("Child").Invoke(node, new object[] { i }), path);
+    }
+
+    private static string Hash(object node, string field)
+    {
+        return node.GetType().GetField(field).GetValue(node) is byte[] bytes
+            ? BitConverter.ToString(bytes).Replace("-", "") : "";
+    }
+
+    private static void AssertDatHashes()
+    {
+        using JsonDocument manifest = JsonDocument.Parse(File.ReadAllText("synthetic-manifest.json"));
+        foreach (string name in new[] { "present", "missing", "damaged" })
+        {
+            object node = FindDatFile(Root(), name + ".bin");
+            Assert(node != null, "找不到 DAT 文件 " + name);
+            JsonElement expected = manifest.RootElement.GetProperty("expected").GetProperty(name);
+            Assert(Convert.ToUInt64(node.GetType().GetField("Size").GetValue(node)) == expected.GetProperty("size").GetUInt64(), name + " 文件大小错误");
+            foreach (string hash in new[] { "CRC", "SHA1", "MD5" })
+                Assert(Hash(node, hash).Equals(expected.GetProperty(hash.ToLowerInvariant()).GetString(), StringComparison.OrdinalIgnoreCase), name + " " + hash + " 不一致");
+        }
+    }
+
+    private static object FindDatFile(object node, string name)
+    {
+        Type type = node.GetType();
+        if ((string)type.GetField("Name").GetValue(node) == name && type.GetProperty("DatStatus").GetValue(node).ToString() == "InDatCollect")
+            return node;
+        int count = (int)type.GetProperty("ChildCount").GetValue(node);
+        for (int i = 0; i < count; i++)
+        {
+            object result = FindDatFile(type.GetMethod("Child").Invoke(node, new object[] { i }), name);
+            if (result != null) return result;
+        }
+        return null;
+    }
+
     private static void RecordProgress(object value)
     {
         if (value != null && value.GetType().FullName == "RomVaultCore.bgwText")
             ProgressMessages.Add((string)value.GetType().GetProperty("Text").GetValue(value));
+        if (value != null && value.GetType().FullName == "RomVaultCore.bgwShowError")
+            WorkerErrors.Add((string)value.GetType().GetProperty("error").GetValue(value));
     }
+
+    private static void RecordError(string message) => WorkerErrors.Add(message);
 
     private static T Find<T>(Control parent, string name) where T : Control
     {

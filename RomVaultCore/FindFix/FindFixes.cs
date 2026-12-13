@@ -18,9 +18,9 @@ namespace RomVaultCore.FindFix
         {
             if (_thWrk != null && _thWrk.CancellationPending)
             {
-                _thWrk.Report(new bgwText("Cancelling"));
+                _thWrk.Report(new bgwText(CoreText.Get("Cancelling")));
                 RepairStatus.ReportStatusReset(DB.DirRoot);
-                _thWrk.Report(new bgwText("Cancelled"));
+                _thWrk.Report(new bgwText(CoreText.Get("Cancelled")));
                 _thWrk.Finished = true;
                 _thWrk = null;
                 return true;
@@ -39,13 +39,13 @@ namespace RomVaultCore.FindFix
 
                 _thWrk.Report(new bgwSetRange(5));
 
-                _thWrk.Report(new bgwText("Clearing DB Status"));
+                _thWrk.Report(new bgwText(CoreText.Get("ClearDbStatus")));
                 _thWrk.Report(_progressCounter++);
                 RepairStatus.ReportStatusReset(DB.DirRoot);
 
                 if (checkCancel()) return;
 
-                _thWrk.Report(new bgwText("Getting Selected Files"));
+                _thWrk.Report(new bgwText(CoreText.Get("GetSelectedFiles")));
                 _thWrk.Report(_progressCounter++);
 
 
@@ -55,12 +55,12 @@ namespace RomVaultCore.FindFix
                 if (checkCancel()) return;
 
 
-                _thWrk.Report(new bgwText("Group all files by CRC (Sorted)"));
+                _thWrk.Report(new bgwText(CoreText.Get("GroupByCrc")));
                 _thWrk.Report(_progressCounter++);
                 MergeGotFiles(filesGot, out FileGroup[] fileGroupsCRCSorted);
                 if (checkCancel()) return;
 
-                _thWrk.Report(new bgwText("Creating Secondary Indexes"));
+                _thWrk.Report(new bgwText(CoreText.Get("CreateIndexes")));
                 _thWrk.Report(_progressCounter++);
 
 
@@ -119,7 +119,7 @@ namespace RomVaultCore.FindFix
                 */
                 if (checkCancel()) return;
 
-                _thWrk.Report(new bgwText("Merging in missing file list"));
+                _thWrk.Report(new bgwText(CoreText.Get("MergeMissingFiles")));
                 _thWrk.Report(_progressCounter++);
                 // try and merge the missing File list into the FileGroup classes
                 // using the altCRC sorted list and then the CRCSorted list
@@ -128,7 +128,7 @@ namespace RomVaultCore.FindFix
 
                 int totalAfterMerge = fileGroupsCRCSorted.Length;
 
-                _thWrk.Report(new bgwText("Finding Fixes"));
+                _thWrk.Report(new bgwText(CoreText.Get("FindFixes")));
                 _thWrk.Report(_progressCounter++);
                 FindFixesListCheck.GroupListCheck(fileGroupsCRCSorted);
 
@@ -139,7 +139,7 @@ namespace RomVaultCore.FindFix
                 //remove zero byte files from ToSort Fixes.
                 ToSortZeroByteFilesDontFix.Clear(fileGroupsCRCSorted[0]);
 
-                _thWrk.Report(new bgwText("Complete (Unique Files " + totalAfterMerge + ")"));
+                _thWrk.Report(new bgwText(CoreText.Format("FindFixesComplete", totalAfterMerge)));
                 _thWrk.Finished = true;
                 _thWrk = null;
             }
@@ -147,9 +147,9 @@ namespace RomVaultCore.FindFix
             {
                 ReportError.UnhandledExceptionHandler(exc);
 
-                _thWrk?.Report(new bgwText("Updating Cache"));
+                _thWrk?.Report(new bgwText(CoreText.Get("UpdateCache")));
                 DB.Write();
-                _thWrk?.Report(new bgwText("Complete"));
+                _thWrk?.Report(new bgwText(CoreText.Get("Complete")));
                 if (_thWrk != null) _thWrk.Finished = true;
                 _thWrk = null;
             }

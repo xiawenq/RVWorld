@@ -33,4 +33,13 @@
   <data name="CacheWriteError" xml:space="preserve"><value>写入缓存文件失败，缓存已过期；请解决错误后重新扫描：{0}</value></data>
   <data name="CacheCorrupt" xml:space="preserve"><value>缓存已损坏，请恢复备份。</value></data>
   <data name="CacheOldVersion" xml:space="preserve"><value>数据缓存版本过旧，请重新扫描 DAT 目录和 ROM 目录。</value></data>
+  <data name="LoadDat" xml:space="preserve"><value>正在加载：{0}</value></data>
+  <data name="Cancelling" xml:space="preserve"><value>正在取消</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>已取消</value></data>
+  <data name="GetSelectedFiles" xml:space="preserve"><value>正在获取选中的文件</value></data>
+  <data name="GroupByCrc" xml:space="preserve"><value>正在按 CRC 分组并排序</value></data>
+  <data name="CreateIndexes" xml:space="preserve"><value>正在创建辅助索引</value></data>
+  <data name="MergeMissingFiles" xml:space="preserve"><value>正在合并缺失文件列表</value></data>
+  <data name="FindFixes" xml:space="preserve"><value>正在查找修复方案</value></data>
+  <data name="FindFixesComplete" xml:space="preserve"><value>完成（不同文件数：{0}）</value></data>
 </root>

@@ -627,7 +627,7 @@ namespace RomVaultCore.RvDB
                 if (progress != nextProgress)
                 {
                     progress = nextProgress;
-                    DB.ThWrk.Report(new bgwText("Loading: " + datname));
+                    DB.ThWrk.Report(new bgwText(CoreText.Format("LoadDat", datname)));
                     DB.ThWrk.Report(progress);
                 }
             }

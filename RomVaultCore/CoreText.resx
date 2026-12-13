@@ -33,4 +33,13 @@
   <data name="CacheWriteError" xml:space="preserve"><value>Error Writing Cache File, your cache is now out of date, fix this error and rescan: {0}</value></data>
   <data name="CacheCorrupt" xml:space="preserve"><value>Cache is Corrupt, revert to Backup.</value></data>
   <data name="CacheOldVersion" xml:space="preserve"><value>Data Cache version is out of date you should now rescan your dat directory and roms directory.</value></data>
+  <data name="LoadDat" xml:space="preserve"><value>Loading: {0}</value></data>
+  <data name="Cancelling" xml:space="preserve"><value>Cancelling</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="GetSelectedFiles" xml:space="preserve"><value>Getting Selected Files</value></data>
+  <data name="GroupByCrc" xml:space="preserve"><value>Group all files by CRC (Sorted)</value></data>
+  <data name="CreateIndexes" xml:space="preserve"><value>Creating Secondary Indexes</value></data>
+  <data name="MergeMissingFiles" xml:space="preserve"><value>Merging in missing file list</value></data>
+  <data name="FindFixes" xml:space="preserve"><value>Finding Fixes</value></data>
+  <data name="FindFixesComplete" xml:space="preserve"><value>Complete (Unique Files {0})</value></data>
 </root>
