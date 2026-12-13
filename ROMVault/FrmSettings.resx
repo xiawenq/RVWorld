@@ -1827,4 +1827,5 @@
   <data name="KeyTitle" xml:space="preserve"><value>DATVault Key Validation</value></data>
   <data name="KeyValid" xml:space="preserve"><value>Valid Key</value></data>
   <data name="KeyInvalid" xml:space="preserve"><value>Invalid Key</value></data>
+  <data name="KeyValidationUnavailable" xml:space="preserve"><value>This build does not include the DatVault online validation module. Use the official release to validate the key.</value></data>
 </root>

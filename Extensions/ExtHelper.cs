@@ -31,7 +31,8 @@ namespace Extensions
         
         public static bool ValidateKey(string key)
         {
-            return true;
+            // 公开版不包含在线验证模块，不能把未验证的密钥视为有效。
+            throw new NotSupportedException("DatVault key validation is not available in this build.");
         }
     }
 }

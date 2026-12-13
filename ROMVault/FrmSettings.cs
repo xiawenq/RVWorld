@@ -17,10 +17,15 @@ namespace ROMVault
     public partial class FrmSettings : Form
     {
         private static readonly ComponentResourceManager UiStrings = new ComponentResourceManager(typeof(FrmSettings));
+        private readonly Func<string, bool> _validateDatVaultKey;
 
-        public FrmSettings()
+        public FrmSettings() : this(ExtHelper.ValidateKey)
         {
+        }
 
+        internal FrmSettings(Func<string, bool> validateDatVaultKey)
+        {
+            _validateDatVaultKey = validateDatVaultKey ?? throw new ArgumentNullException(nameof(validateDatVaultKey));
             InitializeComponent();
             cboLanguage.Items.AddRange(new object[] { "English", "简体中文" });
 
@@ -175,7 +180,16 @@ namespace ROMVault
                 return;
             }
 
-            bool res = ExtHelper.ValidateKey(txtDATVaultKey.Text);
+            bool res;
+            try
+            {
+                res = _validateDatVaultKey(txtDATVaultKey.Text);
+            }
+            catch (NotSupportedException)
+            {
+                MessageBox.Show(UiStrings.GetString("KeyValidationUnavailable"), UiStrings.GetString("KeyTitle"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
             MessageBox.Show(UiStrings.GetString(res ? "KeyValid" : "KeyInvalid"), UiStrings.GetString("KeyTitle"), MessageBoxButtons.OK, res ? MessageBoxIcon.Information : MessageBoxIcon.Error);
         }
 

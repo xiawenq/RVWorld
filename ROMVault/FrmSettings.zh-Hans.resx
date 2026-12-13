@@ -55,4 +55,5 @@
   <data name="KeyTitle" xml:space="preserve"><value>验证 DATVault 密钥</value></data>
   <data name="KeyValid" xml:space="preserve"><value>密钥有效</value></data>
   <data name="KeyInvalid" xml:space="preserve"><value>密钥无效</value></data>
+  <data name="KeyValidationUnavailable" xml:space="preserve"><value>当前构建未包含 DatVault 在线验证模块，无法验证密钥。请使用官方发行版验证。</value></data>
 </root>

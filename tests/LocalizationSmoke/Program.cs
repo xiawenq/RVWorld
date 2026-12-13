@@ -48,6 +48,9 @@ internal static class Program
         {
             if (args.Length == 4 && args[0] == "--cache-corrupt-child")
                 return TestCorruptCacheChild(args);
+            bool keyValidationOnly = args.Length == 4 && args[0] == "--datvault-only";
+            if (keyValidationOnly)
+                args = args.Skip(1).ToArray();
             if (args.Length < 3 || args.Length > 4)
                 throw new ArgumentException("参数：RomVault 构建目录、独立测试输出目录、自制样本目录、可选的 FBNeo 1941 样本目录");
 
@@ -65,6 +68,13 @@ internal static class Program
             reportError.GetField("Dialog").SetValue(null, Delegate.CreateDelegate(
                 reportError.GetNestedType("MessageDialog"), typeof(Program).GetMethod(nameof(RecordDialog), BindingFlags.Static | BindingFlags.NonPublic)));
             Application.SetCompatibleTextRenderingDefault(false);
+
+            TestDatVaultKeyValidation();
+            if (keyValidationOnly)
+            {
+                Console.WriteLine("DATVAULT_VALIDATION_TEST_OK");
+                return 0;
+            }
 
             TestSamFailureSafety(Environment.GetEnvironmentVariable("RV_ARCHIVE_FIXTURE"));
             TestOldConfig();
@@ -279,6 +289,93 @@ internal static class Program
             WorkerErrors.Clear();
             SentDiagnostics.Clear();
         }
+    }
+
+    private static void TestDatVaultKeyValidation()
+    {
+        string directory = Path.Combine(_testDirectory, "datvault-key-validation");
+        Directory.CreateDirectory(directory);
+        string previousDirectory = Directory.GetCurrentDirectory();
+        Directory.SetCurrentDirectory(directory);
+        _settingsType.GetMethod("checkdirs").Invoke(null, null);
+        object settings = _settingsType.GetMethod("SetDefaults").Invoke(null, new object[] { null });
+        FieldInfo currentSettings = _settingsType.GetField("rvSettings");
+        object previousSettings = currentSettings.GetValue(null);
+        CultureInfo previousCulture = Thread.CurrentThread.CurrentUICulture;
+        currentSettings.SetValue(null, settings);
+        try
+        {
+            foreach (string language in new[] { "zh-Hans", "en", "fr-FR" })
+            {
+                Thread.CurrentThread.CurrentUICulture = CultureInfo.GetCultureInfo(language);
+                Type formType = _app.GetType("ROMVault.FrmSettings", true);
+                bool chinese = language == "zh-Hans";
+                const string key = "not-a-real-datvault-key";
+                string unavailable = chinese ? "当前构建未包含 DatVault 在线验证模块，无法验证密钥。请使用官方发行版验证。" :
+                    "This build does not include the DatVault online validation module. Use the official release to validate the key.";
+                using (Form form = (Form)Activator.CreateInstance(formType))
+                {
+                    string displayed = CaptureDatVaultDialog(formType, form, language, key);
+                    Assert(displayed.Contains(unavailable) && !displayed.Contains(chinese ? "密钥有效" : "Valid Key"),
+                        language + " 未验证的密钥没有显示验证不可用：" + displayed);
+                }
+
+                ConstructorInfo constructor = formType.GetConstructor(BindingFlags.Instance | BindingFlags.NonPublic, null, new[] { typeof(Func<string, bool>) }, null);
+                foreach (bool valid in new[] { true, false })
+                {
+                    int calls = 0;
+                    string receivedKey = null;
+                    Func<string, bool> verifier = value => { calls++; receivedKey = value; return valid; };
+                    using Form form = (Form)constructor.Invoke(new object[] { verifier });
+                    string missing = CaptureDatVaultDialog(formType, form, language, "  ");
+                    Assert(missing.Contains(chinese ? "请输入 DATVault 密钥。" : "Please enter a DATVault key.") && calls == 0,
+                        language + " 空密钥未提示输入或错误调用了验证器");
+                    string displayed = CaptureDatVaultDialog(formType, form, language, key);
+                    string expected = chinese ? (valid ? "密钥有效" : "密钥无效") : (valid ? "Valid Key" : "Invalid Key");
+                    Assert(displayed.Contains(expected) && calls == 1 && receivedKey == key,
+                        language + " 模拟验证结果或传入密钥错误：" + displayed);
+                }
+            }
+            Console.WriteLine("DATVault：公开版不可用提示、空密钥及模拟验证结果的三语显示通过");
+        }
+        finally
+        {
+            currentSettings.SetValue(null, previousSettings);
+            Thread.CurrentThread.CurrentUICulture = previousCulture;
+            Directory.SetCurrentDirectory(previousDirectory);
+        }
+    }
+
+    private static string CaptureDatVaultDialog(Type formType, Form form, string language, string key)
+    {
+        Find<TextBox>(form, "txtDATVaultKey").Text = key;
+        string title = language == "zh-Hans" ? "验证 DATVault 密钥" : "DATVault Key Validation";
+        string displayed = null;
+        uint ownPid = (uint)Process.GetCurrentProcess().Id;
+        Thread watcher = new Thread(() =>
+        {
+            Stopwatch timeout = Stopwatch.StartNew();
+            while (displayed == null && timeout.Elapsed < TimeSpan.FromSeconds(10))
+            {
+                EnumWindows((window, _) =>
+                {
+                    GetWindowThreadProcessId(window, out uint pid);
+                    if (pid != ownPid || WindowText(window) != title)
+                        return true;
+                    List<string> labels = new List<string>();
+                    EnumChildWindows(window, (child, _) => { labels.Add(WindowText(child)); return true; }, IntPtr.Zero);
+                    displayed = string.Join("\n", labels);
+                    PostMessage(window, 0x0010, IntPtr.Zero, IntPtr.Zero);
+                    return false;
+                }, IntPtr.Zero);
+                Thread.Sleep(25);
+            }
+        }) { IsBackground = true };
+        watcher.Start();
+        formType.GetMethod("btnValidate_Click", BindingFlags.Instance | BindingFlags.NonPublic)
+            .Invoke(form, new object[] { form, EventArgs.Empty });
+        Assert(watcher.Join(11000) && displayed != null, language + " 未捕获 DATVault 验证对话框");
+        return displayed;
     }
 
     private static void TestFixErrorTexts()
