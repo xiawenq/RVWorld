@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="label1.Text" xml:space="preserve"><value>← 拖入文件或文件夹</value></data>
+  <data name="label2.Text" xml:space="preserve"><value>输入：</value></data>
+  <data name="label3.Text" xml:space="preserve"><value>输出：</value></data>
+  <data name="chkDryRun.Text" xml:space="preserve"><value>试运行</value></data>
+  <data name="FileName.HeaderText" xml:space="preserve"><value>文件名</value></data>
+  <data name="Status.HeaderText" xml:space="preserve"><value>状态</value></data>
+  <data name="InputFiles" xml:space="preserve"><value>文件</value></data>
+  <data name="InputDirectories" xml:space="preserve"><value>文件夹</value></data>
+  <data name="InputAll" xml:space="preserve"><value>全部</value></data>
+  <data name="OutputRepair" xml:space="preserve"><value>修复并保留原格式</value></data>
+  <data name="Processor" xml:space="preserve"><value>处理器 {0}</value></data>
+  <data name="Processing" xml:space="preserve"><value>正在处理……({0})</value></data>
+  <data name="Valid" xml:space="preserve"><value>有效 {0}</value></data>
+  <data name="Restructured" xml:space="preserve"><value>已重新整理 {0}</value></data>
+  <data name="NeedsRepair" xml:space="preserve"><value>需要修复 {0}</value></data>
+  <data name="Repaired" xml:space="preserve"><value>已修复 {0}</value></data>
+  <data name="Status_Unknown" xml:space="preserve"><value>未知</value></data>
+  <data name="Status_ValidTrrntzip" xml:space="preserve"><value>格式有效</value></data>
+  <data name="Status_Trrntzipped" xml:space="preserve"><value>已整理</value></data>
+  <data name="Status_CorruptZip" xml:space="preserve"><value>压缩包损坏</value></data>
+  <data name="Status_NotTrrntzipped" xml:space="preserve"><value>未整理</value></data>
+  <data name="Status_BadDirectorySeparator" xml:space="preserve"><value>目录分隔符不正确</value></data>
+  <data name="Status_Unsorted" xml:space="preserve"><value>未排序</value></data>
+  <data name="Status_ExtraDirectoryEnteries" xml:space="preserve"><value>包含多余目录项</value></data>
+  <data name="Status_RepeatFilesFound" xml:space="preserve"><value>发现重复文件</value></data>
+  <data name="Status_Cancel" xml:space="preserve"><value>已取消</value></data>
+  <data name="Status_ErrorOutputFile" xml:space="preserve"><value>输出文件错误</value></data>
+  <data name="Status_SourceFileLocked" xml:space="preserve"><value>源文件被占用</value></data>
+  <data name="Status_CatchError" xml:space="preserve"><value>处理出错</value></data>
+  <data name="Status_NeedsRepaired" xml:space="preserve"><value>需要修复</value></data>
+  <data name="Status_DryRun" xml:space="preserve"><value>试运行</value></data>
+</root>

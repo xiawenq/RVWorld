@@ -6590,4 +6590,35 @@
         AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
 </value>
   </data>
+  <data name="label1.Text" xml:space="preserve"><value>&lt;-- drop Files/Dirs here</value></data>
+  <data name="label2.Text" xml:space="preserve"><value>Input:</value></data>
+  <data name="label3.Text" xml:space="preserve"><value>Output:</value></data>
+  <data name="chkDryRun.Text" xml:space="preserve"><value>Dry Run</value></data>
+  <data name="FileName.HeaderText" xml:space="preserve"><value>FileName</value></data>
+  <data name="Status.HeaderText" xml:space="preserve"><value>Status</value></data>
+  <data name="InputFiles" xml:space="preserve"><value>Files</value></data>
+  <data name="InputDirectories" xml:space="preserve"><value>Directories</value></data>
+  <data name="InputAll" xml:space="preserve"><value>All</value></data>
+  <data name="OutputRepair" xml:space="preserve"><value>Repair keep original</value></data>
+  <data name="Processor" xml:space="preserve"><value>Processor {0}</value></data>
+  <data name="Processing" xml:space="preserve"><value>Processing....({0})</value></data>
+  <data name="Valid" xml:space="preserve"><value>Valid {0}</value></data>
+  <data name="Restructured" xml:space="preserve"><value>Re Struc {0}</value></data>
+  <data name="NeedsRepair" xml:space="preserve"><value>Needs Repair {0}</value></data>
+  <data name="Repaired" xml:space="preserve"><value>Repaired {0}</value></data>
+  <data name="Status_Unknown" xml:space="preserve"><value>Unknown</value></data>
+  <data name="Status_ValidTrrntzip" xml:space="preserve"><value>ValidTrrntzip</value></data>
+  <data name="Status_Trrntzipped" xml:space="preserve"><value>Trrntzipped</value></data>
+  <data name="Status_CorruptZip" xml:space="preserve"><value>CorruptZip</value></data>
+  <data name="Status_NotTrrntzipped" xml:space="preserve"><value>NotTrrntzipped</value></data>
+  <data name="Status_BadDirectorySeparator" xml:space="preserve"><value>BadDirectorySeparator</value></data>
+  <data name="Status_Unsorted" xml:space="preserve"><value>Unsorted</value></data>
+  <data name="Status_ExtraDirectoryEnteries" xml:space="preserve"><value>ExtraDirectoryEnteries</value></data>
+  <data name="Status_RepeatFilesFound" xml:space="preserve"><value>RepeatFilesFound</value></data>
+  <data name="Status_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Status_ErrorOutputFile" xml:space="preserve"><value>ErrorOutputFile</value></data>
+  <data name="Status_SourceFileLocked" xml:space="preserve"><value>SourceFileLocked</value></data>
+  <data name="Status_CatchError" xml:space="preserve"><value>CatchError</value></data>
+  <data name="Status_NeedsRepaired" xml:space="preserve"><value>NeedsRepaired</value></data>
+  <data name="Status_DryRun" xml:space="preserve"><value>DryRun</value></data>
 </root>

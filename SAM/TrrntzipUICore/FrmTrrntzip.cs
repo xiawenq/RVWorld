@@ -14,6 +14,7 @@ namespace TrrntZipUICore
 {
     public partial class FrmTrrntzip : Form
     {
+        private static readonly System.ComponentModel.ComponentResourceManager UiStrings = new System.ComponentModel.ComponentResourceManager(typeof(FrmTrrntzip));
         private int _fileIndex;
         private int FileCount;
         private int FileCountProcessed;
@@ -140,7 +141,7 @@ namespace TrrntZipUICore
                     Top = 235 + 30 * i,
                     Width = 225,
                     Height = 15,
-                    Text = $"Processor {i + 1}",
+                    Text = string.Format(UiStrings.GetString("Processor"), i + 1),
                     AutoEllipsis = true
 
                 };
@@ -216,9 +217,13 @@ namespace TrrntZipUICore
             tGridMax = 0;
             dataGrid.Rows.Clear();
 
+            // 每次拖放都是独立批次，文件编号和完成计数必须一起归零。
+            MainQueue.fileCount = 0;
+            FileCount = 0;
+            FileCountProcessed = 0;
+            _fileIndex = 0;
             StartWorking();
 
-            FileCountProcessed = 0;
             scanningForFiles = true;
             FileAdder pm = new FileAdder(MainQueue.bccFile, file, UpdateFileCount, ProcessFileEndCallback, settings, pc);
             Thread procT = new Thread(pm.ProcFiles);
@@ -449,7 +454,7 @@ namespace TrrntZipUICore
                 if ((fileId + 1) > tGridMax)
                     tGridMax = (fileId + 1);
 
-                tGrid.Add(new dGrid() { fileId = fileId, filename = filename, status = "Processing....(" + processId + ")" });
+                tGrid.Add(new dGrid() { fileId = fileId, filename = filename, status = string.Format(UiStrings.GetString("Processing"), processId) });
             }
         }
 
@@ -477,24 +482,7 @@ namespace TrrntZipUICore
                 _threads[processId].tProgress = 100;
 
                 dGrid tGridn = new dGrid() { fileId = fileId, filename = null };
-                switch (trrntZipStatus)
-                {
-                    case TrrntZipStatus.ValidTrrntzip:
-                        tGridn.status = $"Valid {StructuredArchive.GetZipStructureName(zipStruct)}";
-                        break;
-                    case TrrntZipStatus.Trrntzipped:
-                        tGridn.status = $"Re Struc {StructuredArchive.GetZipStructureName(zipStruct)}";
-                        break;
-                    case TrrntZipStatus.NeedsRepaired:
-                        tGridn.status = $"Needs Repair {StructuredArchive.GetZipStructureName(zipStruct)}";
-                        break;
-                    case TrrntZipStatus.Trrntzipped | TrrntZipStatus.NeedsRepaired:
-                        tGridn.status = $"Repaired {StructuredArchive.GetZipStructureName(zipStruct)}";
-                        break;
-                    default:
-                        tGridn.status = trrntZipStatus.ToString();
-                        break;
-                }
+                tGridn.status = FormatStatus(trrntZipStatus, zipStruct);
 
                 lock (tGrid)
                 {
@@ -514,6 +502,25 @@ namespace TrrntZipUICore
                 }
             }
 
+        }
+
+        private static string FormatStatus(TrrntZipStatus status, ZipStructure zipStruct)
+        {
+            string key;
+            switch (status)
+            {
+                case TrrntZipStatus.ValidTrrntzip: key = "Valid"; break;
+                case TrrntZipStatus.Trrntzipped: key = "Restructured"; break;
+                case TrrntZipStatus.NeedsRepaired: key = "NeedsRepair"; break;
+                case TrrntZipStatus.Trrntzipped | TrrntZipStatus.NeedsRepaired: key = "Repaired"; break;
+                default:
+                    // 组合状态保留原有标志与顺序，未知标志仍显示原值。
+                    string[] flags = status.ToString().Split(new[] { ", " }, StringSplitOptions.None);
+                    for (int i = 0; i < flags.Length; i++)
+                        flags[i] = UiStrings.GetString("Status_" + flags[i]) ?? flags[i];
+                    return string.Join(", ", flags);
+            }
+            return string.Format(UiStrings.GetString(key), StructuredArchive.GetZipStructureName(zipStruct));
         }
 
         private void StatusCallBack(int processId,int fileId, int percent)

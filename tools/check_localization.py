@@ -7,7 +7,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 PROJECT = Path(__file__).resolve().parents[1]
-ROOTS = (PROJECT / 'ROMVault', PROJECT / 'RomVaultCore')
+ROOTS = (PROJECT / 'ROMVault', PROJECT / 'RomVaultCore', PROJECT / 'SAM' / 'TrrntZipUICore')
 PLACEHOLDER = re.compile(r'(?<!\{)\{(\d+)(?:,[^}:]+)?(?::[^}]*)?\}(?!\})')
 
 
@@ -47,16 +47,24 @@ def main():
                 errors.append(f'{translated}: {key} 的格式化占位符与默认资源不一致')
         stem = translated.name[:-len('.zh-Hans.resx')]
         code = translated.with_name(stem + '.cs')
-        designer = translated.with_name(stem + '.Designer.cs')
+        designer = next((path for path in translated.parent.iterdir()
+                         if path.name.lower() == (stem + '.Designer.cs').lower()),
+                        translated.with_name(stem + '.Designer.cs'))
         if code.exists():
             for expression in re.findall(r'UiStrings\.GetString\(([^)]*)\)', code.read_text(encoding='utf-8-sig')):
+                if re.search(r'"\s*\+', expression):
+                    continue
                 for key in re.findall(r'"([^" ]+)"', expression.split(',', 1)[0]):
                     if key not in english:
                         errors.append(f'{code}: UiStrings 引用了不存在的默认资源 {key}')
         if designer.exists():
-            for name in re.findall(r'resources\.ApplyResources\((?:this\.)?\w+,\s*"([\w$]+)"\)', designer.read_text(encoding='utf-8-sig')):
+            designer_text = designer.read_text(encoding='utf-8-sig')
+            for name in re.findall(r'resources\.ApplyResources\((?:this\.)?\w+,\s*"([\w$]+)"\)', designer_text):
                 if not any(key.startswith(name + '.') for key in english):
                     errors.append(f'{designer}: 控件 {name} 缺少默认资源')
+            for key in re.findall(r'resources\.GetString\("([\w]+)"\)', designer_text):
+                if key not in english:
+                    errors.append(f'{designer}: resources 引用了不存在的默认资源 {key}')
     core = PROJECT / 'RomVaultCore'
     core_strings = read_resources(core / 'CoreText.resx', errors) if (core / 'CoreText.resx').exists() else {}
     for code in core.rglob('*.cs'):
@@ -65,6 +73,13 @@ def main():
         for key in re.findall(r'CoreText\.(?:Get|Format)\("([\w]+)"', code.read_text(encoding='utf-8-sig')):
             if key not in core_strings:
                 errors.append(f'{code}: CoreText 引用了不存在的默认资源 {key}')
+    sam = PROJECT / 'SAM' / 'TrrntZipUICore'
+    sam_flags = (PROJECT / 'SAM' / 'TrrntZip' / 'TrrntZipStatus.cs').read_text(encoding='utf-8-sig')
+    for resource in ('FrmTrrntzip.resx', 'FrmTrrntzip.zh-Hans.resx'):
+        values = read_resources(sam / resource, errors)
+        for name in re.findall(r'^\s*(\w+)\s*=\s*\d+', sam_flags, re.MULTILINE):
+            if 'Status_' + name not in values:
+                errors.append(f'{sam / resource}: 状态 {name} 缺少资源')
     if errors:
         print('\n'.join(errors), file=sys.stderr)
         return 1

@@ -9,6 +9,7 @@ using System.IO.Compression;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.Loader;
+using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
@@ -70,6 +71,9 @@ internal static class Program
             string chinese = TestLanguage("zh-Hans", "设置 DAT 规则", "不压缩", "更新 DAT");
             string fallback = TestLanguage("fr-FR", "Set DAT Rules", "Uncompressed", "Update DATs");
             Assert(english == chinese && english == fallback, "不同语言保存的规则值不一致");
+            TestSamProcess("en");
+            TestSamProcess("zh-Hans");
+            TestSamProcess("unsupported-language");
             TestHashBoundary();
             TestCollisionRepairFailure();
             if (args.Length == 4)
@@ -77,6 +81,7 @@ internal static class Program
                 string realEnglish = TestRealFixture("en", args[3]);
                 string realChinese = TestRealFixture("zh-Hans", args[3]);
                 Assert(realEnglish == realChinese, "真实样本的中英文扫描结果不一致");
+                TestSam("zh-Hans", Path.Combine(args[3], @"RomRoot\Real1941\1941.zip"));
             }
             string fullDat = Environment.GetEnvironmentVariable("RV_FBNEO_FULL_FIXTURE");
             if (!string.IsNullOrEmpty(fullDat))
@@ -288,6 +293,7 @@ internal static class Program
         else
             Assert(snapshot == _referenceSnapshot, language + " 样本扫描或修复候选状态与英文不一致");
         TestAuxiliaryForms(language, settings);
+        TestSam(language, null);
         string repaired = TestRepair(language, workingDirectory, settings);
         if (_referenceRepairedSnapshot == null)
             _referenceRepairedSnapshot = repaired;
@@ -365,6 +371,237 @@ internal static class Program
     private static string ReadField(object value, string field)
     {
         return value.GetType().GetField(field).GetValue(value).ToString();
+    }
+
+    private static void TestSam(string language, string source)
+    {
+        CultureInfo ui = CultureInfo.GetCultureInfo(language);
+        CultureInfo.DefaultThreadCurrentUICulture = ui;
+        Thread.CurrentThread.CurrentUICulture = ui;
+        bool chinese = language == "zh-Hans";
+        string directory = Path.Combine(_testDirectory, "SAM-" + language + (source == null ? "" : "-real"));
+        Directory.CreateDirectory(directory);
+        string zipPath = Path.Combine(directory, "sample.zip");
+        if (source != null)
+            File.Copy(source, zipPath);
+        else
+        {
+            // 刻意乱序，以便真实触发重新整理，文件均由测试生成。
+            using ZipArchive zip = ZipFile.Open(zipPath, ZipArchiveMode.Create);
+            foreach (string name in new[] { "z.bin", "a.bin" })
+            {
+                using StreamWriter writer = new StreamWriter(zip.CreateEntry(name).Open());
+                writer.Write("SAM localization " + name);
+            }
+        }
+        byte[] originalBytes = SHA256.HashData(File.ReadAllBytes(zipPath));
+        string originalContents = ZipContents(zipPath);
+        if (source != null)
+            Assert(originalContents.Split('\n').Length == 19, "SAM 真实样本并非 19 个文件");
+
+        Assembly sam = Assembly.LoadFrom(Path.Combine(_appDirectory, "TrrntZipUICore.dll"));
+        Assembly zipAssembly = Assembly.LoadFrom(Path.Combine(_appDirectory, "TrrntZip.dll"));
+        Type settingsType = zipAssembly.GetType("TrrntZipUICore.TzipSettings", true);
+        settingsType.GetField("outDir").SetValue(null, directory);
+        object settings = Activator.CreateInstance(settingsType);
+        settingsType.GetField("ProcCount").SetValue(settings, 1);
+        settingsType.GetMethod("WriteConfig").Invoke(null, new[] { settings });
+        Type formType = sam.GetType("TrrntZipUICore.FrmTrrntzip", true);
+        Type statusType = zipAssembly.GetType("TrrntZip.TrrntZipStatus", true);
+        Type structureType = Assembly.LoadFrom(Path.Combine(_appDirectory, "Compress.dll")).GetType("Compress.StructuredZip.ZipStructure", true);
+        object structure = Enum.Parse(structureType, "ZipTrrnt");
+        MethodInfo format = formType.GetMethod("FormatStatus", BindingFlags.Static | BindingFlags.NonPublic);
+        foreach ((int status, string english, string translated) in new[] {
+            (1, "Valid TrrntZip", "有效 TrrntZip"), (2, "Re Struc TrrntZip", "已重新整理 TrrntZip"),
+            (4096, "Needs Repair TrrntZip", "需要修复 TrrntZip"), (4098, "Repaired TrrntZip", "已修复 TrrntZip"),
+            (4, "CorruptZip", "压缩包损坏"), (36, "CorruptZip, Unsorted", "压缩包损坏, 未排序"),
+            (256, "Cancel", "已取消"), (8192, "DryRun", "试运行"), (16384, "16384", "16384") })
+        {
+            string actual = (string)format.Invoke(null, new[] { Enum.ToObject(statusType, status), structure });
+            Assert(actual == (chinese ? translated : english), language + " SAM 状态错误：" + actual);
+        }
+        using (Form errorLog = (Form)Activator.CreateInstance(sam.GetType("TrrntZipUICore.frmErrorLog", true)))
+            Assert(errorLog.Text == (chinese ? "错误日志" : "ErrorLog"), language + " SAM 错误日志标题错误");
+
+        Form form = (Form)Activator.CreateInstance(formType);
+        try
+        {
+            form.Show();
+            Application.DoEvents();
+            Assert(Find<Label>(form, "label2").Text == (chinese ? "输入：" : "Input:"), language + " SAM 输入标签错误");
+            Assert(Find<Label>(form, "label3").Text == (chinese ? "输出：" : "Output:"), language + " SAM 输出标签错误");
+            Assert(Find<Label>(form, "label1").Text == (chinese ? "← 拖入文件或文件夹" : "<-- drop Files/Dirs here"), language + " SAM 拖放提示错误");
+            ComboBox input = Find<ComboBox>(form, "cboInType");
+            ComboBox output = Find<ComboBox>(form, "cboOutType");
+            CheckBox dryRun = Find<CheckBox>(form, "chkDryRun");
+            DataGridView grid = Find<DataGridView>(form, "dataGrid");
+            Assert(dryRun.Text == (chinese ? "试运行" : "Dry Run"), language + " SAM 试运行标签错误");
+            Assert((string)input.Items[3] == (chinese ? "文件" : "Files") && (string)input.Items[5] == (chinese ? "全部" : "All"), language + " SAM 输入选项错误");
+            Assert((string)output.Items[6] == (chinese ? "修复并保留原格式" : "Repair keep original"), language + " SAM 修复选项错误");
+            Assert(grid.Columns[0].HeaderText == (chinese ? "文件名" : "FileName") && grid.Columns[1].HeaderText == (chinese ? "状态" : "Status"), language + " SAM 列标题错误");
+            input.SelectedIndex = 4;
+            output.SelectedIndex = 6;
+            Assert(input.SelectedIndex == 2 && output.SelectedIndex == 6, language + " SAM 选项联动改变了原有编号");
+            object saved = settingsType.GetMethod("ReadConfig").Invoke(null, null);
+            Assert((int)settingsType.GetField("InZip").GetValue(saved) == 2 && (int)settingsType.GetField("OutZip").GetValue(saved) == 6, language + " SAM 持久化的选项编号错误");
+            output.SelectedIndex = 0;
+            input.SelectedIndex = 0;
+            dryRun.Checked = true;
+            string dryStatus = RunSamDrop(form, formType, zipPath);
+            Assert(SHA256.HashData(File.ReadAllBytes(zipPath)).SequenceEqual(originalBytes), language + " SAM 试运行改变了文件");
+            Assert(!string.IsNullOrEmpty(dryStatus), language + " SAM 试运行没有结果");
+            dryRun.Checked = false;
+            string actualStatus = RunSamDrop(form, formType, zipPath);
+            string restructured = chinese ? "已重新整理 TrrntZip" : "Re Struc TrrntZip";
+            string repaired = chinese ? "已修复 TrrntZip" : "Repaired TrrntZip";
+            string valid = chinese ? "有效 TrrntZip" : "Valid TrrntZip";
+            Assert(actualStatus == restructured || actualStatus == repaired || (source != null && actualStatus == valid), language + " SAM 整理状态错误：" + actualStatus);
+            Assert(ZipContents(zipPath) == originalContents, language + " SAM 整理改变了压缩包的文件内容");
+            if (source == null)
+                Assert(!SHA256.HashData(File.ReadAllBytes(zipPath)).SequenceEqual(originalBytes), language + " SAM 未执行预期的归档整理");
+            Console.WriteLine(language + "：SAM 试运行和归档整理通过" + (source == null ? "（自制 ZIP）" : "（1941.zip 的隔离副本）"));
+        }
+        finally
+        {
+            if ((bool)formType.GetField("_working", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(form))
+            {
+                formType.GetMethod("btnCancel_Click", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(form, new object[] { form, EventArgs.Empty });
+                Stopwatch timeout = Stopwatch.StartNew();
+                while ((bool)formType.GetField("_working", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(form) && timeout.Elapsed < TimeSpan.FromSeconds(10))
+                {
+                    Application.DoEvents();
+                    Thread.Sleep(20);
+                }
+            }
+            bool stillWorking = (bool)formType.GetField("_working", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(form);
+            if (stillWorking)
+            {
+                // 失败时避免未完成的后台队列阻止隔离测试进程退出。
+                object queue = zipAssembly.GetType("TrrntZip.MainQueue", true).GetField("bccFile").GetValue(null);
+                queue.GetType().GetMethod("CompleteAdding").Invoke(queue, null);
+                foreach (object worker in (IEnumerable)formType.GetField("_threads", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(form))
+                    ((Thread)worker.GetType().GetField("thread").GetValue(worker)).IsBackground = true;
+            }
+            else
+                form.Close();
+            form.Dispose();
+            // SAM 通常作为独立进程运行；同一测试进程依次创建窗口时重置已释放的队列。
+            zipAssembly.GetType("TrrntZip.MainQueue", true).GetField("bccFile").SetValue(null, null);
+        }
+    }
+
+    private static string RunSamDrop(Form form, Type formType, string path)
+    {
+        DataObject data = new DataObject();
+        data.SetData(DataFormats.FileDrop, new[] { path });
+        DragEventArgs args = new DragEventArgs(data, 0, 0, 0, DragDropEffects.Copy, DragDropEffects.Copy);
+        formType.GetMethod("PDragDrop", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(form, new object[] { form, args });
+        DataGridView grid = Find<DataGridView>(form, "dataGrid");
+        FieldInfo working = formType.GetField("_working", BindingFlags.Instance | BindingFlags.NonPublic);
+        Stopwatch timeout = Stopwatch.StartNew();
+        while (timeout.Elapsed < TimeSpan.FromSeconds(30))
+        {
+            Application.DoEvents();
+            if (!(bool)working.GetValue(form) && grid.Rows.Count == 1 && grid.Rows[0].Cells[1].Value is string result)
+                return result;
+            Thread.Sleep(20);
+        }
+        throw new TimeoutException($"SAM 未在 30 秒内完成：{path}，工作中={working.GetValue(form)}，" +
+            $"已处理={formType.GetField("FileCountProcessed", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(form)}，" +
+            $"总数={formType.GetField("FileCount", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(form)}，行数={grid.Rows.Count}");
+    }
+
+    private static string ZipContents(string path)
+    {
+        using ZipArchive archive = ZipFile.OpenRead(path);
+        return string.Join("\n", archive.Entries.OrderBy(entry => entry.FullName, StringComparer.Ordinal).Select(entry =>
+        {
+            using Stream content = entry.Open();
+            return entry.FullName + "|" + entry.Length + "|" + Convert.ToHexString(SHA256.HashData(content));
+        }));
+    }
+
+    private delegate bool EnumWindowCallback(IntPtr window, IntPtr state);
+
+    [DllImport("user32.dll")]
+    private static extern bool EnumWindows(EnumWindowCallback callback, IntPtr state);
+
+    [DllImport("user32.dll")]
+    private static extern bool EnumChildWindows(IntPtr parent, EnumWindowCallback callback, IntPtr state);
+
+    [DllImport("user32.dll")]
+    private static extern uint GetWindowThreadProcessId(IntPtr window, out uint processId);
+
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+    private static extern int GetWindowText(IntPtr window, StringBuilder text, int maximum);
+
+    [DllImport("user32.dll")]
+    private static extern bool PostMessage(IntPtr window, uint message, IntPtr wParam, IntPtr lParam);
+
+    private static string WindowText(IntPtr window)
+    {
+        StringBuilder text = new StringBuilder(1024);
+        GetWindowText(window, text, text.Capacity);
+        return text.ToString();
+    }
+
+    private static void TestSamProcess(string language)
+    {
+        string directory = Path.Combine(_testDirectory, "SAM-process-" + language);
+        Directory.CreateDirectory(directory);
+        Directory.SetCurrentDirectory(directory);
+        _settingsType.GetMethod("checkdirs").Invoke(null, null);
+        object settings = _settingsType.GetMethod("SetDefaults").Invoke(null, new object[] { null });
+        _settingsType.GetField("UILanguage").SetValue(settings, language);
+        _settingsType.GetField("rvSettings").SetValue(null, settings);
+        _settingsType.GetMethod("WriteConfig").Invoke(null, null);
+
+        Type samSettings = Assembly.LoadFrom(Path.Combine(_appDirectory, "TrrntZip.dll")).GetType("TrrntZipUICore.TzipSettings", true);
+        samSettings.GetField("outDir").SetValue(null, Path.Combine(directory, "config"));
+        object samConfig = Activator.CreateInstance(samSettings);
+        samSettings.GetField("ProcCount").SetValue(samConfig, 1);
+        samSettings.GetMethod("WriteConfig").Invoke(null, new[] { samConfig });
+
+        ProcessStartInfo start = new ProcessStartInfo(Path.Combine(_appDirectory, "ROMVault38.exe"), "sam")
+        {
+            WorkingDirectory = directory,
+            UseShellExecute = false
+        };
+        using Process process = Process.Start(start);
+        IntPtr samWindow = IntPtr.Zero;
+        try
+        {
+            Stopwatch timeout = Stopwatch.StartNew();
+            while (samWindow == IntPtr.Zero && timeout.Elapsed < TimeSpan.FromSeconds(30) && !process.HasExited)
+            {
+                EnumWindows((window, _) =>
+                {
+                    GetWindowThreadProcessId(window, out uint pid);
+                    if (pid == process.Id && WindowText(window).StartsWith("SAM-UI", StringComparison.Ordinal))
+                        samWindow = window;
+                    return true;
+                }, IntPtr.Zero);
+                Application.DoEvents();
+                Thread.Sleep(50);
+            }
+            Assert(samWindow != IntPtr.Zero, language + " 独立 SAM 进程未显示窗口");
+            List<string> labels = new List<string>();
+            EnumChildWindows(samWindow, (window, _) => { labels.Add(WindowText(window)); return true; }, IntPtr.Zero);
+            string expected = language == "zh-Hans" ? "输入：" : "Input:";
+            Assert(labels.Contains(expected), language + " 独立 SAM 进程未读取保存的语言设置，标签：" + string.Join("|", labels.Where(value => !string.IsNullOrEmpty(value))));
+            Assert(PostMessage(samWindow, 0x0010, IntPtr.Zero, IntPtr.Zero), language + " 无法关闭独立 SAM 窗口");
+            Assert(process.WaitForExit(10000), language + " 独立 SAM 进程关闭超时");
+            Assert(process.ExitCode == 0, language + " 独立 SAM 进程异常退出：" + process.ExitCode);
+            Console.WriteLine(language + "：独立 SAM 进程读取语言设置并正常退出");
+        }
+        finally
+        {
+            if (!process.HasExited)
+            {
+                process.Kill();
+                process.WaitForExit();
+            }
+        }
     }
 
     private static void CopyFixture(string destination)

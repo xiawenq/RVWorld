@@ -173,7 +173,7 @@
             label3.Name = "label3";
             label3.Size = new System.Drawing.Size(48, 15);
             label3.TabIndex = 12;
-            label3.Text = "Output:";
+            resources.ApplyResources(label3, "label3");
             // 
             // label2
             // 
@@ -183,7 +183,7 @@
             label2.Name = "label2";
             label2.Size = new System.Drawing.Size(38, 15);
             label2.TabIndex = 11;
-            label2.Text = "Input:";
+            resources.ApplyResources(label2, "label2");
             // 
             // chkDryRun
             // 
@@ -194,7 +194,7 @@
             chkDryRun.Name = "chkDryRun";
             chkDryRun.Size = new System.Drawing.Size(68, 19);
             chkDryRun.TabIndex = 10;
-            chkDryRun.Text = "Dry Run";
+            resources.ApplyResources(chkDryRun, "chkDryRun");
             chkDryRun.UseVisualStyleBackColor = true;
             chkDryRun.CheckedChanged += chkDryRun_CheckedChanged;
             // 
@@ -202,7 +202,7 @@
             // 
             cboOutType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             cboOutType.FormattingEnabled = true;
-            cboOutType.Items.AddRange(new object[] { "Zip-Torrent", "Zip-ZSTD", "7Z-ZSTD", "7Z-ZSTD-Solid", "7Z-LZMA", "7Z-LZMA-Solid", "Repair keep original" });
+            cboOutType.Items.AddRange(new object[] { "Zip-Torrent", "Zip-ZSTD", "7Z-ZSTD", "7Z-ZSTD-Solid", "7Z-LZMA", "7Z-LZMA-Solid", resources.GetString("OutputRepair") });
             cboOutType.Location = new System.Drawing.Point(143, 165);
             cboOutType.Margin = new System.Windows.Forms.Padding(4);
             cboOutType.Name = "cboOutType";
@@ -214,7 +214,7 @@
             // 
             cboInType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             cboInType.FormattingEnabled = true;
-            cboInType.Items.AddRange(new object[] { "ZIP", "7Z", "ZIP & 7Z", "Files", "Directories", "All" });
+            cboInType.Items.AddRange(new object[] { "ZIP", "7Z", "ZIP & 7Z", resources.GetString("InputFiles"), resources.GetString("InputDirectories"), resources.GetString("InputAll") });
             cboInType.Location = new System.Drawing.Point(143, 140);
             cboInType.Margin = new System.Windows.Forms.Padding(4);
             cboInType.Name = "cboInType";
@@ -230,7 +230,7 @@
             label1.Name = "label1";
             label1.Size = new System.Drawing.Size(130, 15);
             label1.TabIndex = 4;
-            label1.Text = "<-- drop Files/Dirs here";
+            resources.ApplyResources(label1, "label1");
             // 
             // lblTotalStatus
             // 
@@ -293,7 +293,7 @@
             // FileName
             // 
             FileName.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            FileName.HeaderText = "FileName";
+            resources.ApplyResources(FileName, "FileName");
             FileName.MinimumWidth = 200;
             FileName.Name = "FileName";
             FileName.ReadOnly = true;
@@ -301,7 +301,7 @@
             // Status
             // 
             Status.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
-            Status.HeaderText = "Status";
+            resources.ApplyResources(Status, "Status");
             Status.MinimumWidth = 8;
             Status.Name = "Status";
             Status.ReadOnly = true;
