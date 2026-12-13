@@ -283,8 +283,8 @@ namespace ROMVault
         {
             SaveFileDialog browse = new SaveFileDialog
             {
-                Filter = "DAT file|*.dat",
-                Title = "Save an Dat File",
+                Filter = UiStrings.GetString("SaveDatFilter"),
+                Title = UiStrings.GetString("SaveDatTitle"),
                 FileName = _clickedTree.Name
             };
 

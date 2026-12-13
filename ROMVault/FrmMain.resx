@@ -1849,4 +1849,6 @@
   <data name="FixDatAll" xml:space="preserve"><value>Please select fixdat files destination. NOTE: reports will include both Missing, MIA and Fixable items</value></data>
   <data name="OutputDirectoryMissing" xml:space="preserve"><value>Output Directory Not Found.</value></data>
   <data name="ErrorTitle" xml:space="preserve"><value>Error</value></data>
+  <data name="SaveDatFilter" xml:space="preserve"><value>DAT file|*.dat</value></data>
+  <data name="SaveDatTitle" xml:space="preserve"><value>Save an Dat File</value></data>
 </root>

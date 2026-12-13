@@ -1,5 +1,6 @@
 ﻿using System;
 using System.IO;
+using System.ComponentModel;
 using System.Linq;
 using System.Windows.Forms;
 using RomVaultCore;
@@ -10,6 +11,7 @@ namespace ROMVault
 {
     internal static class Report
     {
+        private static readonly ComponentResourceManager UiStrings = new ComponentResourceManager(typeof(Report));
         private static StreamWriter _ts;
 
         private static int _fileNameLength;
@@ -43,16 +45,20 @@ namespace ROMVault
             return " (" + DateTime.Now.ToString("yyyy-MM-dd HH-mm-ss") + ")";
         }
 
-        public static void GenerateReport()
+        internal static SaveFileDialog CreateReportDialog(bool fixing)
         {
-            SaveFileDialog saveFileDialog1 = new SaveFileDialog
+            return new SaveFileDialog
             {
-                Title = @"Generate Full Report",
-                FileName = @"RVFullReport" + CleanTime() + ".txt",
-                Filter = @"Rom Vault Report (*.txt)|*.txt|All Files (*.*)|*.*",
+                Title = UiStrings.GetString(fixing ? "FixTitle" : "FullTitle"),
+                FileName = (fixing ? "RVFixReport" : "RVFullReport") + CleanTime() + ".txt",
+                Filter = UiStrings.GetString(fixing ? "FixFilter" : "FullFilter"),
                 FilterIndex = 1
             };
+        }
 
+        public static void GenerateReport()
+        {
+            using SaveFileDialog saveFileDialog1 = CreateReportDialog(false);
             if (saveFileDialog1.ShowDialog() == DialogResult.OK)
             {
                 _ts = new StreamWriter(saveFileDialog1.FileName);
@@ -76,14 +82,7 @@ namespace ROMVault
 
         public static void GenerateFixReport()
         {
-            SaveFileDialog saveFileDialog1 = new SaveFileDialog
-            {
-                Title = @"Generate Fix Report",
-                FileName = @"RVFixReport" + CleanTime() + ".txt",
-                Filter = @"Rom Vault Fixing Report (*.txt)|*.txt|All Files (*.*)|*.*",
-                FilterIndex = 1
-            };
-
+            using SaveFileDialog saveFileDialog1 = CreateReportDialog(true);
             if (saveFileDialog1.ShowDialog() == DialogResult.OK)
             {
                 _ts = new StreamWriter(saveFileDialog1.FileName);

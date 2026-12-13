@@ -324,6 +324,19 @@ internal static class Program
     private static void TestAuxiliaryForms(string language, object settings)
     {
         bool chinese = language == "zh-Hans";
+        Type reportType = _app.GetType("ROMVault.Report", true);
+        MethodInfo createReportDialog = reportType.GetMethod("CreateReportDialog", BindingFlags.Static | BindingFlags.NonPublic);
+        foreach (bool fixing in new[] { false, true })
+        {
+            using SaveFileDialog dialog = (SaveFileDialog)createReportDialog.Invoke(null, new object[] { fixing });
+            string title = chinese ? (fixing ? "生成修复报告" : "生成完整报告") :
+                (fixing ? "Generate Fix Report" : "Generate Full Report");
+            string filter = chinese ? (fixing ? "RomVault 修复报告 (*.txt)|*.txt|所有文件 (*.*)|*.*" : "RomVault 报告 (*.txt)|*.txt|所有文件 (*.*)|*.*") :
+                (fixing ? "Rom Vault Fixing Report (*.txt)|*.txt|All Files (*.*)|*.*" : "Rom Vault Report (*.txt)|*.txt|All Files (*.*)|*.*");
+            Assert(dialog.Title == title && dialog.Filter == filter && dialog.FilterIndex == 1, language + " 报告保存对话框错误");
+            Assert(dialog.FileName.StartsWith(fixing ? "RVFixReport (" : "RVFullReport (", StringComparison.Ordinal) &&
+                dialog.FileName.EndsWith(").txt", StringComparison.Ordinal), language + " 报告默认文件名发生变化");
+        }
         Type keyType = _app.GetType("ROMVault.FrmKey", true);
         using (Form key = (Form)Activator.CreateInstance(keyType))
         {

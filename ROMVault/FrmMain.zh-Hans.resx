@@ -68,4 +68,6 @@
   <data name="FixDatAll" xml:space="preserve"><value>请选择修复 DAT 的输出目录。注意：报告包含缺失、MIA 和可修复项。</value></data>
   <data name="OutputDirectoryMissing" xml:space="preserve"><value>找不到输出目录。</value></data>
   <data name="ErrorTitle" xml:space="preserve"><value>错误</value></data>
+  <data name="SaveDatFilter" xml:space="preserve"><value>DAT 文件|*.dat</value></data>
+  <data name="SaveDatTitle" xml:space="preserve"><value>保存 DAT 文件</value></data>
 </root>
