@@ -1,6 +1,6 @@
 # 本地化运行验证
 
-这是无第三方测试包的 Windows 桌面程序，加载已经构建的 `ROMVault38.dll` 和卫星资源。它在独立目录中检查旧配置、语言回退、界面文字和规则持久化；使用自制样本验证 DAT 哈希、Level2 扫描、缓存恢复、修复候选及实际修复，比较各语言下的文件状态和修复后内容。
+这是无第三方测试包的 Windows 桌面程序，加载已经构建的 `ROMVault38.dll` 和卫星资源。它在独立目录中检查旧配置、语言回退、界面文字和规则持久化；使用自制样本验证 DAT 哈希、扫描、缓存恢复、修复候选及实际修复，比较各语言下的文件状态和修复后内容。CRC 碰撞样本只用于候选查找，不执行修复。
 
 用装有 Python 3 和 .NET 10 Windows SDK 的环境构建，先在空目录生成样本，然后传入应用构建目录、测试输出目录和样本目录：
 
@@ -8,6 +8,7 @@
 dotnet build tests\LocalizationSmoke\LocalizationSmoke.csproj -c Release
 mkdir C:\rv-fixture
 python tests\fixtures\create_synthetic_set.py C:\rv-fixture
+python tests\fixtures\create_hash_boundary_set.py C:\rv-fixture\hash-boundary
 tests\LocalizationSmoke\bin\Release\net10.0-windows\LocalizationSmoke.exe <应用构建目录> <测试输出目录> C:\rv-fixture
 ```
 
