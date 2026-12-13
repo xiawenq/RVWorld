@@ -53,7 +53,7 @@ def main():
                     if key not in english:
                         errors.append(f'{code}: UiStrings 引用了不存在的默认资源 {key}')
         if designer.exists():
-            for name in re.findall(r'resources\.ApplyResources\(\w+,\s*"([\w$]+)"\)', designer.read_text(encoding='utf-8-sig')):
+            for name in re.findall(r'resources\.ApplyResources\((?:this\.)?\w+,\s*"([\w$]+)"\)', designer.read_text(encoding='utf-8-sig')):
                 if not any(key.startswith(name + '.') for key in english):
                     errors.append(f'{designer}: 控件 {name} 缺少默认资源')
     if errors:

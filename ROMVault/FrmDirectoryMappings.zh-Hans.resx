@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="CPath.HeaderText" xml:space="preserve"><value>规则路径</value></data>
+  <data name="CLocation.HeaderText" xml:space="preserve"><value>目录位置</value></data>
+  <data name="btnDeleteSelected.Text" xml:space="preserve"><value>删除所选</value></data>
+  <data name="btnDelete.Text" xml:space="preserve"><value>删除</value></data>
+  <data name="btnSet.Text" xml:space="preserve"><value>应用</value></data>
+  <data name="lblROMLocation.Text" xml:space="preserve"><value>目录位置：</value></data>
+  <data name="lblDATLocation.Text" xml:space="preserve"><value>规则路径：</value></data>
+  <data name="lblDelete.Text" xml:space="preserve"><value>现有映射</value></data>
+  <data name="btnClose.Text" xml:space="preserve"><value>完成</value></data>
+  <data name="btnResetAll.Text" xml:space="preserve"><value>全部重置</value></data>
+  <data name="$this.Text" xml:space="preserve"><value>设置目录映射</value></data>
+  <data name="ChooseMappingTip" xml:space="preserve"><value>为此路径选择新的目录映射位置。</value></data>
+  <data name="ClearMappingTip" xml:space="preserve"><value>清除目录映射。&#10;此规则的压缩包和勾选选项仍会应用于所选目录。</value></data>
+  <data name="ChooseFolder" xml:space="preserve"><value>请选择此 ROM 集合的文件夹</value></data>
+  <data name="NoDirectory" xml:space="preserve"><value>必须选择一个目录。</value></data>
+  <data name="NoDirectoryTitle" xml:space="preserve"><value>未选择目录</value></data>
+  <data name="MissingDirectory" xml:space="preserve"><value>所选目录不存在。</value></data>
+  <data name="MissingDirectoryTitle" xml:space="preserve"><value>目录不存在</value></data>
+  <data name="CannotDeleteBase" xml:space="preserve"><value>不能删除基础 RomVault 目录映射</value></data>
+  <data name="CannotDeleteRule" xml:space="preserve"><value>不能删除 {0} 的目录设置</value></data>
+  <data name="RuleCaption" xml:space="preserve"><value>RomVault ROM 位置</value></data>
+  <data name="EditMappingTitle" xml:space="preserve"><value>编辑现有目录 / DAT 映射</value></data>
+</root>

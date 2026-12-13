@@ -122,7 +122,7 @@
             // 
             this.CDAT.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
             this.CDAT.FillWeight = 50F;
-            this.CDAT.HeaderText = "Rule Path";
+            resources.ApplyResources(this.CDAT, "CDAT");
             this.CDAT.MinimumWidth = 8;
             this.CDAT.Name = "CDAT";
             this.CDAT.ReadOnly = true;
@@ -131,7 +131,7 @@
             // 
             this.CArchiveType.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
             this.CArchiveType.FillWeight = 20F;
-            this.CArchiveType.HeaderText = "Archive Type";
+            resources.ApplyResources(this.CArchiveType, "CArchiveType");
             this.CArchiveType.MinimumWidth = 8;
             this.CArchiveType.Name = "CArchiveType";
             this.CArchiveType.ReadOnly = true;
@@ -140,7 +140,7 @@
             // 
             this.CMergeType.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
             this.CMergeType.FillWeight = 20F;
-            this.CMergeType.HeaderText = "Merge Type";
+            resources.ApplyResources(this.CMergeType, "CMergeType");
             this.CMergeType.MinimumWidth = 8;
             this.CMergeType.Name = "CMergeType";
             this.CMergeType.ReadOnly = true;
@@ -149,7 +149,7 @@
             // 
             this.CSingleArchive.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
             this.CSingleArchive.FillWeight = 10F;
-            this.CSingleArchive.HeaderText = "Single";
+            resources.ApplyResources(this.CSingleArchive, "CSingleArchive");
             this.CSingleArchive.MinimumWidth = 8;
             this.CSingleArchive.Name = "CSingleArchive";
             this.CSingleArchive.ReadOnly = true;
@@ -163,7 +163,7 @@
             this.btnDeleteSelected.Name = "btnDeleteSelected";
             this.btnDeleteSelected.Size = new System.Drawing.Size(96, 25);
             this.btnDeleteSelected.TabIndex = 11;
-            this.btnDeleteSelected.Text = "Delete Selected";
+            resources.ApplyResources(this.btnDeleteSelected, "btnDeleteSelected");
             this.btnDeleteSelected.UseVisualStyleBackColor = true;
             this.btnDeleteSelected.Click += new System.EventHandler(this.BtnDeleteSelectedClick);
             // 
@@ -174,7 +174,7 @@
             this.btnDelete.Name = "btnDelete";
             this.btnDelete.Size = new System.Drawing.Size(59, 24);
             this.btnDelete.TabIndex = 39;
-            this.btnDelete.Text = "Delete";
+            resources.ApplyResources(this.btnDelete, "btnDelete");
             this.btnDelete.UseVisualStyleBackColor = true;
             this.btnDelete.Click += new System.EventHandler(this.BtnDeleteClick);
             // 
@@ -185,7 +185,7 @@
             this.btnSet.Name = "btnSet";
             this.btnSet.Size = new System.Drawing.Size(59, 25);
             this.btnSet.TabIndex = 14;
-            this.btnSet.Text = "Apply";
+            resources.ApplyResources(this.btnSet, "btnSet");
             this.btnSet.UseVisualStyleBackColor = true;
             this.btnSet.Click += new System.EventHandler(this.BtnApplyClick);
             // 
@@ -210,7 +210,7 @@
             this.lblDATLocation.Name = "lblDATLocation";
             this.lblDATLocation.Size = new System.Drawing.Size(57, 13);
             this.lblDATLocation.TabIndex = 10;
-            this.lblDATLocation.Text = "Rule Path:";
+            resources.ApplyResources(this.lblDATLocation, "lblDATLocation");
             // 
             // lblDelete
             // 
@@ -220,7 +220,7 @@
             this.lblDelete.Name = "lblDelete";
             this.lblDelete.Size = new System.Drawing.Size(111, 13);
             this.lblDelete.TabIndex = 15;
-            this.lblDelete.Text = "Existing Dat Rules";
+            resources.ApplyResources(this.lblDelete, "lblDelete");
             // 
             // btnClose
             // 
@@ -229,7 +229,7 @@
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(96, 25);
             this.btnClose.TabIndex = 16;
-            this.btnClose.Text = "Done";
+            resources.ApplyResources(this.btnClose, "btnClose");
             this.btnClose.UseVisualStyleBackColor = true;
             this.btnClose.Click += new System.EventHandler(this.BtnCloseClick);
             // 
@@ -240,7 +240,7 @@
             this.btnResetAll.Name = "btnResetAll";
             this.btnResetAll.Size = new System.Drawing.Size(96, 25);
             this.btnResetAll.TabIndex = 17;
-            this.btnResetAll.Text = "Reset All";
+            resources.ApplyResources(this.btnResetAll, "btnResetAll");
             this.btnResetAll.UseVisualStyleBackColor = true;
             this.btnResetAll.Click += new System.EventHandler(this.BtnResetAllClick);
             // 
@@ -264,7 +264,7 @@
             this.tabDirMerge.Padding = new System.Windows.Forms.Padding(3);
             this.tabDirMerge.Size = new System.Drawing.Size(600, 210);
             this.tabDirMerge.TabIndex = 0;
-            this.tabDirMerge.Text = "Directory/Merge Rules";
+            resources.ApplyResources(this.tabDirMerge, "tabDirMerge");
             this.tabDirMerge.UseVisualStyleBackColor = true;
             // 
             // groupBox2
@@ -291,7 +291,7 @@
             this.groupBox2.Size = new System.Drawing.Size(573, 142);
             this.groupBox2.TabIndex = 50;
             this.groupBox2.TabStop = false;
-            this.groupBox2.Text = "DAT Rule Settings";
+            resources.ApplyResources(this.groupBox2, "groupBox2");
             // 
             // lblArchiveCompression
             // 
@@ -301,7 +301,7 @@
             this.lblArchiveCompression.Name = "lblArchiveCompression";
             this.lblArchiveCompression.Size = new System.Drawing.Size(97, 13);
             this.lblArchiveCompression.TabIndex = 48;
-            this.lblArchiveCompression.Text = "Compression Type:";
+            resources.ApplyResources(this.lblArchiveCompression, "lblArchiveCompression");
             // 
             // cboCompression
             // 
@@ -320,7 +320,7 @@
             this.chkConvertWhenFixing.Name = "chkConvertWhenFixing";
             this.chkConvertWhenFixing.Size = new System.Drawing.Size(120, 17);
             this.chkConvertWhenFixing.TabIndex = 49;
-            this.chkConvertWhenFixing.Text = "Convert when fixing";
+            resources.ApplyResources(this.chkConvertWhenFixing, "chkConvertWhenFixing");
             this.chkConvertWhenFixing.UseVisualStyleBackColor = true;
             // 
             // cboHeaderType
@@ -341,7 +341,7 @@
             this.lblHeaderType.Name = "lblHeaderType";
             this.lblHeaderType.Size = new System.Drawing.Size(72, 13);
             this.lblHeaderType.TabIndex = 45;
-            this.lblHeaderType.Text = "Header Type:";
+            resources.ApplyResources(this.lblHeaderType, "lblHeaderType");
             // 
             // lblArchiveType
             // 
@@ -351,7 +351,7 @@
             this.lblArchiveType.Name = "lblArchiveType";
             this.lblArchiveType.Size = new System.Drawing.Size(73, 13);
             this.lblArchiveType.TabIndex = 30;
-            this.lblArchiveType.Text = "Archive Type:";
+            resources.ApplyResources(this.lblArchiveType, "lblArchiveType");
             // 
             // cboFileType
             // 
@@ -371,7 +371,7 @@
             this.chkFileTypeOverride.Name = "chkFileTypeOverride";
             this.chkFileTypeOverride.Size = new System.Drawing.Size(120, 17);
             this.chkFileTypeOverride.TabIndex = 31;
-            this.chkFileTypeOverride.Text = "Override DAT";
+            resources.ApplyResources(this.chkFileTypeOverride, "chkFileTypeOverride");
             this.chkFileTypeOverride.UseVisualStyleBackColor = true;
             // 
             // cboMergeType
@@ -402,7 +402,7 @@
             this.lblMergeType.Name = "lblMergeType";
             this.lblMergeType.Size = new System.Drawing.Size(67, 13);
             this.lblMergeType.TabIndex = 33;
-            this.lblMergeType.Text = "Merge Type:";
+            resources.ApplyResources(this.lblMergeType, "lblMergeType");
             // 
             // chkUseDescription
             // 
@@ -411,7 +411,7 @@
             this.chkUseDescription.Name = "chkUseDescription";
             this.chkUseDescription.Size = new System.Drawing.Size(297, 19);
             this.chkUseDescription.TabIndex = 42;
-            this.chkUseDescription.Text = "Use description (instead of name)  for auto added paths";
+            resources.ApplyResources(this.chkUseDescription, "chkUseDescription");
             this.chkUseDescription.UseVisualStyleBackColor = true;
             // 
             // chkMergeTypeOverride
@@ -421,7 +421,7 @@
             this.chkMergeTypeOverride.Name = "chkMergeTypeOverride";
             this.chkMergeTypeOverride.Size = new System.Drawing.Size(118, 17);
             this.chkMergeTypeOverride.TabIndex = 34;
-            this.chkMergeTypeOverride.Text = "Override DAT";
+            resources.ApplyResources(this.chkMergeTypeOverride, "chkMergeTypeOverride");
             this.chkMergeTypeOverride.UseVisualStyleBackColor = true;
             // 
             // cboFilterType
@@ -441,7 +441,7 @@
             this.chkSingleArchive.Name = "chkSingleArchive";
             this.chkSingleArchive.Size = new System.Drawing.Size(95, 19);
             this.chkSingleArchive.TabIndex = 35;
-            this.chkSingleArchive.Text = "Single Archive";
+            resources.ApplyResources(this.chkSingleArchive, "chkSingleArchive");
             this.chkSingleArchive.UseVisualStyleBackColor = true;
             this.chkSingleArchive.CheckedChanged += new System.EventHandler(this.chkSingleArchive_CheckedChanged);
             // 
@@ -453,7 +453,7 @@
             this.lblROMCHDFilter.Name = "lblROMCHDFilter";
             this.lblROMCHDFilter.Size = new System.Drawing.Size(88, 13);
             this.lblROMCHDFilter.TabIndex = 40;
-            this.lblROMCHDFilter.Text = "ROM/CHD Filter:";
+            resources.ApplyResources(this.lblROMCHDFilter, "lblROMCHDFilter");
             // 
             // groupBox1
             // 
@@ -464,7 +464,7 @@
             this.groupBox1.Size = new System.Drawing.Size(573, 44);
             this.groupBox1.TabIndex = 49;
             this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "Multi DAT Directory Setting";
+            resources.ApplyResources(this.groupBox1, "groupBox1");
             // 
             // chkMultiDatDirOverride
             // 
@@ -473,7 +473,7 @@
             this.chkMultiDatDirOverride.Name = "chkMultiDatDirOverride";
             this.chkMultiDatDirOverride.Size = new System.Drawing.Size(220, 16);
             this.chkMultiDatDirOverride.TabIndex = 36;
-            this.chkMultiDatDirOverride.Text = "Don\'t auto add DAT directories";
+            resources.ApplyResources(this.chkMultiDatDirOverride, "chkMultiDatDirOverride");
             this.chkMultiDatDirOverride.UseVisualStyleBackColor = true;
             // 
             // tabAdvanced
@@ -484,7 +484,7 @@
             this.tabAdvanced.Padding = new System.Windows.Forms.Padding(3);
             this.tabAdvanced.Size = new System.Drawing.Size(600, 210);
             this.tabAdvanced.TabIndex = 2;
-            this.tabAdvanced.Text = "Advanced Options";
+            resources.ApplyResources(this.tabAdvanced, "tabAdvanced");
             this.tabAdvanced.UseVisualStyleBackColor = true;
             // 
             // groupBox3
@@ -501,7 +501,7 @@
             this.groupBox3.Size = new System.Drawing.Size(564, 188);
             this.groupBox3.TabIndex = 50;
             this.groupBox3.TabStop = false;
-            this.groupBox3.Text = "Advanced Options";
+            resources.ApplyResources(this.groupBox3, "groupBox3");
             // 
             // btnDown
             // 
@@ -552,7 +552,7 @@
             // Category
             // 
             this.Category.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.Category.HeaderText = "Category Priority";
+            resources.ApplyResources(this.Category, "Category");
             this.Category.MinimumWidth = 8;
             this.Category.Name = "Category";
             this.Category.ReadOnly = true;
@@ -565,7 +565,7 @@
             this.chkAddCategorySubDirs.Name = "chkAddCategorySubDirs";
             this.chkAddCategorySubDirs.Size = new System.Drawing.Size(265, 17);
             this.chkAddCategorySubDirs.TabIndex = 51;
-            this.chkAddCategorySubDirs.Text = "Add Category Sub Directories";
+            resources.ApplyResources(this.chkAddCategorySubDirs, "chkAddCategorySubDirs");
             this.chkAddCategorySubDirs.UseVisualStyleBackColor = true;
             this.chkAddCategorySubDirs.CheckedChanged += new System.EventHandler(this.chkAddCategorySubDirs_CheckedChanged);
             // 
@@ -576,7 +576,7 @@
             this.chkCompleteOnly.Name = "chkCompleteOnly";
             this.chkCompleteOnly.Size = new System.Drawing.Size(265, 17);
             this.chkCompleteOnly.TabIndex = 50;
-            this.chkCompleteOnly.Text = "Only Keep Complete Sets";
+            resources.ApplyResources(this.chkCompleteOnly, "chkCompleteOnly");
             this.chkCompleteOnly.UseVisualStyleBackColor = true;
             // 
             // chkUseIdForName
@@ -586,7 +586,7 @@
             this.chkUseIdForName.Name = "chkUseIdForName";
             this.chkUseIdForName.Size = new System.Drawing.Size(265, 17);
             this.chkUseIdForName.TabIndex = 49;
-            this.chkUseIdForName.Text = "Use ID for Numbered DAT Names (No-Intro DATs)";
+            resources.ApplyResources(this.chkUseIdForName, "chkUseIdForName");
             this.chkUseIdForName.UseVisualStyleBackColor = true;
             // 
             // tabExclude
@@ -599,7 +599,7 @@
             this.tabExclude.Padding = new System.Windows.Forms.Padding(3);
             this.tabExclude.Size = new System.Drawing.Size(600, 210);
             this.tabExclude.TabIndex = 1;
-            this.tabExclude.Text = "Filename Exclude";
+            resources.ApplyResources(this.tabExclude, "tabExclude");
             this.tabExclude.UseVisualStyleBackColor = true;
             // 
             // label6
@@ -609,8 +609,7 @@
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(196, 49);
             this.label6.TabIndex = 50;
-            this.label6.Text = "One rule per line\r\nBasic rules support * and ? wildcards\r\nRegex rules must start " +
-    "with \"regex:\"";
+            resources.ApplyResources(this.label6, "label6");
             // 
             // label5
             // 
@@ -619,7 +618,7 @@
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(169, 17);
             this.label5.TabIndex = 49;
-            this.label5.Text = "Filenames not to remove from RomDir\'s";
+            resources.ApplyResources(this.label5, "label5");
             // 
             // textBox1
             // 
@@ -654,7 +653,7 @@
             this.Name = "FrmDirectorySettings";
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Set DAT Rules";
+            resources.ApplyResources(this, "$this");
             this.Activated += new System.EventHandler(this.FrmSetDirActivated);
             ((System.ComponentModel.ISupportInitialize)(this.DataGridGames)).EndInit();
             this.tabControl1.ResumeLayout(false);

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="CDAT.HeaderText" xml:space="preserve"><value>规则路径</value></data>
+  <data name="CArchiveType.HeaderText" xml:space="preserve"><value>压缩包类型</value></data>
+  <data name="CMergeType.HeaderText" xml:space="preserve"><value>合并类型</value></data>
+  <data name="CSingleArchive.HeaderText" xml:space="preserve"><value>单一压缩包</value></data>
+  <data name="btnDeleteSelected.Text" xml:space="preserve"><value>删除所选</value></data>
+  <data name="btnDelete.Text" xml:space="preserve"><value>删除</value></data>
+  <data name="btnSet.Text" xml:space="preserve"><value>应用</value></data>
+  <data name="lblDATLocation.Text" xml:space="preserve"><value>规则路径：</value></data>
+  <data name="lblDelete.Text" xml:space="preserve"><value>现有 DAT 规则</value></data>
+  <data name="btnClose.Text" xml:space="preserve"><value>完成</value></data>
+  <data name="btnResetAll.Text" xml:space="preserve"><value>全部重置</value></data>
+  <data name="tabDirMerge.Text" xml:space="preserve"><value>目录 / 合并规则</value></data>
+  <data name="groupBox2.Text" xml:space="preserve"><value>DAT 规则设置</value></data>
+  <data name="lblArchiveCompression.Text" xml:space="preserve"><value>压缩方式：</value></data>
+  <data name="chkConvertWhenFixing.Text" xml:space="preserve"><value>修复时转换</value></data>
+  <data name="lblHeaderType.Text" xml:space="preserve"><value>文件头类型：</value></data>
+  <data name="lblArchiveType.Text" xml:space="preserve"><value>压缩包类型：</value></data>
+  <data name="chkFileTypeOverride.Text" xml:space="preserve"><value>覆盖 DAT 设置</value></data>
+  <data name="lblMergeType.Text" xml:space="preserve"><value>合并类型：</value></data>
+  <data name="chkUseDescription.Text" xml:space="preserve"><value>自动添加路径时使用描述而非名称</value></data>
+  <data name="chkMergeTypeOverride.Text" xml:space="preserve"><value>覆盖 DAT 设置</value></data>
+  <data name="chkSingleArchive.Text" xml:space="preserve"><value>单一压缩包</value></data>
+  <data name="lblROMCHDFilter.Text" xml:space="preserve"><value>ROM / CHD 筛选：</value></data>
+  <data name="groupBox1.Text" xml:space="preserve"><value>多 DAT 目录设置</value></data>
+  <data name="chkMultiDatDirOverride.Text" xml:space="preserve"><value>不自动添加 DAT 目录</value></data>
+  <data name="tabAdvanced.Text" xml:space="preserve"><value>高级选项</value></data>
+  <data name="groupBox3.Text" xml:space="preserve"><value>高级选项</value></data>
+  <data name="Category.HeaderText" xml:space="preserve"><value>类别优先级</value></data>
+  <data name="chkAddCategorySubDirs.Text" xml:space="preserve"><value>添加类别子目录</value></data>
+  <data name="chkCompleteOnly.Text" xml:space="preserve"><value>仅保留完整集合</value></data>
+  <data name="chkUseIdForName.Text" xml:space="preserve"><value>编号 DAT 使用 ID 命名（No-Intro DAT）</value></data>
+  <data name="tabExclude.Text" xml:space="preserve"><value>排除文件名</value></data>
+  <data name="label5.Text" xml:space="preserve"><value>不从 ROM 目录移除的文件名</value></data>
+  <data name="$this.Text" xml:space="preserve"><value>设置 DAT 规则</value></data>
+  <data name="label6.Text" xml:space="preserve"><value>每行一条规则&#13;&#10;基本规则支持 * 和 ? 通配符&#13;&#10;正则规则须以 "regex:" 开头</value></data>
+  <data name="FileUncompressed" xml:space="preserve"><value>不压缩</value></data>
+  <data name="FileMixed" xml:space="preserve"><value>混合（压缩包作为文件）</value></data>
+  <data name="MergeNothing" xml:space="preserve"><value>不合并</value></data>
+  <data name="MergeSplit" xml:space="preserve"><value>拆分</value></data>
+  <data name="MergeMerge" xml:space="preserve"><value>合并</value></data>
+  <data name="MergeNonMerge" xml:space="preserve"><value>非合并</value></data>
+  <data name="FilterAll" xml:space="preserve"><value>ROM 和 CHD</value></data>
+  <data name="FilterRoms" xml:space="preserve"><value>仅 ROM</value></data>
+  <data name="FilterChds" xml:space="preserve"><value>仅 CHD</value></data>
+  <data name="DirAll" xml:space="preserve"><value>所有集合使用子目录</value></data>
+  <data name="DirNone" xml:space="preserve"><value>集合不使用子目录</value></data>
+  <data name="DirConflict" xml:space="preserve"><value>ROM 名称冲突时使用子目录</value></data>
+  <data name="DirMulti" xml:space="preserve"><value>多个 ROM 的集合使用子目录</value></data>
+  <data name="DirMultiMismatch" xml:space="preserve"><value>多个 ROM 或集合与 ROM 名称不同时使用子目录</value></data>
+  <data name="HeaderOptional" xml:space="preserve"><value>可选</value></data>
+  <data name="HeaderPresent" xml:space="preserve"><value>含文件头</value></data>
+  <data name="HeaderAbsent" xml:space="preserve"><value>不含文件头</value></data>
+  <data name="CompressionLzmaSolid" xml:space="preserve"><value>LZMA 固实压缩 - rv7z</value></data>
+  <data name="CompressionLzmaNonSolid" xml:space="preserve"><value>LZMA 非固实压缩</value></data>
+  <data name="CompressionZstdSolid" xml:space="preserve"><value>ZSTD 固实压缩</value></data>
+  <data name="CompressionZstdNonSolid" xml:space="preserve"><value>ZSTD 非固实压缩</value></data>
+  <data name="ArchiveOverrideTip" xml:space="preserve"><value>勾选后强制使用所选压缩包类型。&#10;不勾选时，DAT 指定的压缩包类型会覆盖此设置。</value></data>
+  <data name="MergeOverrideTip" xml:space="preserve"><value>勾选后强制使用所选合并类型。&#10;不勾选时，DAT 指定的合并类型会覆盖此设置。</value></data>
+  <data name="MultiDatTip" xml:space="preserve"><value>多个 DAT 共用目录时，RomVault 会自动为每个 DAT 创建子目录以避免冲突。&#10;勾选后不再自动创建子目录。</value></data>
+  <data name="SingleArchiveTip" xml:space="preserve"><value>勾选后，目录中的每个 DAT 使用一个压缩包，集合分别放在包内子目录。&#10;此选项不适用于“文件”压缩类型。</value></data>
+  <data name="DescriptionTip" xml:space="preserve"><value>自动生成目录和单一压缩包名称时，默认使用 DAT 头部的 name。&#10;勾选后优先使用 description；缺少时回退到 name，仍缺少时使用 DAT 文件名。</value></data>
+  <data name="CannotDeleteRule" xml:space="preserve"><value>不能删除 {0} 的目录设置</value></data>
+  <data name="RuleCaption" xml:space="preserve"><value>RomVault ROM 位置</value></data>
+  <data name="EditRuleTitle" xml:space="preserve"><value>编辑现有 DAT 规则</value></data>
+</root>

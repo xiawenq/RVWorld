@@ -1784,4 +1784,25 @@
         AAAAAAAAAAAAAAAAAAAAAAAA
 </value>
   </data>
+  <data name="lblURL.Text" xml:space="preserve"><value>URL :</value></data>
+  <data name="lblHomePage.Text" xml:space="preserve"><value>Home Page :</value></data>
+  <data name="lblDate.Text" xml:space="preserve"><value>Date :</value></data>
+  <data name="lblAuthor.Text" xml:space="preserve"><value>Author :</value></data>
+  <data name="lblVersion.Text" xml:space="preserve"><value>Version :</value></data>
+  <data name="lblCategory.Text" xml:space="preserve"><value>Category :</value></data>
+  <data name="lblDescription.Text" xml:space="preserve"><value>Description :</value></data>
+  <data name="lblName.Text" xml:space="preserve"><value>Name :</value></data>
+  <data name="lblSourcePath.Text" xml:space="preserve"><value>Source Path:</value></data>
+  <data name="btnSaveDat.Text" xml:space="preserve"><value>Save DAT</value></data>
+  <data name="lblDatType.Text" xml:space="preserve"><value>Dat Filters :</value></data>
+  <data name="rDatZips.Text" xml:space="preserve"><value>Dat ZIPs</value></data>
+  <data name="rDatFiles.Text" xml:space="preserve"><value>Dat Files</value></data>
+  <data name="chkFilterGot.Text" xml:space="preserve"><value>Got</value></data>
+  <data name="chkFilterMissing.Text" xml:space="preserve"><value>Missing</value></data>
+  <data name="chkFilterFixable.Text" xml:space="preserve"><value>Fixable</value></data>
+  <data name="chkFilterMIA.Text" xml:space="preserve"><value>MIA</value></data>
+  <data name="chkFilterMerged.Text" xml:space="preserve"><value>Merged</value></data>
+  <data name="$this.Text" xml:space="preserve"><value>Dir2Dat</value></data>
+  <data name="SaveTitle" xml:space="preserve"><value>Output Dat Name</value></data>
+  <data name="SaveFilter" xml:space="preserve"><value>dat file (*.dat)|*.dat</value></data>
 </root>

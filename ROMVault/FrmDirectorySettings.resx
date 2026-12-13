@@ -1793,4 +1793,68 @@
         AAAAAAAAAAAAAAAAAAAAAAAA
 </value>
   </data>
+  <data name="CDAT.HeaderText" xml:space="preserve"><value>Rule Path</value></data>
+  <data name="CArchiveType.HeaderText" xml:space="preserve"><value>Archive Type</value></data>
+  <data name="CMergeType.HeaderText" xml:space="preserve"><value>Merge Type</value></data>
+  <data name="CSingleArchive.HeaderText" xml:space="preserve"><value>Single</value></data>
+  <data name="btnDeleteSelected.Text" xml:space="preserve"><value>Delete Selected</value></data>
+  <data name="btnDelete.Text" xml:space="preserve"><value>Delete</value></data>
+  <data name="btnSet.Text" xml:space="preserve"><value>Apply</value></data>
+  <data name="lblDATLocation.Text" xml:space="preserve"><value>Rule Path:</value></data>
+  <data name="lblDelete.Text" xml:space="preserve"><value>Existing Dat Rules</value></data>
+  <data name="btnClose.Text" xml:space="preserve"><value>Done</value></data>
+  <data name="btnResetAll.Text" xml:space="preserve"><value>Reset All</value></data>
+  <data name="tabDirMerge.Text" xml:space="preserve"><value>Directory/Merge Rules</value></data>
+  <data name="groupBox2.Text" xml:space="preserve"><value>DAT Rule Settings</value></data>
+  <data name="lblArchiveCompression.Text" xml:space="preserve"><value>Compression Type:</value></data>
+  <data name="chkConvertWhenFixing.Text" xml:space="preserve"><value>Convert when fixing</value></data>
+  <data name="lblHeaderType.Text" xml:space="preserve"><value>Header Type:</value></data>
+  <data name="lblArchiveType.Text" xml:space="preserve"><value>Archive Type:</value></data>
+  <data name="chkFileTypeOverride.Text" xml:space="preserve"><value>Override DAT</value></data>
+  <data name="lblMergeType.Text" xml:space="preserve"><value>Merge Type:</value></data>
+  <data name="chkUseDescription.Text" xml:space="preserve"><value>Use description (instead of name)  for auto added paths</value></data>
+  <data name="chkMergeTypeOverride.Text" xml:space="preserve"><value>Override DAT</value></data>
+  <data name="chkSingleArchive.Text" xml:space="preserve"><value>Single Archive</value></data>
+  <data name="lblROMCHDFilter.Text" xml:space="preserve"><value>ROM/CHD Filter:</value></data>
+  <data name="groupBox1.Text" xml:space="preserve"><value>Multi DAT Directory Setting</value></data>
+  <data name="chkMultiDatDirOverride.Text" xml:space="preserve"><value>Don't auto add DAT directories</value></data>
+  <data name="tabAdvanced.Text" xml:space="preserve"><value>Advanced Options</value></data>
+  <data name="groupBox3.Text" xml:space="preserve"><value>Advanced Options</value></data>
+  <data name="Category.HeaderText" xml:space="preserve"><value>Category Priority</value></data>
+  <data name="chkAddCategorySubDirs.Text" xml:space="preserve"><value>Add Category Sub Directories</value></data>
+  <data name="chkCompleteOnly.Text" xml:space="preserve"><value>Only Keep Complete Sets</value></data>
+  <data name="chkUseIdForName.Text" xml:space="preserve"><value>Use ID for Numbered DAT Names (No-Intro DATs)</value></data>
+  <data name="tabExclude.Text" xml:space="preserve"><value>Filename Exclude</value></data>
+  <data name="label5.Text" xml:space="preserve"><value>Filenames not to remove from RomDir's</value></data>
+  <data name="$this.Text" xml:space="preserve"><value>Set DAT Rules</value></data>
+  <data name="label6.Text" xml:space="preserve"><value>One rule per line&#13;&#10;Basic rules support * and ? wildcards&#13;&#10;Regex rules must start with "regex:"</value></data>
+  <data name="FileUncompressed" xml:space="preserve"><value>Uncompressed</value></data>
+  <data name="FileMixed" xml:space="preserve"><value>Mixed (Archive as File)</value></data>
+  <data name="MergeNothing" xml:space="preserve"><value>Nothing</value></data>
+  <data name="MergeSplit" xml:space="preserve"><value>Split</value></data>
+  <data name="MergeMerge" xml:space="preserve"><value>Merge</value></data>
+  <data name="MergeNonMerge" xml:space="preserve"><value>NonMerge</value></data>
+  <data name="FilterAll" xml:space="preserve"><value>Roms &amp; CHDs</value></data>
+  <data name="FilterRoms" xml:space="preserve"><value>Roms Only</value></data>
+  <data name="FilterChds" xml:space="preserve"><value>CHDs Only</value></data>
+  <data name="DirAll" xml:space="preserve"><value>Use subdirs for all sets</value></data>
+  <data name="DirNone" xml:space="preserve"><value>Do not use subdirs for sets</value></data>
+  <data name="DirConflict" xml:space="preserve"><value>Use subdirs for rom name conflicts</value></data>
+  <data name="DirMulti" xml:space="preserve"><value>Use subdirs for multi-rom sets</value></data>
+  <data name="DirMultiMismatch" xml:space="preserve"><value>Use subdirs for multi-rom sets or set/rom name mismatches</value></data>
+  <data name="HeaderOptional" xml:space="preserve"><value>Optional</value></data>
+  <data name="HeaderPresent" xml:space="preserve"><value>Headered</value></data>
+  <data name="HeaderAbsent" xml:space="preserve"><value>Headerless</value></data>
+  <data name="CompressionLzmaSolid" xml:space="preserve"><value>LZMA Solid - rv7z</value></data>
+  <data name="CompressionLzmaNonSolid" xml:space="preserve"><value>LZMA Non-Solid</value></data>
+  <data name="CompressionZstdSolid" xml:space="preserve"><value>ZSTD Solid</value></data>
+  <data name="CompressionZstdNonSolid" xml:space="preserve"><value>ZSTD Non-Solid</value></data>
+  <data name="ArchiveOverrideTip" xml:space="preserve"><value>Checking this will force the selected archive type to be used.&#10;If unchecked and if the DAT specifies an archive type the DATs archive type will override this setting.</value></data>
+  <data name="MergeOverrideTip" xml:space="preserve"><value>Checking this will force the selected merge type to be used.&#10;If unchecked and if the DAT specifies a merge type the DATs merge type will override this setting.</value></data>
+  <data name="MultiDatTip" xml:space="preserve"><value>If two or more DATs share a directory RomVault will automatically&#10;make a sub-directory for each DAT so that they do not conflict with each other.&#10;Checking this will stop sub-directories being automatically added.</value></data>
+  <data name="SingleArchiveTip" xml:space="preserve"><value>Checking this will turn the DATs in these directories into single archives.&#10; These archives will contain an internal sub-directories for each set in the DATs.&#10;(Don't use this with 'File' archive type as it will do nothing useful.)</value></data>
+  <data name="DescriptionTip" xml:space="preserve"><value>For the auto generated directories names &amp; single archive names.&#10;RomVault will us the 'name' in the header of the DAT,&#10;Checking this will switch to using the 'description' in the header.&#10;If there is no 'description' the 'name' tag will be used.&#10;If there is no 'name' tag, the DAT filename will be used.</value></data>
+  <data name="CannotDeleteRule" xml:space="preserve"><value>You cannot delete the {0} Directory Settings</value></data>
+  <data name="RuleCaption" xml:space="preserve"><value>RomVault Rom Location</value></data>
+  <data name="EditRuleTitle" xml:space="preserve"><value>Edit Existing DATs Rule</value></data>
 </root>

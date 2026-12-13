@@ -9,6 +9,8 @@ namespace ROMVault
 {
     public partial class frmDir2Dat : Form
     {
+        private static readonly System.ComponentModel.ComponentResourceManager UiStrings = new System.ComponentModel.ComponentResourceManager(typeof(frmDir2Dat));
+
         public frmDir2Dat()
         {
             InitializeComponent();
@@ -69,9 +71,9 @@ namespace ROMVault
             dh.URL = txtURL.Text;
 
             SaveFileDialog sfd = new SaveFileDialog();
-            sfd.Title = "Output Dat Name";
+            sfd.Title = UiStrings.GetString("SaveTitle");
             sfd.DefaultExt = "dat";
-            sfd.Filter = "dat file (*.dat)|*.dat";
+            sfd.Filter = UiStrings.GetString("SaveFilter");
             if (sfd.ShowDialog(this) != DialogResult.OK)
                 return;
 

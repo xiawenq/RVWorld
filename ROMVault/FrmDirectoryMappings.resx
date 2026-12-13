@@ -1824,4 +1824,26 @@
         AAAAAAAAAAAAAAAAAAAAAAAA
 </value>
   </data>
+  <data name="CPath.HeaderText" xml:space="preserve"><value>Rule Path</value></data>
+  <data name="CLocation.HeaderText" xml:space="preserve"><value>Dir Location</value></data>
+  <data name="btnDeleteSelected.Text" xml:space="preserve"><value>Delete Selected</value></data>
+  <data name="btnDelete.Text" xml:space="preserve"><value>Delete</value></data>
+  <data name="btnSet.Text" xml:space="preserve"><value>Apply</value></data>
+  <data name="lblROMLocation.Text" xml:space="preserve"><value>Dir Location:</value></data>
+  <data name="lblDATLocation.Text" xml:space="preserve"><value>Rule Path:</value></data>
+  <data name="lblDelete.Text" xml:space="preserve"><value>Existing Mapping</value></data>
+  <data name="btnClose.Text" xml:space="preserve"><value>Done</value></data>
+  <data name="btnResetAll.Text" xml:space="preserve"><value>Reset All</value></data>
+  <data name="$this.Text" xml:space="preserve"><value>Set Directory Mapping</value></data>
+  <data name="ChooseMappingTip" xml:space="preserve"><value>Select a new Directory mapping location for this path.</value></data>
+  <data name="ClearMappingTip" xml:space="preserve"><value>Use this to clear the directory mapping.&#10;This rule will still apply the archive options and checked options below to the selected directory.</value></data>
+  <data name="ChooseFolder" xml:space="preserve"><value>Please select a folder for This Rom Set</value></data>
+  <data name="NoDirectory" xml:space="preserve"><value>You must select a directory.</value></data>
+  <data name="NoDirectoryTitle" xml:space="preserve"><value>No Directory Selected</value></data>
+  <data name="MissingDirectory" xml:space="preserve"><value>The directory you have selected does not exist.</value></data>
+  <data name="MissingDirectoryTitle" xml:space="preserve"><value>Directory does not exist</value></data>
+  <data name="CannotDeleteBase" xml:space="preserve"><value>You cannot delete the base RomVault directory mapping</value></data>
+  <data name="CannotDeleteRule" xml:space="preserve"><value>You cannot delete the {0} Directory Settings</value></data>
+  <data name="RuleCaption" xml:space="preserve"><value>RomVault Rom Location</value></data>
+  <data name="EditMappingTitle" xml:space="preserve"><value>Edit Existing Directory / DATs Mapping</value></data>
 </root>

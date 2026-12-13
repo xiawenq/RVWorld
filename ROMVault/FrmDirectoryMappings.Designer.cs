@@ -79,7 +79,7 @@
             // CPath
             // 
             this.CPath.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.CPath.HeaderText = "Rule Path";
+            resources.ApplyResources(this.CPath, "CPath");
             this.CPath.MinimumWidth = 8;
             this.CPath.Name = "CPath";
             this.CPath.ReadOnly = true;
@@ -87,7 +87,7 @@
             // CLocation
             // 
             this.CLocation.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.CLocation.HeaderText = "Dir Location";
+            resources.ApplyResources(this.CLocation, "CLocation");
             this.CLocation.MinimumWidth = 8;
             this.CLocation.Name = "CLocation";
             this.CLocation.ReadOnly = true;
@@ -99,7 +99,7 @@
             this.btnDeleteSelected.Name = "btnDeleteSelected";
             this.btnDeleteSelected.Size = new System.Drawing.Size(96, 25);
             this.btnDeleteSelected.TabIndex = 11;
-            this.btnDeleteSelected.Text = "Delete Selected";
+            resources.ApplyResources(this.btnDeleteSelected, "btnDeleteSelected");
             this.btnDeleteSelected.UseVisualStyleBackColor = true;
             this.btnDeleteSelected.Click += new System.EventHandler(this.BtnDeleteSelectedClick);
             // 
@@ -110,7 +110,7 @@
             this.btnDelete.Name = "btnDelete";
             this.btnDelete.Size = new System.Drawing.Size(59, 24);
             this.btnDelete.TabIndex = 39;
-            this.btnDelete.Text = "Delete";
+            resources.ApplyResources(this.btnDelete, "btnDelete");
             this.btnDelete.UseVisualStyleBackColor = true;
             this.btnDelete.Click += new System.EventHandler(this.BtnDeleteClick);
             // 
@@ -121,7 +121,7 @@
             this.btnSet.Name = "btnSet";
             this.btnSet.Size = new System.Drawing.Size(59, 25);
             this.btnSet.TabIndex = 14;
-            this.btnSet.Text = "Apply";
+            resources.ApplyResources(this.btnSet, "btnSet");
             this.btnSet.UseVisualStyleBackColor = true;
             this.btnSet.Click += new System.EventHandler(this.BtnApplyClick);
             // 
@@ -146,7 +146,7 @@
             this.lblROMLocation.Name = "lblROMLocation";
             this.lblROMLocation.Size = new System.Drawing.Size(106, 20);
             this.lblROMLocation.TabIndex = 12;
-            this.lblROMLocation.Text = "Dir Location:";
+            resources.ApplyResources(this.lblROMLocation, "lblROMLocation");
             // 
             // txtDATLocation
             // 
@@ -169,7 +169,7 @@
             this.lblDATLocation.Name = "lblDATLocation";
             this.lblDATLocation.Size = new System.Drawing.Size(87, 20);
             this.lblDATLocation.TabIndex = 10;
-            this.lblDATLocation.Text = "Rule Path:";
+            resources.ApplyResources(this.lblDATLocation, "lblDATLocation");
             // 
             // lblDelete
             // 
@@ -179,7 +179,7 @@
             this.lblDelete.Name = "lblDelete";
             this.lblDelete.Size = new System.Drawing.Size(152, 20);
             this.lblDelete.TabIndex = 15;
-            this.lblDelete.Text = "Existing Mapping";
+            resources.ApplyResources(this.lblDelete, "lblDelete");
             // 
             // btnClose
             // 
@@ -188,7 +188,7 @@
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(96, 25);
             this.btnClose.TabIndex = 16;
-            this.btnClose.Text = "Done";
+            resources.ApplyResources(this.btnClose, "btnClose");
             this.btnClose.UseVisualStyleBackColor = true;
             this.btnClose.Click += new System.EventHandler(this.BtnCloseClick);
             // 
@@ -199,7 +199,7 @@
             this.btnResetAll.Name = "btnResetAll";
             this.btnResetAll.Size = new System.Drawing.Size(96, 25);
             this.btnResetAll.TabIndex = 17;
-            this.btnResetAll.Text = "Reset All";
+            resources.ApplyResources(this.btnResetAll, "btnResetAll");
             this.btnResetAll.UseVisualStyleBackColor = true;
             this.btnResetAll.Click += new System.EventHandler(this.BtnResetAllClick);
             // 
@@ -251,7 +251,7 @@
             this.Name = "FrmDirectoryMappings";
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Set Directory Mapping";
+            resources.ApplyResources(this, "$this");
             this.Activated += new System.EventHandler(this.FrmSetDirActivated);
             ((System.ComponentModel.ISupportInitialize)(this.DGDirectoryMappingRules)).EndInit();
             this.ResumeLayout(false);

@@ -72,7 +72,7 @@
             this.lblURL.Name = "lblURL";
             this.lblURL.Size = new System.Drawing.Size(75, 13);
             this.lblURL.TabIndex = 55;
-            this.lblURL.Text = "URL :";
+            resources.ApplyResources(this.lblURL, "lblURL");
             this.lblURL.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // lblHomePage
@@ -81,7 +81,7 @@
             this.lblHomePage.Name = "lblHomePage";
             this.lblHomePage.Size = new System.Drawing.Size(75, 13);
             this.lblHomePage.TabIndex = 53;
-            this.lblHomePage.Text = "Home Page :";
+            resources.ApplyResources(this.lblHomePage, "lblHomePage");
             this.lblHomePage.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // txtHomePage
@@ -106,7 +106,7 @@
             this.lblDate.Name = "lblDate";
             this.lblDate.Size = new System.Drawing.Size(75, 13);
             this.lblDate.TabIndex = 51;
-            this.lblDate.Text = "Date :";
+            resources.ApplyResources(this.lblDate, "lblDate");
             this.lblDate.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // lblAuthor
@@ -115,7 +115,7 @@
             this.lblAuthor.Name = "lblAuthor";
             this.lblAuthor.Size = new System.Drawing.Size(75, 13);
             this.lblAuthor.TabIndex = 49;
-            this.lblAuthor.Text = "Author :";
+            resources.ApplyResources(this.lblAuthor, "lblAuthor");
             this.lblAuthor.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // txtAuthor
@@ -132,7 +132,7 @@
             this.lblVersion.Name = "lblVersion";
             this.lblVersion.Size = new System.Drawing.Size(75, 13);
             this.lblVersion.TabIndex = 47;
-            this.lblVersion.Text = "Version :";
+            resources.ApplyResources(this.lblVersion, "lblVersion");
             this.lblVersion.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // txtVersion
@@ -149,7 +149,7 @@
             this.lblCategory.Name = "lblCategory";
             this.lblCategory.Size = new System.Drawing.Size(75, 13);
             this.lblCategory.TabIndex = 43;
-            this.lblCategory.Text = "Category :";
+            resources.ApplyResources(this.lblCategory, "lblCategory");
             this.lblCategory.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // txtCategory
@@ -174,7 +174,7 @@
             this.lblDescription.Name = "lblDescription";
             this.lblDescription.Size = new System.Drawing.Size(75, 13);
             this.lblDescription.TabIndex = 41;
-            this.lblDescription.Text = "Description :";
+            resources.ApplyResources(this.lblDescription, "lblDescription");
             this.lblDescription.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // txtDescription
@@ -191,7 +191,7 @@
             this.lblName.Name = "lblName";
             this.lblName.Size = new System.Drawing.Size(75, 13);
             this.lblName.TabIndex = 39;
-            this.lblName.Text = "Name :";
+            resources.ApplyResources(this.lblName, "lblName");
             this.lblName.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // txtName
@@ -208,7 +208,7 @@
             this.lblSourcePath.Name = "lblSourcePath";
             this.lblSourcePath.Size = new System.Drawing.Size(75, 13);
             this.lblSourcePath.TabIndex = 57;
-            this.lblSourcePath.Text = "Source Path:";
+            resources.ApplyResources(this.lblSourcePath, "lblSourcePath");
             this.lblSourcePath.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // btnSaveDat
@@ -217,7 +217,7 @@
             this.btnSaveDat.Name = "btnSaveDat";
             this.btnSaveDat.Size = new System.Drawing.Size(89, 26);
             this.btnSaveDat.TabIndex = 58;
-            this.btnSaveDat.Text = "Save DAT";
+            resources.ApplyResources(this.btnSaveDat, "btnSaveDat");
             this.btnSaveDat.UseVisualStyleBackColor = true;
             this.btnSaveDat.Click += new System.EventHandler(this.btnSaveDat_Click);
             // 
@@ -227,7 +227,7 @@
             this.lblDatType.Name = "lblDatType";
             this.lblDatType.Size = new System.Drawing.Size(75, 13);
             this.lblDatType.TabIndex = 60;
-            this.lblDatType.Text = "Dat Filters :";
+            resources.ApplyResources(this.lblDatType, "lblDatType");
             this.lblDatType.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // rDatZips
@@ -240,7 +240,7 @@
             this.rDatZips.Size = new System.Drawing.Size(67, 17);
             this.rDatZips.TabIndex = 61;
             this.rDatZips.TabStop = true;
-            this.rDatZips.Text = "Dat ZIPs";
+            resources.ApplyResources(this.rDatZips, "rDatZips");
             this.rDatZips.UseVisualStyleBackColor = true;
             // 
             // rDatFiles
@@ -251,7 +251,7 @@
             this.rDatFiles.Name = "rDatFiles";
             this.rDatFiles.Size = new System.Drawing.Size(66, 17);
             this.rDatFiles.TabIndex = 62;
-            this.rDatFiles.Text = "Dat Files";
+            resources.ApplyResources(this.rDatFiles, "rDatFiles");
             this.rDatFiles.UseVisualStyleBackColor = true;
             // 
             // chkFilterGot
@@ -262,7 +262,7 @@
             this.chkFilterGot.Name = "chkFilterGot";
             this.chkFilterGot.Size = new System.Drawing.Size(55, 23);
             this.chkFilterGot.TabIndex = 63;
-            this.chkFilterGot.Text = "Got";
+            resources.ApplyResources(this.chkFilterGot, "chkFilterGot");
             this.chkFilterGot.UseVisualStyleBackColor = true;
             // 
             // chkFilterMissing
@@ -273,7 +273,7 @@
             this.chkFilterMissing.Name = "chkFilterMissing";
             this.chkFilterMissing.Size = new System.Drawing.Size(64, 23);
             this.chkFilterMissing.TabIndex = 64;
-            this.chkFilterMissing.Text = "Missing";
+            resources.ApplyResources(this.chkFilterMissing, "chkFilterMissing");
             this.chkFilterMissing.UseVisualStyleBackColor = true;
             // 
             // chkFilterFixable
@@ -284,7 +284,7 @@
             this.chkFilterFixable.Name = "chkFilterFixable";
             this.chkFilterFixable.Size = new System.Drawing.Size(64, 23);
             this.chkFilterFixable.TabIndex = 65;
-            this.chkFilterFixable.Text = "Fixable";
+            resources.ApplyResources(this.chkFilterFixable, "chkFilterFixable");
             this.chkFilterFixable.UseVisualStyleBackColor = true;
             // 
             // chkFilterMIA
@@ -295,7 +295,7 @@
             this.chkFilterMIA.Name = "chkFilterMIA";
             this.chkFilterMIA.Size = new System.Drawing.Size(64, 23);
             this.chkFilterMIA.TabIndex = 66;
-            this.chkFilterMIA.Text = "MIA";
+            resources.ApplyResources(this.chkFilterMIA, "chkFilterMIA");
             this.chkFilterMIA.UseVisualStyleBackColor = true;
             // 
             // chkFilterMerged
@@ -306,7 +306,7 @@
             this.chkFilterMerged.Name = "chkFilterMerged";
             this.chkFilterMerged.Size = new System.Drawing.Size(64, 23);
             this.chkFilterMerged.TabIndex = 67;
-            this.chkFilterMerged.Text = "Merged";
+            resources.ApplyResources(this.chkFilterMerged, "chkFilterMerged");
             this.chkFilterMerged.UseVisualStyleBackColor = true;
             // 
             // frmDir2Dat
@@ -345,7 +345,7 @@
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "frmDir2Dat";
-            this.Text = "Dir2Dat";
+            resources.ApplyResources(this, "$this");
             this.ResumeLayout(false);
             this.PerformLayout();
 

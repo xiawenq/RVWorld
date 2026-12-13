@@ -11,6 +11,8 @@ namespace ROMVault
 {
     public partial class FrmDirectoryMappings : Form
     {
+        private static readonly System.ComponentModel.ComponentResourceManager UiStrings = new System.ComponentModel.ComponentResourceManager(typeof(FrmDirectoryMappings));
+
         private Color _cMagenta = Color.FromArgb(255, 214, 255);
         private Color _cGreen = Color.FromArgb(214, 255, 214);
         private Color _cYellow = Color.FromArgb(255, 255, 214);
@@ -29,8 +31,8 @@ namespace ROMVault
             };
             tooltip.AutoPopDelay = 32767;
 
-            tooltip.SetToolTip(btnSetROMLocation, "Select a new Directory mapping location for this path.");
-            tooltip.SetToolTip(btnClearROMLocation, "Use this to clear the directory mapping.\nThis rule will still apply the archive options and checked options below to the selected directory.");
+            tooltip.SetToolTip(btnSetROMLocation, UiStrings.GetString("ChooseMappingTip"));
+            tooltip.SetToolTip(btnClearROMLocation, UiStrings.GetString("ClearMappingTip"));
             if (Settings.rvSettings.Darkness)
             {
                 Dark.dark.SetColors(this);
@@ -159,7 +161,7 @@ namespace ROMVault
             FolderBrowser browse = new FolderBrowser
             {
                 ShowNewFolderButton = true,
-                Description = "Please select a folder for This Rom Set",
+                Description = UiStrings.GetString("ChooseFolder"),
                 //RootFolder = Environment.SpecialFolder.MyComputer,
                 SelectedPath = txtROMLocation.Text
             };
@@ -175,12 +177,12 @@ namespace ROMVault
             string newDir = txtROMLocation.Text;
             if (string.IsNullOrWhiteSpace(newDir))
             {
-                MessageBox.Show("You must select a directory.", "No Directory Selected", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                MessageBox.Show(UiStrings.GetString("NoDirectory"), UiStrings.GetString("NoDirectoryTitle"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 return;
             }
             if (!Directory.Exists(newDir))
             {
-                MessageBox.Show("The directory you have selected does not exist.", "Directory does not exist", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                MessageBox.Show(UiStrings.GetString("MissingDirectory"), UiStrings.GetString("MissingDirectoryTitle"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 return;
             }
 
@@ -217,7 +219,7 @@ namespace ROMVault
 
             if (datLocation == "RomVault")
             {
-                ReportError.Show("You cannot delete the base RomVault directory mapping", "RomVault Rom Location");
+                ReportError.Show(UiStrings.GetString("CannotDeleteBase"), UiStrings.GetString("RuleCaption"));
                 return;
             }
             else
@@ -246,7 +248,7 @@ namespace ROMVault
 
                 if (datLocation == "RomVault")
                 {
-                    ReportError.Show("You cannot delete the " + datLocation + " Directory Settings", "RomVault Rom Location");
+                    ReportError.Show(string.Format(UiStrings.GetString("CannotDeleteRule"), datLocation), UiStrings.GetString("RuleCaption"));
                 }
                 else
                 {
@@ -276,7 +278,7 @@ namespace ROMVault
             {
                 return;
             }
-            Text = "Edit Existing Directory / DATs Mapping";
+            Text = UiStrings.GetString("EditMappingTitle");
             _rule = (DirMapping)DGDirectoryMappingRules.SelectedRows[0].Tag;
             UpdateGrid();
             SetDisplay();

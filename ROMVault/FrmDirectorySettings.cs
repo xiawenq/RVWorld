@@ -12,6 +12,8 @@ namespace ROMVault
 {
     public partial class FrmDirectorySettings : Form
     {
+        private static readonly System.ComponentModel.ComponentResourceManager UiStrings = new System.ComponentModel.ComponentResourceManager(typeof(FrmDirectorySettings));
+
         private Color _cMagenta = Color.FromArgb(255, 214, 255);
         private Color _cGreen = Color.FromArgb(214, 255, 214);
         private Color _cYellow = Color.FromArgb(255, 255, 214);
@@ -25,35 +27,35 @@ namespace ROMVault
         {
             InitializeComponent();
             cboFileType.Items.Clear();
-            cboFileType.Items.Add("Uncompressed");
+            cboFileType.Items.Add(UiStrings.GetString("FileUncompressed"));
             cboFileType.Items.Add("Zip");
             cboFileType.Items.Add("SevenZip");
-            cboFileType.Items.Add("Mixed (Archive as File)");
+            cboFileType.Items.Add(UiStrings.GetString("FileMixed"));
 
             cboMergeType.Items.Clear();
-            cboMergeType.Items.Add("Nothing");
-            cboMergeType.Items.Add("Split");
-            cboMergeType.Items.Add("Merge");
-            cboMergeType.Items.Add("NonMerge");
+            cboMergeType.Items.Add(UiStrings.GetString("MergeNothing"));
+            cboMergeType.Items.Add(UiStrings.GetString("MergeSplit"));
+            cboMergeType.Items.Add(UiStrings.GetString("MergeMerge"));
+            cboMergeType.Items.Add(UiStrings.GetString("MergeNonMerge"));
 
 
             cboFilterType.Items.Clear();
-            cboFilterType.Items.Add("Roms & CHDs");
-            cboFilterType.Items.Add("Roms Only");
-            cboFilterType.Items.Add("CHDs Only");
+            cboFilterType.Items.Add(UiStrings.GetString("FilterAll"));
+            cboFilterType.Items.Add(UiStrings.GetString("FilterRoms"));
+            cboFilterType.Items.Add(UiStrings.GetString("FilterChds"));
 
 
             cboDirType.Items.Clear();
-            cboDirType.Items.Add("Use subdirs for all sets");
-            cboDirType.Items.Add("Do not use subdirs for sets");
-            cboDirType.Items.Add("Use subdirs for rom name conflicts");
-            cboDirType.Items.Add("Use subdirs for multi-rom sets");
-            cboDirType.Items.Add("Use subdirs for multi-rom sets or set/rom name mismatches");
+            cboDirType.Items.Add(UiStrings.GetString("DirAll"));
+            cboDirType.Items.Add(UiStrings.GetString("DirNone"));
+            cboDirType.Items.Add(UiStrings.GetString("DirConflict"));
+            cboDirType.Items.Add(UiStrings.GetString("DirMulti"));
+            cboDirType.Items.Add(UiStrings.GetString("DirMultiMismatch"));
 
             cboHeaderType.Items.Clear();
-            cboHeaderType.Items.Add("Optional");
-            cboHeaderType.Items.Add("Headered");
-            cboHeaderType.Items.Add("Headerless");
+            cboHeaderType.Items.Add(UiStrings.GetString("HeaderOptional"));
+            cboHeaderType.Items.Add(UiStrings.GetString("HeaderPresent"));
+            cboHeaderType.Items.Add(UiStrings.GetString("HeaderAbsent"));
 
             tooltip = new ToolTip
             {
@@ -62,12 +64,12 @@ namespace ROMVault
             };
             tooltip.AutoPopDelay = 32767;
 
-            tooltip.SetToolTip(chkFileTypeOverride, "Checking this will force the selected archive type to be used.\nIf unchecked and if the DAT specifies an archive type the DATs archive type will override this setting.");
-            tooltip.SetToolTip(chkMergeTypeOverride, "Checking this will force the selected merge type to be used.\nIf unchecked and if the DAT specifies a merge type the DATs merge type will override this setting.");
+            tooltip.SetToolTip(chkFileTypeOverride, UiStrings.GetString("ArchiveOverrideTip"));
+            tooltip.SetToolTip(chkMergeTypeOverride, UiStrings.GetString("MergeOverrideTip"));
 
-            tooltip.SetToolTip(chkMultiDatDirOverride, "If two or more DATs share a directory RomVault will automatically\nmake a sub-directory for each DAT so that they do not conflict with each other.\nChecking this will stop sub-directories being automatically added.");
-            tooltip.SetToolTip(chkSingleArchive, "Checking this will turn the DATs in these directories into single archives.\n These archives will contain an internal sub-directories for each set in the DATs.\n(Don't use this with 'File' archive type as it will do nothing useful.)");
-            tooltip.SetToolTip(chkUseDescription, "For the auto generated directories names & single archive names.\nRomVault will us the 'name' in the header of the DAT,\nChecking this will switch to using the 'description' in the header.\nIf there is no 'description' the 'name' tag will be used.\nIf there is no 'name' tag, the DAT filename will be used.");
+            tooltip.SetToolTip(chkMultiDatDirOverride, UiStrings.GetString("MultiDatTip"));
+            tooltip.SetToolTip(chkSingleArchive, UiStrings.GetString("SingleArchiveTip"));
+            tooltip.SetToolTip(chkUseDescription, UiStrings.GetString("DescriptionTip"));
 
             if (Settings.rvSettings.Darkness)
             {
@@ -143,10 +145,10 @@ namespace ROMVault
                     break;
                 case 2:
                     chkFileTypeOverride.Enabled = true;
-                    cboCompression.Items.Add("LZMA Solid - rv7z");
-                    cboCompression.Items.Add("LZMA Non-Solid");
-                    cboCompression.Items.Add("ZSTD Solid");
-                    cboCompression.Items.Add("ZSTD Non-Solid");
+                    cboCompression.Items.Add(UiStrings.GetString("CompressionLzmaSolid"));
+                    cboCompression.Items.Add(UiStrings.GetString("CompressionLzmaNonSolid"));
+                    cboCompression.Items.Add(UiStrings.GetString("CompressionZstdSolid"));
+                    cboCompression.Items.Add(UiStrings.GetString("CompressionZstdNonSolid"));
                     cboCompression.Enabled = true;
                     chkConvertWhenFixing.Enabled = true;
                     if (_rule.CompressionSub == ZipStructure.SevenZipSLZMA)
@@ -363,7 +365,7 @@ namespace ROMVault
 
             if (datLocation == "RomVault")
             {
-                ReportError.Show("You cannot delete the " + datLocation + " Directory Settings", "RomVault Rom Location");
+                ReportError.Show(string.Format(UiStrings.GetString("CannotDeleteRule"), datLocation), UiStrings.GetString("RuleCaption"));
                 return;
             }
             else
@@ -395,7 +397,7 @@ namespace ROMVault
 
                 if (datLocation == "RomVault")
                 {
-                    ReportError.Show("You cannot delete the " + datLocation + " Directory Settings", "RomVault Rom Location");
+                    ReportError.Show(string.Format(UiStrings.GetString("CannotDeleteRule"), datLocation), UiStrings.GetString("RuleCaption"));
                 }
                 else
                 {
@@ -426,7 +428,7 @@ namespace ROMVault
             {
                 return;
             }
-            Text = "Edit Existing DATs Rule";
+            Text = UiStrings.GetString("EditRuleTitle");
             _rule = (DatRule)DataGridGames.SelectedRows[0].Tag;
             UpdateGrid();
             SetDisplay();
