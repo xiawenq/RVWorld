@@ -35,6 +35,10 @@ internal static class Program
     private static object _cancelWorker;
     private static readonly List<string> DatErrors = new List<string>();
     private static readonly List<string> DatErrorFiles = new List<string>();
+    private static string _samCollisionTarget;
+    private static bool _samCollisionInjected;
+    private static string _samLockTarget;
+    private static FileStream _samLockHandle;
 
     [STAThread]
     private static int Main(string[] args)
@@ -61,6 +65,7 @@ internal static class Program
                 reportError.GetNestedType("MessageDialog"), typeof(Program).GetMethod(nameof(RecordDialog), BindingFlags.Static | BindingFlags.NonPublic)));
             Application.SetCompatibleTextRenderingDefault(false);
 
+            TestSamFailureSafety(Environment.GetEnvironmentVariable("RV_ARCHIVE_FIXTURE"));
             TestOldConfig();
             TestSettingsDiagnostics();
             TestCoreDefaultLanguage();
@@ -519,6 +524,198 @@ internal static class Program
             using Stream content = entry.Open();
             return entry.FullName + "|" + entry.Length + "|" + Convert.ToHexString(SHA256.HashData(content));
         }));
+    }
+
+    private static void InjectSamCollision(int threadId, int fileId, int percent)
+    {
+        if (percent == 100 && !_samCollisionInjected)
+        {
+            File.WriteAllText(_samCollisionTarget, "collision sentinel");
+            _samCollisionInjected = true;
+        }
+    }
+
+    private static void TestSamFailureSafety(string archiveFixture)
+    {
+        string directory = Path.Combine(_testDirectory, "SAM-failure");
+        Directory.CreateDirectory(directory);
+        string sourceDirectory = Path.Combine(directory, "source-dir");
+        Directory.CreateDirectory(sourceDirectory);
+        File.WriteAllText(Path.Combine(sourceDirectory, "a.txt"), "source content");
+        string sourceArchive = Path.Combine(directory, "source.7z");
+        if (!string.IsNullOrEmpty(archiveFixture))
+            File.Copy(Path.Combine(archiveFixture, "valid.7z"), sourceArchive);
+
+        Assembly sam = Assembly.LoadFrom(Path.Combine(_appDirectory, "TrrntZip.dll"));
+        Assembly rvio = Assembly.LoadFrom(Path.Combine(_appDirectory, "RVIO.dll"));
+        Assembly compress = Assembly.LoadFrom(Path.Combine(_appDirectory, "Compress.dll"));
+        TestSamCloseFailures(directory, sam, compress);
+        Type workerType = sam.GetType("TrrntZip.TorrentZip", true);
+        Type settingsType = sam.GetType("TrrntZip.Settings", true);
+        Type structureType = compress.GetType("Compress.StructuredZip.ZipStructure", true);
+        object settings = Activator.CreateInstance(settingsType);
+        settingsType.GetField("VerboseLogging").SetValue(settings, false);
+        settingsType.GetField("OutZip").SetValue(settings, Enum.Parse(structureType, "ZipTrrnt"));
+        bool archivePreserved = true;
+        if (File.Exists(sourceArchive))
+        {
+            byte[] original = SHA256.HashData(File.ReadAllBytes(sourceArchive));
+            string result = RunSamCollision(workerType, rvio.GetType("RVIO.FileInfo", true), settings, sourceArchive, Path.Combine(directory, "source.zip"));
+            archivePreserved = File.Exists(sourceArchive) && SHA256.HashData(File.ReadAllBytes(sourceArchive)).SequenceEqual(original);
+            Console.WriteLine("SAM 文件输出冲突：状态=" + result + "，源归档保留=" + archivePreserved);
+        }
+        string directoryResult = RunSamCollision(workerType, rvio.GetType("RVIO.DirectoryInfo", true), settings, sourceDirectory, Path.Combine(directory, "source-dir.zip"));
+        bool directoryPreserved = File.Exists(Path.Combine(sourceDirectory, "a.txt")) && File.ReadAllText(Path.Combine(sourceDirectory, "a.txt")) == "source content";
+        Console.WriteLine("SAM 目录输出冲突：状态=" + directoryResult + "，源目录保留=" + directoryPreserved);
+        Assert(archivePreserved && directoryPreserved, "SAM 输出冲突时没有保全源数据");
+
+        string successDirectory = Path.Combine(directory, "success-dir");
+        Directory.CreateDirectory(successDirectory);
+        File.WriteAllText(Path.Combine(successDirectory, "a.txt"), "directory content");
+        object made = RunSamWorker(workerType, rvio.GetType("RVIO.DirectoryInfo", true), settings, successDirectory, null);
+        string madeZip = successDirectory + ".zip";
+        Assert((Convert.ToInt32(made) & 2) != 0 && !Directory.Exists(successDirectory) && File.Exists(madeZip), "SAM 目录正常归档失败：" + made);
+        using (ZipArchive archive = ZipFile.OpenRead(madeZip))
+        using (StreamReader reader = new StreamReader(archive.GetEntry("a.txt").Open()))
+            Assert(reader.ReadToEnd() == "directory content", "SAM 目录归档内容错误");
+
+        string lockedDirectory = Path.Combine(directory, "locked-dir");
+        Directory.CreateDirectory(lockedDirectory);
+        _samLockTarget = Path.Combine(lockedDirectory, "a.txt");
+        File.WriteAllText(_samLockTarget, "locked directory content");
+        _samLockHandle = null;
+        try
+        {
+            object blockedDelete = RunSamWorker(workerType, rvio.GetType("RVIO.DirectoryInfo", true), settings, lockedDirectory, nameof(InjectSamLock));
+            Assert(_samLockHandle != null && (Convert.ToInt32(blockedDelete) & 2048) != 0, "SAM 未能模拟源目录删除失败：" + blockedDelete);
+        }
+        finally
+        {
+            _samLockHandle?.Dispose();
+            _samLockHandle = null;
+        }
+        using (ZipArchive archive = ZipFile.OpenRead(lockedDirectory + ".zip"))
+        using (StreamReader reader = new StreamReader(archive.GetEntry("a.txt").Open()))
+            Assert(reader.ReadToEnd() == "locked directory content", "SAM 删除源目录失败时未保留完整输出");
+
+        if (!string.IsNullOrEmpty(archiveFixture))
+        {
+            string zip = Path.Combine(directory, "roundtrip.zip");
+            string sevenZip = Path.Combine(directory, "roundtrip.7z");
+            File.Copy(Path.Combine(archiveFixture, "valid.zip"), zip);
+            string contents = ZipContents(zip);
+            settingsType.GetField("OutZip").SetValue(settings, Enum.Parse(structureType, "SevenZipNLZMA"));
+            object toSevenZip = RunSamWorker(workerType, rvio.GetType("RVIO.FileInfo", true), settings, zip, null);
+            Assert((Convert.ToInt32(toSevenZip) & 2) != 0 && !File.Exists(zip) && File.Exists(sevenZip), "SAM ZIP 转 7Z 失败：" + toSevenZip);
+            settingsType.GetField("OutZip").SetValue(settings, Enum.Parse(structureType, "ZipTrrnt"));
+            object toZip = RunSamWorker(workerType, rvio.GetType("RVIO.FileInfo", true), settings, sevenZip, null);
+            Assert((Convert.ToInt32(toZip) & 2) != 0 && !File.Exists(sevenZip) && File.Exists(zip), "SAM 7Z 转 ZIP 失败：" + toZip);
+            Assert(ZipContents(zip) == contents, "SAM 格式往返改变了成员内容");
+
+            string lockedZip = Path.Combine(directory, "locked.zip");
+            File.Copy(Path.Combine(archiveFixture, "valid.zip"), lockedZip);
+            byte[] original = SHA256.HashData(File.ReadAllBytes(lockedZip));
+            _samLockTarget = lockedZip;
+            _samLockHandle = null;
+            object locked;
+            try
+            {
+                locked = RunSamWorker(workerType, rvio.GetType("RVIO.FileInfo", true), settings, lockedZip, nameof(InjectSamLock));
+                Assert(_samLockHandle != null && (Convert.ToInt32(locked) & 2048) != 0, "SAM 未能模拟原路径替换失败：" + locked);
+            }
+            finally
+            {
+                _samLockHandle?.Dispose();
+                _samLockHandle = null;
+            }
+            Assert(File.Exists(lockedZip) && SHA256.HashData(File.ReadAllBytes(lockedZip)).SequenceEqual(original), "SAM 替换失败时改变了源归档");
+
+            string lockedSource = Path.Combine(directory, "locked-source.7z");
+            string completedOutput = Path.Combine(directory, "locked-source.zip");
+            File.Copy(Path.Combine(archiveFixture, "valid.7z"), lockedSource);
+            byte[] sourceBytes = SHA256.HashData(File.ReadAllBytes(lockedSource));
+            _samLockTarget = lockedSource;
+            try
+            {
+                object blockedDelete = RunSamWorker(workerType, rvio.GetType("RVIO.FileInfo", true), settings, lockedSource, nameof(InjectSamLock));
+                Assert(_samLockHandle != null && (Convert.ToInt32(blockedDelete) & 2048) != 0, "SAM 未能模拟源归档删除失败：" + blockedDelete);
+            }
+            finally
+            {
+                _samLockHandle?.Dispose();
+                _samLockHandle = null;
+            }
+            Assert(File.Exists(lockedSource) && SHA256.HashData(File.ReadAllBytes(lockedSource)).SequenceEqual(sourceBytes), "SAM 删除失败时改变了源归档");
+            Assert(File.Exists(completedOutput) && ZipContents(completedOutput) == ZipContents(Path.Combine(archiveFixture, "valid.zip")), "SAM 删除源归档失败时未保留完整输出");
+            Console.WriteLine("SAM 格式往返、替换或删除失败后的源归档和完整输出保全通过");
+        }
+    }
+
+    private static void TestSamCloseFailures(string directory, Assembly sam, Assembly compress)
+    {
+        Type archiveInterface = compress.GetType("Compress.ICompress", true);
+        MethodInfo rebuild = sam.GetType("TrrntZip.TorrentZipRebuild", true).GetMethod("CompleteRebuild", BindingFlags.Static | BindingFlags.NonPublic);
+        for (int failure = 0; failure < 2; failure++)
+        {
+            string source = Path.Combine(directory, "close-source-" + failure + ".zip");
+            string temporary = Path.Combine(directory, "close-temp-" + failure);
+            string destination = Path.Combine(directory, "close-output-" + failure + ".zip");
+            File.WriteAllText(source, "original");
+            File.WriteAllText(temporary, "temporary");
+            SamCloseProxy output = (SamCloseProxy)DispatchProxy.Create(archiveInterface, typeof(SamCloseProxy));
+            SamCloseProxy input = (SamCloseProxy)DispatchProxy.Create(archiveInterface, typeof(SamCloseProxy));
+            output.FailClose = failure == 0;
+            input.FailClose = failure == 1;
+            object status = rebuild.Invoke(null, new object[] { output, input, temporary, source, destination, false, null, 0 });
+            Assert((Convert.ToInt32(status) & 2048) != 0 && output.CloseCalls == 1 && input.CloseCalls == 1, "SAM 归档关闭失败没有正确报告");
+            Assert(output.CleanupCalls == (failure == 0 ? 1 : 0) && input.CleanupCalls == (failure == 1 ? 1 : 0), "SAM 归档关闭失败后未尝试释放资源");
+            Assert(File.ReadAllText(source) == "original" && File.ReadAllText(temporary) == "temporary" && !File.Exists(destination), "SAM 归档关闭失败时移动或删除了源文件");
+        }
+
+        string sourceDir = Path.Combine(directory, "close-directory");
+        Directory.CreateDirectory(sourceDir);
+        File.WriteAllText(Path.Combine(sourceDir, "a.txt"), "original");
+        string temporaryDirArchive = Path.Combine(directory, "close-directory-temp");
+        string destinationDirArchive = Path.Combine(directory, "close-directory.zip");
+        File.WriteAllText(temporaryDirArchive, "temporary");
+        SamCloseProxy failingOutput = (SamCloseProxy)DispatchProxy.Create(archiveInterface, typeof(SamCloseProxy));
+        failingOutput.FailClose = true;
+        MethodInfo make = sam.GetType("TrrntZip.TorrentZipMake", true).GetMethod("CompleteMake", BindingFlags.Static | BindingFlags.NonPublic);
+        object made = make.Invoke(null, new object[] { failingOutput, temporaryDirArchive, sourceDir, destinationDirArchive, null, 0 });
+        Assert((Convert.ToInt32(made) & 2048) != 0 && failingOutput.CloseCalls == 1 && failingOutput.CleanupCalls == 1, "SAM 目录归档关闭失败没有正确报告或释放资源");
+        Assert(File.ReadAllText(Path.Combine(sourceDir, "a.txt")) == "original" && File.Exists(temporaryDirArchive) && !File.Exists(destinationDirArchive), "SAM 目录归档关闭失败时移动或删除了源目录");
+        Console.WriteLine("SAM 模拟归档关闭失败：源文件和源目录均保留");
+    }
+
+    private static string RunSamCollision(Type workerType, Type inputType, object settings, string source, string target)
+    {
+        _samCollisionTarget = target;
+        _samCollisionInjected = false;
+        object status = RunSamWorker(workerType, inputType, settings, source, nameof(InjectSamCollision));
+        Assert(_samCollisionInjected, "未能在隔离样本中注入 SAM 输出路径冲突：" + source);
+        Assert(File.Exists(target) && File.ReadAllText(target) == "collision sentinel", "SAM 覆盖了冲突的目标文件：" + target);
+        Assert((Convert.ToInt32(status) & 2048) != 0, "SAM 输出冲突没有返回处理错误：" + status);
+        return status.ToString();
+    }
+
+    private static void InjectSamLock(int threadId, int fileId, int percent)
+    {
+        if (percent == 100 && _samLockHandle == null)
+            _samLockHandle = new FileStream(_samLockTarget, FileMode.Open, FileAccess.Read, FileShare.Read);
+    }
+
+    private static object RunSamWorker(Type workerType, Type inputType, object settings, string source, string callbackName)
+    {
+        object worker = Activator.CreateInstance(workerType);
+        workerType.GetField("workerCount").SetValue(worker, 1);
+        if (callbackName != null)
+        {
+            FieldInfo callback = workerType.GetField("StatusCallBack");
+            callback.SetValue(worker, Delegate.CreateDelegate(callback.FieldType, typeof(Program).GetMethod(callbackName, BindingFlags.Static | BindingFlags.NonPublic)));
+        }
+        MethodInfo process = workerType.GetMethods().Single(method => method.Name == "Process" && method.GetParameters()[0].ParameterType == inputType);
+        object[] arguments = { Activator.CreateInstance(inputType, new object[] { source }), 0, null, settings, null };
+        return process.Invoke(worker, arguments);
     }
 
     private delegate bool EnumWindowCallback(IntPtr window, IntPtr state);
@@ -1502,5 +1699,29 @@ internal static class Program
     {
         if (!condition)
             throw new InvalidOperationException(message);
+    }
+}
+
+public class SamCloseProxy : DispatchProxy
+{
+    public bool FailClose;
+    public int CloseCalls;
+    public int CleanupCalls;
+
+    protected override object Invoke(MethodInfo targetMethod, object[] args)
+    {
+        if (targetMethod.Name == "ZipFileClose")
+        {
+            CloseCalls++;
+            if (FailClose)
+                throw new IOException("模拟归档关闭失败");
+            return null;
+        }
+        if (targetMethod.Name == "ZipFileCloseFailed")
+        {
+            CleanupCalls++;
+            return null;
+        }
+        throw new InvalidOperationException("未预期的归档调用：" + targetMethod.Name);
     }
 }

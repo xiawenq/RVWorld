@@ -162,39 +162,7 @@ namespace TrrntZip
                     zipFileOut.ZipFileCloseWriteStream(t.ByteCRC);
                 }
                 statusCallBack?.Invoke(threadId, fileId, 100);
-
-                TrrntZipStatus result = TrrntZipStatus.Trrntzipped;
-                try
-                {
-                    zipFileOut.ZipFileClose();
-                }
-                catch (Exception e)
-                {
-                    errorCallback?.Invoke(threadId, $"Error In TorrentZipMake\n Error Closing Temp zipfile {tmpFilename}\n{e.Message}");
-                    result = TrrntZipStatus.CatchError;
-                }
-
-                try
-                {
-                    Directory.Delete(filename, true);
-                }
-                catch (Exception e)
-                {
-                    errorCallback?.Invoke(threadId, $"Error In TorrentZipMake\n Error Deleting Source Directory {filename}\n{e.Message}");
-                    result = TrrntZipStatus.CatchError;
-                }
-
-                try
-                {
-                    File.Move(tmpFilename, outfilename);
-                }
-                catch (Exception e)
-                {
-                    errorCallback?.Invoke(threadId, $"Error In TorrentZipMake\n Error Renameing temp file {tmpFilename} to {outfilename}\n{e.Message}");
-                    result = TrrntZipStatus.CatchError;
-                }
-
-                return result;
+                return CompleteMake(zipFileOut, tmpFilename, filename, outfilename, errorCallback, threadId);
             }
             catch (Exception e)
             {
@@ -211,6 +179,46 @@ namespace TrrntZip
                 }
                 return TrrntZipStatus.CatchError;
             }
+        }
+
+        private static TrrntZipStatus CompleteMake(ICompress output, string temporary, string filename, string destination, ErrorCallback errorCallback, int threadId)
+        {
+            try
+            {
+                output.ZipFileClose();
+            }
+            catch (Exception e)
+            {
+                errorCallback?.Invoke(threadId, $"Error In TorrentZipMake\n Error Closing Temp zipfile {temporary}\n{e.Message}");
+                try { output.ZipFileCloseFailed(); }
+                catch (Exception cleanupError)
+                {
+                    errorCallback?.Invoke(threadId, $"Error In TorrentZipMake\n Error Closing Temp zipfile {temporary}\n{cleanupError.Message}");
+                }
+                return TrrntZipStatus.CatchError;
+            }
+
+            // 先确定输出归档已落位，删除失败时至少保留完整归档。
+            try
+            {
+                File.Move(temporary, destination);
+            }
+            catch (Exception e)
+            {
+                errorCallback?.Invoke(threadId, $"Error In TorrentZipMake\n Error Renameing temp file {temporary} to {destination}\n{e.Message}");
+                return TrrntZipStatus.CatchError;
+            }
+
+            try
+            {
+                Directory.Delete(filename, true);
+            }
+            catch (Exception e)
+            {
+                errorCallback?.Invoke(threadId, $"Error In TorrentZipMake\n Error Deleting Source Directory {filename}\n{e.Message}");
+                return TrrntZipStatus.CatchError;
+            }
+            return TrrntZipStatus.Trrntzipped;
         }
     }
 }

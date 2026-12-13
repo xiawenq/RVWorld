@@ -17,16 +17,13 @@ namespace TrrntZip
         {
             InputZipType inputType;
 
-            string inExt = "";
             switch (originalZipFile)
             {
                 case Zip _:
                     inputType = InputZipType.Zip;
-                    inExt = ".zip";
                     break;
                 case SevenZ _:
                     inputType = InputZipType.SevenZip;
-                    inExt = ".7z";
                     break;
                 case Compress.File.File _:
                     inputType = InputZipType.File;
@@ -49,7 +46,9 @@ namespace TrrntZip
             string outExt = outputType == ZipStructure.ZipTrrnt || outputType == ZipStructure.ZipZSTD ? ".zip" : ".7z";
             string outfilename = $"{fileNameOutputDir}{Path.DirSeparatorChar}{fileNameOutputPart + outExt}";
 
-            if (inExt != outExt)
+            bool replacingSource = string.Equals(filename, outfilename,
+                RVIO.Unix.IsUnix ? StringComparison.Ordinal : StringComparison.OrdinalIgnoreCase);
+            if (!replacingSource)
             {
                 if (File.Exists(outfilename))
                 {
@@ -218,46 +217,7 @@ namespace TrrntZip
                     zipFileOut.ZipFileCloseWriteStream(t.ByteCRC);
                 }
                 statusCallBack?.Invoke(threadId, fileId, 100);
-
-                TrrntZipStatus result = TrrntZipStatus.Trrntzipped;
-                try
-                {
-                    zipFileOut.ZipFileClose();
-                }
-                catch (Exception e)
-                {
-                    errorCallback?.Invoke(threadId, $"Error In TorrentZipRebuid\nError Closing Temp zipfile {tmpFilename}\n{e.Message}");
-                    result = TrrntZipStatus.CatchError;
-                }
-                try
-                {
-                    originalZipFile.ZipFileClose();
-                }
-                catch (Exception e)
-                {
-                    errorCallback?.Invoke(threadId, $"Error In TorrentZipRebuid\nError Closing Source zipfile {filename}\n{e.Message}");
-                    result = TrrntZipStatus.CatchError;
-                }
-                try
-                {
-                    File.Delete(filename);
-                }
-                catch (Exception e)
-                {
-                    errorCallback?.Invoke(threadId, $"Error In TorrentZipRebuid\nError Deleting Source zipfile {filename}\n{e.Message}");
-                    result = TrrntZipStatus.CatchError;
-                }
-                try
-                {
-                    File.Move(tmpFilename, outfilename);
-                }
-                catch (Exception e)
-                {
-                    errorCallback?.Invoke(threadId, $"Error In TorrentZipRebuid\nError Renameing temp file {tmpFilename} to {outfilename}\n{e.Message}");
-                    result = TrrntZipStatus.CatchError;
-                }
-
-                return result;
+                return CompleteRebuild(zipFileOut, originalZipFile, tmpFilename, filename, outfilename, replacingSource, errorCallback, threadId);
             }
             catch (Exception e)
             {
@@ -275,6 +235,70 @@ namespace TrrntZip
 
                 return TrrntZipStatus.CatchError;
             }
+        }
+
+        private static TrrntZipStatus CompleteRebuild(ICompress output, ICompress source, string temporary, string filename, string destination,
+            bool replacingSource, ErrorCallback errorCallback, int threadId)
+        {
+            bool closed = true;
+            try
+            {
+                output.ZipFileClose();
+            }
+            catch (Exception e)
+            {
+                errorCallback?.Invoke(threadId, $"Error In TorrentZipRebuid\nError Closing Temp zipfile {temporary}\n{e.Message}");
+                closed = false;
+                try { output.ZipFileCloseFailed(); }
+                catch (Exception cleanupError)
+                {
+                    errorCallback?.Invoke(threadId, $"Error In TorrentZipRebuid\nError Closing Temp zipfile {temporary}\n{cleanupError.Message}");
+                }
+            }
+            try
+            {
+                source.ZipFileClose();
+            }
+            catch (Exception e)
+            {
+                errorCallback?.Invoke(threadId, $"Error In TorrentZipRebuid\nError Closing Source zipfile {filename}\n{e.Message}");
+                closed = false;
+                try { source.ZipFileCloseFailed(); }
+                catch (Exception cleanupError)
+                {
+                    errorCallback?.Invoke(threadId, $"Error In TorrentZipRebuid\nError Closing Source zipfile {filename}\n{cleanupError.Message}");
+                }
+            }
+            if (!closed)
+                return TrrntZipStatus.CatchError;
+
+            // 同路径使用系统替换；不同路径先放好输出，再删除源文件。
+            try
+            {
+                if (replacingSource)
+                    System.IO.File.Replace(RVIO.NameFix.AddLongPathPrefix(temporary), RVIO.NameFix.AddLongPathPrefix(filename), null);
+                else
+                    File.Move(temporary, destination);
+            }
+            catch (Exception e)
+            {
+                errorCallback?.Invoke(threadId, $"Error In TorrentZipRebuid\nError Renameing temp file {temporary} to {destination}\n{e.Message}");
+                return TrrntZipStatus.CatchError;
+            }
+
+            if (!replacingSource)
+            {
+                try
+                {
+                    File.Delete(filename);
+                }
+                catch (Exception e)
+                {
+                    errorCallback?.Invoke(threadId, $"Error In TorrentZipRebuid\nError Deleting Source zipfile {filename}\n{e.Message}");
+                    return TrrntZipStatus.CatchError;
+                }
+            }
+            return TrrntZipStatus.Trrntzipped;
         }
     }
 }
