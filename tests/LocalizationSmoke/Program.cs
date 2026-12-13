@@ -61,6 +61,9 @@ internal static class Program
                 string realChinese = TestRealFixture("zh-Hans", args[3]);
                 Assert(realEnglish == realChinese, "真实样本的中英文扫描结果不一致");
             }
+            string archives = Environment.GetEnvironmentVariable("RV_ARCHIVE_FIXTURE");
+            if (!string.IsNullOrEmpty(archives))
+                TestArchiveFormats(archives);
             Console.WriteLine("通过：旧配置、资源回退、自制样本导入和扫描、查找修复、界面选项及规则持久化");
             Console.WriteLine("独立测试数据：" + _testDirectory);
             Console.WriteLine("本地化回归全部完成");
@@ -334,6 +337,94 @@ internal static class Program
         Assert(checkedCount == 19, language + " FBNeo 条目数错误");
         Console.WriteLine(language + "：FBNeo 1941 的 19 个文件均匹配 DAT 大小和 CRC");
         return TreeSnapshot();
+    }
+
+    private static void TestArchiveFormats(string directory)
+    {
+        Assembly assembly = Assembly.LoadFrom(Path.Combine(_appDirectory, "FileScanner.dll"));
+        Type scannerType = assembly.GetType("FileScanner.FileScan", true);
+        MethodInfo scan = scannerType.GetMethod("ScanArchiveFile");
+        Type fileType = scan.GetParameters()[0].ParameterType;
+        using JsonDocument manifest = JsonDocument.Parse(File.ReadAllText(Path.Combine(directory, "archive-manifest.json")));
+        foreach (string format in new[] { "zip", "7z" })
+        {
+            string name = "valid." + format;
+            object[] args = { Enum.Parse(fileType, format == "zip" ? "Zip" : "SevenZip"), Path.Combine(directory, name),
+                -1L, true, null, false, false, false, null };
+            object result = scan.Invoke(Activator.CreateInstance(scannerType), args);
+            Assert(result.ToString() == "ZipGood" && args[4] != null, name + " 打开失败：" + result);
+            object archive = args[4];
+            Type scannedType = archive.GetType();
+            Assert((int)scannedType.GetProperty("Count").GetValue(archive) == 1, name + " 成员数错误");
+            object member = scannedType.GetProperty("Item").GetValue(archive, new object[] { 0 });
+            Assert(scannedType.GetField("Name").GetValue(member).ToString() == manifest.RootElement.GetProperty("filename").GetString(), name + " 成员名称错误");
+            Assert(scannedType.GetField("GotStatus").GetValue(member).ToString() == "Got", name + " 成员状态错误");
+            Assert(Convert.ToUInt64(scannedType.GetField("Size").GetValue(member)) == manifest.RootElement.GetProperty("size").GetUInt64(), name + " 大小错误");
+            foreach (string hash in new[] { "CRC", "SHA1", "MD5" })
+                Assert(Hash(member, hash).Equals(manifest.RootElement.GetProperty(hash.ToLowerInvariant()).GetString(), StringComparison.OrdinalIgnoreCase), name + " " + hash + " 错误");
+        }
+        foreach ((string name, string kind, bool deep) in new[] {
+            ("corrupt.zip", "Zip", false), ("corrupt.zip", "Zip", true),
+            ("unsupported.zip", "Zip", true), ("corrupt.7z", "SevenZip", true) })
+        {
+            object[] args = { Enum.Parse(fileType, kind), Path.Combine(directory, name), -1L, deep, null, false, false, false, null };
+            object result = scan.Invoke(Activator.CreateInstance(scannerType), args);
+            string memberStatus = "";
+            if (args[4] != null && (int)args[4].GetType().GetProperty("Count").GetValue(args[4]) > 0)
+            {
+                object member = args[4].GetType().GetProperty("Item").GetValue(args[4], new object[] { 0 });
+                memberStatus = member.GetType().GetField("GotStatus").GetValue(member).ToString();
+            }
+            string expected = name == "corrupt.zip" ? "ZipGood" : name == "unsupported.zip" ? "ZipUnsupportedCompression" : "ZipSignatureError";
+            string expectedStatus = name == "corrupt.zip" ? (deep ? "Corrupt" : "Got") : "";
+            Assert(result.ToString() == expected && memberStatus == expectedStatus, name + " 检查结果错误：" + result + " " + memberStatus);
+            Console.WriteLine(name + (deep ? " 深扫：" : " 浅扫：") + result + " " + memberStatus);
+        }
+
+        string chdDirectory = Path.Combine(directory, "chd");
+        if (Directory.Exists(chdDirectory))
+        {
+            Type chd = Assembly.LoadFrom(Path.Combine(_appDirectory, "CHDSharpLib.dll")).GetType("CHDSharpLib.CHD", true);
+            chd.GetField("taskCount").SetValue(null, 0);
+            foreach (string name in new[] { "2048.chd", "4096.chd", "CD-ROM.chd", "GD-ROM.chd", "invalid-header.chd", "parent-required.chd" })
+            {
+                string path = Path.Combine(chdDirectory, name);
+                foreach (bool deep in new[] { false, true })
+                {
+                    using FileStream stream = File.OpenRead(path);
+                    object[] args = { stream, path, deep, null, null, null };
+                    object result = chd.GetMethod("CheckFile").Invoke(null, args);
+                    string expected = name == "invalid-header.chd" ? "CHDERR_INVALID_FILE" :
+                        name == "parent-required.chd" ? "CHDERR_REQUIRES_PARENT" : "CHDERR_NONE";
+                    Assert(result.ToString() == expected, name + " CHD 检查结果错误：" + result);
+                    if (name != "invalid-header.chd")
+                        Assert(Convert.ToUInt32(args[3]) == 5 && args[4] is byte[] bytes && bytes.Length == 20, name + " CHD 版本或 SHA1 错误");
+                    Console.WriteLine(Path.GetFileName(path) + (deep ? " 深检：" : " 头部：") + result + " 版本 " + args[3]);
+                }
+            }
+            foreach (string name in new[] { "2048.chd", "parent-required.chd" })
+            {
+                Type scannedType = assembly.GetType("FileScanner.ScannedFile", true);
+                object file = Activator.CreateInstance(scannedType, new[] { Enum.Parse(fileType, "File") });
+                scannedType.GetField("Name").SetValue(file, name);
+                scannedType.GetField("FileModTimeStamp").SetValue(file, -1L);
+                Type workerType = _core.GetType("RomVaultCore.ThreadWorker", true);
+                Delegate workerStart = Delegate.CreateDelegate(_core.GetType("RomVaultCore.WorkerStart", true),
+                    _core.GetType("RomVaultCore.Scanner.FileScanning", true).GetMethod("ScanFiles"));
+                object worker = Activator.CreateInstance(workerType, new object[] { workerStart });
+                workerType.GetField("wReport").SetValue(worker, Delegate.CreateDelegate(_core.GetType("RomVaultCore.WorkerReport", true),
+                    typeof(Program).GetMethod(nameof(RecordProgress), BindingFlags.Static | BindingFlags.NonPublic)));
+                WorkerErrors.Clear();
+                object[] args = { file, chdDirectory, Enum.Parse(_core.GetType("RomVaultCore.EScanLevel", true), "Level2"), worker, false };
+                _core.GetType("RomVaultCore.Scanner.Populate", true).GetMethod("FromAFile").Invoke(null, args);
+                Assert(WorkerErrors.Count == 0 && !(bool)args[4], name + " 扫描时报错：" + string.Join("; ", WorkerErrors));
+                long flags = Convert.ToInt64(scannedType.GetField("StatusFlags").GetValue(file));
+                bool headerSha1 = (flags & (1L << 16)) != 0;
+                bool verifiedSha1 = (flags & (1L << 24)) != 0;
+                Assert(headerSha1 && verifiedSha1 == (name == "2048.chd"), name + " CHD 头部或深度校验标志错误");
+                Console.WriteLine(name + " 扫描：头部 SHA1=" + headerSha1 + "，已验证=" + verifiedSha1);
+            }
+        }
     }
 
     private static void RunWorker(MethodInfo method, bool expectFinished = true)
