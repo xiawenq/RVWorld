@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Drawing;
 using System.Globalization;
 using System.IO;
@@ -39,6 +40,8 @@ internal static class Program
     {
         try
         {
+            if (args.Length == 4 && args[0] == "--cache-corrupt-child")
+                return TestCorruptCacheChild(args);
             if (args.Length < 3 || args.Length > 4)
                 throw new ArgumentException("参数：RomVault 构建目录、独立测试输出目录、自制样本目录、可选的 FBNeo 1941 样本目录");
 
@@ -62,6 +65,7 @@ internal static class Program
             TestCoreDefaultLanguage();
             TestArchiveErrorText();
             TestDatInputs();
+            TestCacheFailures();
             string english = TestLanguage("en", "Set DAT Rules", "Uncompressed", "Update DATs");
             string chinese = TestLanguage("zh-Hans", "设置 DAT 规则", "不压缩", "更新 DAT");
             string fallback = TestLanguage("fr-FR", "Set DAT Rules", "Uncompressed", "Update DATs");
@@ -241,6 +245,8 @@ internal static class Program
         object readWorker = Activator.CreateInstance(_core.GetType("RomVaultCore.ThreadWorker", true), new object[] { scan });
         _core.GetType("RomVaultCore.RvDB.DB", true).GetMethod("Read").Invoke(null, new object[] { readWorker });
         Assert(TreeSnapshot() == scanned, language + " 重新读取缓存后文件状态或哈希发生变化");
+        TestDatUpdate(language, workingDirectory, datUpdate.GetMethod("UpdateDat"));
+        Assert(TreeSnapshot() == scanned, language + " DAT 恢复后状态发生变化");
         Type findFix = _core.GetType("RomVaultCore.FindFix.FindFixes", true);
         TestCancelFind(findFix.GetMethod("ScanFiles"), language);
         Assert(TreeSnapshot() == scanned, language + " 取消查找修复后状态发生变化");
@@ -397,6 +403,109 @@ internal static class Program
             Assert(Find<Label>(error, "label1").Text == expected, language + " 错误报告隐私提示错误");
         }
         _settingsType.GetField("DoNotReportFeedback").SetValue(settings, false);
+        if (chinese)
+        {
+            Type dark = Assembly.LoadFrom(Path.Combine(_appDirectory, "Dark.dll")).GetType("Dark.dark", true);
+            _settingsType.GetField("Darkness").SetValue(settings, true);
+            dark.GetField("darkEnabled").SetValue(null, true);
+            try
+            {
+                Type settingsForm = _app.GetType("ROMVault.FrmSettings", true);
+                using Form form = (Form)Activator.CreateInstance(settingsForm);
+                settingsForm.GetMethod("FrmConfigLoad", BindingFlags.Instance | BindingFlags.NonPublic)
+                    .Invoke(form, new object[] { form, EventArgs.Empty });
+                Assert(form.BackColor == (Color)dark.GetField("bg").GetValue(null), "深色设置窗口背景错误");
+                Assert(Find<Label>(form, "lblLanguage").Text == "界面语言（重启生效）", "深色设置窗口中文文字错误");
+                Assert(Find<CheckBox>(form, "chkDarkMode").Checked, "深色模式选项未加载");
+            }
+            finally
+            {
+                _settingsType.GetField("Darkness").SetValue(settings, false);
+                dark.GetField("darkEnabled").SetValue(null, false);
+            }
+        }
+    }
+
+    private static void TestDatUpdate(string language, string directory, MethodInfo update)
+    {
+        string path = Path.Combine(directory, "DatRoot", "synthetic.dat");
+        string original = File.ReadAllText(path);
+        DateTime originalTime = File.GetLastWriteTimeUtc(path);
+        const string extra = "  <game name=\"added\"><rom name=\"added.bin\" size=\"8\" crc=\"abcdef01\" /></game>\n";
+        File.WriteAllText(path, original.Replace("</datafile>", extra + "</datafile>"), new UTF8Encoding(false));
+        File.SetLastWriteTimeUtc(path, originalTime.AddSeconds(10));
+        RunWorker(update);
+        object added = FindDatFile(Root(), "added.bin");
+        Assert(added != null && added.GetType().GetProperty("RepStatus").GetValue(added).ToString() == "Missing", language + " 修改 DAT 后未导入新增缺失项");
+        File.WriteAllText(path, original, new UTF8Encoding(false));
+        File.SetLastWriteTimeUtc(path, originalTime.AddSeconds(20));
+        RunWorker(update);
+        Assert(FindDatFile(Root(), "added.bin") == null && Counts() == "1|2|1", language + " 恢复 DAT 后新增项仍在或统计错误");
+    }
+
+    private static void TestCacheFailures()
+    {
+        foreach (string language in new[] { "en", "zh-Hans" })
+        {
+            string directory = Path.Combine(_testDirectory, "corrupt-cache-" + language);
+            Directory.CreateDirectory(directory);
+            ProcessStartInfo start = new ProcessStartInfo
+            {
+                FileName = Environment.ProcessPath,
+                UseShellExecute = false,
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+                CreateNoWindow = true,
+                WorkingDirectory = directory
+            };
+            foreach (string argument in new[] { "--cache-corrupt-child", _appDirectory, directory, language })
+                start.ArgumentList.Add(argument);
+            using Process child = Process.Start(start);
+            if (!child.WaitForExit(30000))
+            {
+                child.Kill();
+                throw new InvalidOperationException(language + " 损坏缓存子进程超时");
+            }
+            string output = child.StandardOutput.ReadToEnd();
+            string error = child.StandardError.ReadToEnd();
+            Assert(child.ExitCode == 0 && output.Contains("CACHE_CORRUPT_REPORTED") && !output.Contains("CACHE_READ_RETURNED"),
+                language + " 损坏缓存提示或退出行为错误：" + output + " " + error);
+            string cache = Path.Combine(directory, "RomVault3_3.Cache");
+            Assert(File.Exists(cache) && File.ReadAllBytes(cache).Length == 1, language + " 测试损坏缓存时原副本发生变化");
+        }
+        Console.WriteLine("损坏缓存：中英文均报告错误并终止隔离子进程，损坏副本保持不变");
+    }
+
+    private static int TestCorruptCacheChild(string[] args)
+    {
+        _appDirectory = Path.GetFullPath(args[1]);
+        Directory.SetCurrentDirectory(Path.GetFullPath(args[2]));
+        AssemblyLoadContext.Default.Resolving += ResolveAssembly;
+        _core = Assembly.LoadFrom(Path.Combine(_appDirectory, "RomVaultCore.dll"));
+        _settingsType = _core.GetType("RomVaultCore.Settings", true);
+        _settingsType.GetMethod("checkdirs").Invoke(null, null);
+        object settings = _settingsType.GetMethod("SetDefaults").Invoke(null, new object[] { null });
+        _settingsType.GetField("rvSettings").SetValue(null, settings);
+        _settingsType.GetField("DoNotReportFeedback").SetValue(settings, true);
+        string cache = (string)_settingsType.GetField("CacheFile").GetValue(settings);
+        File.WriteAllBytes(cache, new byte[] { 0 });
+        _core.GetType("RomVaultCore.CoreText", true).GetProperty("UICulture").SetValue(null, CultureInfo.GetCultureInfo(args[3]));
+        Type reportError = _core.GetType("RomVaultCore.ReportError", true);
+        reportError.GetField("ErrorForm").SetValue(null, Delegate.CreateDelegate(reportError.GetNestedType("ShowError"),
+            typeof(Program).GetMethod(args[3] == "zh-Hans" ? nameof(RecordChineseCorruptCache) : nameof(RecordEnglishCorruptCache), BindingFlags.Static | BindingFlags.NonPublic)));
+        _core.GetType("RomVaultCore.RvDB.DB", true).GetMethod("Read").Invoke(null, new object[] { null });
+        Console.WriteLine("CACHE_READ_RETURNED");
+        return 1;
+    }
+
+    private static void RecordChineseCorruptCache(string message)
+    {
+        if (message.Contains("缓存已损坏，请恢复备份。")) Console.WriteLine("CACHE_CORRUPT_REPORTED");
+    }
+
+    private static void RecordEnglishCorruptCache(string message)
+    {
+        if (message.Contains("Cache is Corrupt, revert to Backup.")) Console.WriteLine("CACHE_CORRUPT_REPORTED");
     }
 
     private static void TestHashBoundary()

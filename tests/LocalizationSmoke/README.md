@@ -12,7 +12,7 @@ python tests\fixtures\create_hash_boundary_set.py C:\rv-fixture\hash-boundary
 tests\LocalizationSmoke\bin\Release\net10.0-windows\LocalizationSmoke.exe <应用构建目录> <测试输出目录> C:\rv-fixture
 ```
 
-第二个目录下每次创建随机子目录，测试会复制样本、生成配置并修改副本；实际修复前会检查整个文件树及配置路径都在该隔离目录内。原始样本和应用目录不会被修改。应用必须先构建，且构建目录内包含 `zh-Hans` 卫星程序集。
+第二个目录下每次创建随机子目录，测试会复制样本、生成配置并修改副本；实际修复前会检查整个文件树及配置路径都在该隔离目录内。损坏缓存用独立子进程测试，避免核心错误处理提前结束主测试。原始样本和应用目录不会被修改。应用必须先构建，且构建目录内包含 `zh-Hans` 卫星程序集。
 
 在本工作区的 macOS + CrossOver 环境中，也可在工作区根目录运行 `OUT_MAC="$PWD/out/i18n-branch" ./rv-smoke.sh`。脚本使用 `romvault` 容器，可通过 `BOTTLE` 指定其他容器。
 
