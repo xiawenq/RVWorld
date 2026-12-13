@@ -17,6 +17,8 @@ namespace ROMVault
 {
     public partial class FrmProgressWindowFix : Form
     {
+        private static readonly System.ComponentModel.ComponentResourceManager UiStrings = new System.ComponentModel.ComponentResourceManager(typeof(FrmProgressWindowFix));
+
         private readonly Form _parentForm;
         private int _rowCount;
         private readonly List<string[][]> _reportPages;
@@ -204,7 +206,7 @@ namespace ROMVault
 
             if (!_closeOnExit)
             {
-                cancelButton.Text = "Close";
+                cancelButton.Text = UiStrings.GetString("Close");
                 cancelButton.Enabled = true;
                 _bDone = true;
             }
@@ -221,7 +223,7 @@ namespace ROMVault
             int range = progressBar.Maximum - progressBar.Minimum;
             int percent = range > 0 ? progressBar.Value * 100 / range : 0;
 
-            Text = $"Fixing Files - {percent}% complete";
+            Text = string.Format(UiStrings.GetString("ProgressTitle"), percent);
         }
 
         private void CancelButtonClick(object sender, EventArgs e)
@@ -238,7 +240,7 @@ namespace ROMVault
             else
             {
                 cancelButton.Enabled = false;
-                cancelButton.Text = "Cancelling";
+                cancelButton.Text = UiStrings.GetString("Cancelling");
                 _thWrk.Cancel();
             }
         }

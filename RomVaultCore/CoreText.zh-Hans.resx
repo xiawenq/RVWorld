@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="ClearDbStatus" xml:space="preserve"><value>正在清除数据库状态</value></data>
+  <data name="FindDats" xml:space="preserve"><value>正在查找 DAT</value></data>
+  <data name="DatUpdateComplete" xml:space="preserve"><value>DAT 更新完成</value></data>
+  <data name="ScanDats" xml:space="preserve"><value>正在扫描 DAT</value></data>
+  <data name="UpdateMia" xml:space="preserve"><value>正在更新 MIA</value></data>
+  <data name="UpdateCache" xml:space="preserve"><value>正在更新缓存</value></data>
+  <data name="CollectGarbage" xml:space="preserve"><value>正在回收内存</value></data>
+  <data name="Complete" xml:space="preserve"><value>完成</value></data>
+  <data name="DatName" xml:space="preserve"><value>DAT：{0}</value></data>
+  <data name="ScanNewDat" xml:space="preserve"><value>正在扫描新 DAT：{0}</value></data>
+  <data name="FindScanDirs" xml:space="preserve"><value>正在查找要扫描的目录</value></data>
+  <data name="ScanDirs" xml:space="preserve"><value>正在扫描目录</value></data>
+  <data name="ScanDirectory" xml:space="preserve"><value>正在扫描目录：{0}</value></data>
+  <data name="FileScanComplete" xml:space="preserve"><value>文件扫描完成</value></data>
+  <data name="ZipLocked" xml:space="preserve"><value>ZIP 文件已被占用</value></data>
+  <data name="ZipOpenError" xml:space="preserve"><value>打开 ZIP 文件时出错</value></data>
+  <data name="ZipChanged" xml:space="preserve"><value>ZIP 文件已被修改</value></data>
+  <data name="TmpDeleteError" xml:space="preserve"><value>无法删除不再需要的临时文件。</value></data>
+  <data name="FileLocked" xml:space="preserve"><value>文件已被占用</value></data>
+  <data name="FileOpenError" xml:space="preserve"><value>打开文件时出错</value></data>
+  <data name="FileScanError" xml:space="preserve"><value>扫描文件时出错</value></data>
+  <data name="ChdError" xml:space="preserve"><value>CHD 错误：{0}</value></data>
+  <data name="DatLogicError" xml:space="preserve"><value>内部逻辑错误</value></data>
+  <data name="UnknownDatStatus" xml:space="preserve"><value>未知的 DAT 更新状态：{0}</value></data>
+  <data name="UnsupportedFileType" xml:space="preserve"><value>CheckADir 不支持的文件类型：{0}</value></data>
+  <data name="UnknownDirFileType" xml:space="preserve"><value>目录扫描器遇到未知文件类型</value></data>
+  <data name="CacheWriteError" xml:space="preserve"><value>写入缓存文件失败，缓存已过期；请解决错误后重新扫描：{0}</value></data>
+  <data name="CacheCorrupt" xml:space="preserve"><value>缓存已损坏，请恢复备份。</value></data>
+  <data name="CacheOldVersion" xml:space="preserve"><value>数据缓存版本过旧，请重新扫描 DAT 目录和 ROM 目录。</value></data>
+</root>

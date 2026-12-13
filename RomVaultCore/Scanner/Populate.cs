@@ -41,19 +41,19 @@ namespace RomVaultCore.Scanner
             }
             else if (zr == ZipReturn.ZipFileLocked)
             {
-                thWrk.Report(new bgwShowError(filename, "Zip File Locked"));
+                thWrk.Report(new bgwShowError(filename, CoreText.Get("ZipLocked")));
                 dbDir.FileModTimeStamp = long.MinValue;
                 dbDir.GotStatus = GotStatus.FileLocked;
             }
             else if (zr == ZipReturn.ZipErrorOpeningFile)
             {
-                thWrk.Report(new bgwShowError(filename, "Zip Error Opening File"));
+                thWrk.Report(new bgwShowError(filename, CoreText.Get("ZipOpenError")));
                 dbDir.FileModTimeStamp = long.MinValue;
                 dbDir.GotStatus = GotStatus.FileLocked;
             }
             else if (zr == ZipReturn.ZipErrorTimeStamp)
             {
-                thWrk.Report(new bgwShowError(filename, "Zip Error File Modified"));
+                thWrk.Report(new bgwShowError(filename, CoreText.Get("ZipChanged")));
                 dbDir.FileModTimeStamp = long.MinValue;
                 dbDir.GotStatus = GotStatus.FileLocked;
             }
@@ -75,7 +75,7 @@ namespace RomVaultCore.Scanner
 
             ScannedFile fileDir = new ScannedFile(FileType.Dir);
 
-            thWrk.Report(new bgwText("Scanning Dir : " + fullName));
+            thWrk.Report(new bgwText(CoreText.Format("ScanDirectory", fullName)));
 
             DirectoryInfo oDir = new DirectoryInfo(fullNameCase);
             DirectoryInfo[] oDirs = oDir.GetDirectories();
@@ -113,7 +113,7 @@ namespace RomVaultCore.Scanner
                     }
                     catch
                     {
-                        thWrk.Report(new bgwShowError(oFile.FullName, "Could not delete, un-needed tmp file."));
+                        thWrk.Report(new bgwShowError(oFile.FullName, CoreText.Get("TmpDeleteError")));
                     }
                     continue;
                 }
@@ -170,13 +170,13 @@ namespace RomVaultCore.Scanner
 
             if (zr == ZipReturn.ZipFileLocked)
             {
-                thWrk.Report(new bgwShowError(filename, "File Locked"));
+                thWrk.Report(new bgwShowError(filename, CoreText.Get("FileLocked")));
                 file.GotStatus = GotStatus.FileLocked;
                 return;
             }
             if (zr == ZipReturn.ZipErrorOpeningFile)
             {
-                thWrk.Report(new bgwShowError(filename, "Error Opening File"));
+                thWrk.Report(new bgwShowError(filename, CoreText.Get("FileOpenError")));
                 file.GotStatus = GotStatus.FileLocked;
                 return;
             }
@@ -201,7 +201,7 @@ namespace RomVaultCore.Scanner
             ScannedFile fr = scannedItem[0];
             if (fr.GotStatus != GotStatus.Got)
             {
-                thWrk.Report(new bgwShowError(filename, "Error Scanning File"));
+                thWrk.Report(new bgwShowError(filename, CoreText.Get("FileScanError")));
                 file.GotStatus = fr.GotStatus;
                 return;
             }
@@ -297,7 +297,7 @@ namespace RomVaultCore.Scanner
                     case chd_error.CHDERR_READ_ERROR:
                     case chd_error.CHDERR_DECOMPRESSION_ERROR:
                     case chd_error.CHDERR_CANT_VERIFY:
-                        thWrk.Report(new bgwShowError(filename, $"CHD ERROR : {result}"));
+                        thWrk.Report(new bgwShowError(filename, CoreText.Format("ChdError", result)));
                         file.GotStatus = GotStatus.Corrupt;
                         break;
                     default:

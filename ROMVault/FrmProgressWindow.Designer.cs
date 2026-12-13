@@ -76,7 +76,7 @@
             this.label.Name = "label";
             this.label.Size = new System.Drawing.Size(368, 15);
             this.label.TabIndex = 0;
-            this.label.Text = "Starting operation...";
+            resources.ApplyResources(label, "label");
             this.label.UseMnemonic = false;
             // 
             // cancelButton
@@ -87,7 +87,7 @@
             this.cancelButton.Name = "cancelButton";
             this.cancelButton.Size = new System.Drawing.Size(75, 23);
             this.cancelButton.TabIndex = 2;
-            this.cancelButton.Text = "Cancel";
+            resources.ApplyResources(cancelButton, "cancelButton");
             this.cancelButton.Click += new System.EventHandler(this.CancelButtonClick);
             // 
             // label2
@@ -143,7 +143,7 @@
             // 
             dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
             this.CError.DefaultCellStyle = dataGridViewCellStyle1;
-            this.CError.HeaderText = "Error";
+            resources.ApplyResources(CError, "CError");
             this.CError.Name = "CError";
             this.CError.ReadOnly = true;
             this.CError.Width = 200;
@@ -151,7 +151,7 @@
             // CErrorFile
             // 
             this.CErrorFile.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.CErrorFile.HeaderText = "Error Filename";
+            resources.ApplyResources(CErrorFile, "CErrorFile");
             this.CErrorFile.Name = "CErrorFile";
             this.CErrorFile.ReadOnly = true;
             // 
@@ -202,7 +202,7 @@
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "FrmProgressWindow";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "RomVault Progress";
+            resources.ApplyResources(this, "$this");
             this.Shown += new System.EventHandler(this.FrmProgressWindowNewShown);
             this.Resize += new System.EventHandler(this.FrmProgressWindow_Resize);
             ((System.ComponentModel.ISupportInitialize)(this.ErrorGrid)).EndInit();

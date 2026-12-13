@@ -44,22 +44,22 @@ namespace RomVaultCore.Scanner
                 }
 
 
-                _thWrk.Report(new bgwText("Clearing DB Status"));
+                _thWrk.Report(new bgwText(CoreText.Get("ClearDbStatus")));
                 RepairStatus.ReportStatusReset(DB.DirRoot);
 
-                _thWrk.Report(new bgwText("Finding Dir's to Scan"));
+                _thWrk.Report(new bgwText(CoreText.Get("FindScanDirs")));
                 //Next get a list of all the directories to be scanned
                 List<RvFile> lstDir = new List<RvFile>();
                 DBHelper.GetSelectedDirListStart(ref lstDir, StartAt);
 
 
-                _thWrk.Report(new bgwText("Scanning Dir's"));
+                _thWrk.Report(new bgwText(CoreText.Get("ScanDirs")));
                 _thWrk.Report(new bgwSetRange(lstDir.Count));
                 //Scan the list of directories.
                 for (int i = 0; i < lstDir.Count; i++)
                 {
                     _thWrk.Report(i + 1);
-                    _thWrk.Report(new bgwText("Scanning Dir : " + lstDir[i].FullName));
+                    _thWrk.Report(new bgwText(CoreText.Format("ScanDirectory", lstDir[i].FullName)));
                     string lDir = lstDir[i].FullName;
                     if (Directory.Exists(lDir))
                     {
@@ -77,11 +77,11 @@ namespace RomVaultCore.Scanner
                     }
                 }
 
-                _thWrk.Report(new bgwText("Updating Cache"));
+                _thWrk.Report(new bgwText(CoreText.Get("UpdateCache")));
                 DB.Write();
 
 
-                _thWrk.Report(new bgwText("File Scan Complete"));
+                _thWrk.Report(new bgwText(CoreText.Get("FileScanComplete")));
                 _thWrk.Finished = true;
                 _cacheSaveTimer?.Stop();
                 _cacheSaveTimer = null;
@@ -92,9 +92,9 @@ namespace RomVaultCore.Scanner
             {
                 ReportError.UnhandledExceptionHandler(exc);
 
-                _thWrk?.Report(new bgwText("Updating Cache"));
+                _thWrk?.Report(new bgwText(CoreText.Get("UpdateCache")));
                 DB.Write();
-                _thWrk?.Report(new bgwText("Complete"));
+                _thWrk?.Report(new bgwText(CoreText.Get("Complete")));
                 if (_thWrk != null) _thWrk.Finished = true;
                 _thWrk = null;
                 _cacheSaveTimer?.Stop();
@@ -109,7 +109,7 @@ namespace RomVaultCore.Scanner
             FileType ft = dbDir.FileType;
             if (!(ft == FileType.Zip || ft == FileType.SevenZip))
             {
-                ReportError.SendAndShow("Un supported file type in CheckADir " + ft);
+                ReportError.SendAndShow(CoreText.Format("UnsupportedFileType", ft));
                 return;
             }
 
@@ -153,7 +153,7 @@ namespace RomVaultCore.Scanner
         {
             if (dbDir.FileType != FileType.Dir)
             {
-                ReportError.SendAndShow("Un supported file type in CheckADir " + dbDir.FileType);
+                ReportError.SendAndShow(CoreText.Format("UnsupportedFileType", dbDir.FileType));
                 return;
             }
 
@@ -177,7 +177,7 @@ namespace RomVaultCore.Scanner
 
             if (fileDir == null)
             {
-                ReportError.SendAndShow("Unknown Reading File Type in Dir Scanner");
+                ReportError.SendAndShow(CoreText.Get("UnknownDirFileType"));
                 return;
             }
 

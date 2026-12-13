@@ -33,7 +33,7 @@ namespace RomVaultCore.ReadDat
                     return;
                 }
 
-                _thWrk.Report(new bgwText("Clearing DB Status"));
+                _thWrk.Report(new bgwText(CoreText.Get("ClearDbStatus")));
                 RepairStatus.ReportStatusReset(DB.DirRoot);
 
                 _datCount = 0;
@@ -41,18 +41,18 @@ namespace RomVaultCore.ReadDat
                 DatTreeStatusStore treeStore = new DatTreeStatusStore();
                 treeStore.PreStoreTreeValue(DB.DirRoot.Child(0));
 
-                _thWrk.Report(new bgwText("Finding Dats"));
+                _thWrk.Report(new bgwText(CoreText.Get("FindDats")));
 
                 // build a datRoot tree of the DAT's in DatRoot, and count how many dats are found
                 if (!DatImportDir.RecursiveDatTree(out DatImportDir datRoot, out _datCount))
                 {
-                    _thWrk.Report(new bgwText("Dat Update Complete"));
+                    _thWrk.Report(new bgwText(CoreText.Get("DatUpdateComplete")));
                     _thWrk.Finished = true;
                     _thWrk = null;
                     return;
                 }
 
-                _thWrk.Report(new bgwText("Scanning Dats"));
+                _thWrk.Report(new bgwText(CoreText.Get("ScanDats")));
                 _datsProcessed = 0;
 
                 // now compare the database DAT's with datRoot removing any old DAT's
@@ -72,16 +72,16 @@ namespace RomVaultCore.ReadDat
                 // setBackTreeValues
                 treeStore.SetBackTreeValues(DB.DirRoot.Child(0), true);
 
-                _thWrk.Report(new bgwText("Updating MIA"));
+                _thWrk.Report(new bgwText(CoreText.Get("UpdateMia")));
                 UpdateMIAExternal?.Invoke();
 
-                _thWrk.Report(new bgwText("Updating Cache"));
+                _thWrk.Report(new bgwText(CoreText.Get("UpdateCache")));
                 DB.Write();
 
-                _thWrk.Report(new bgwText("Garbage Collecting"));
+                _thWrk.Report(new bgwText(CoreText.Get("CollectGarbage")));
                 GC.Collect();
 
-                _thWrk.Report(new bgwText("Dat Update Complete"));
+                _thWrk.Report(new bgwText(CoreText.Get("DatUpdateComplete")));
                 _thWrk.Finished = true;
                 _thWrk = null;
             }
@@ -89,9 +89,9 @@ namespace RomVaultCore.ReadDat
             {
                 ReportError.UnhandledExceptionHandler(exc);
 
-                _thWrk?.Report(new bgwText("Updating Cache"));
+                _thWrk?.Report(new bgwText(CoreText.Get("UpdateCache")));
                 DB.Write();
-                _thWrk?.Report(new bgwText("Complete"));
+                _thWrk?.Report(new bgwText(CoreText.Get("Complete")));
 
                 if (_thWrk != null) _thWrk.Finished = true;
                 _thWrk = null;
@@ -441,7 +441,7 @@ namespace RomVaultCore.ReadDat
                     case 0:
                         _datsProcessed++;
                         _thWrk.Report(_datsProcessed);
-                        _thWrk.Report(new bgwText("Dat : " + Path.GetFileNameWithoutExtension(fileDat?.DatFullName)));
+                        _thWrk.Report(new bgwText(CoreText.Format("DatName", Path.GetFileNameWithoutExtension(fileDat?.DatFullName))));
 
 
                         Debug.WriteLine("Correct");
@@ -455,7 +455,7 @@ namespace RomVaultCore.ReadDat
                     case 1:
                         _datsProcessed++;
                         _thWrk.Report(_datsProcessed);
-                        _thWrk.Report(new bgwText("Scanning New Dat : " + Path.GetFileNameWithoutExtension(fileDat?.DatFullName)));
+                        _thWrk.Report(new bgwText(CoreText.Format("ScanNewDat", Path.GetFileNameWithoutExtension(fileDat?.DatFullName))));
 
 
                         Debug.WriteLine("Adding new DAT");
@@ -554,7 +554,7 @@ namespace RomVaultCore.ReadDat
                 {
                     if (dbChild == null || newDatChild == null)
                     {
-                        _thWrk.Report(new bgwShowError(dbDir.FullName,"Error in Logic"));
+                        _thWrk.Report(new bgwShowError(dbDir.FullName, CoreText.Get("DatLogicError")));
                         break;
                     }
 
@@ -586,7 +586,7 @@ namespace RomVaultCore.ReadDat
                             return true;
                         }
 
-                        _thWrk.Report(new bgwShowError(dbDir.FullName, "Unknown Update Dat Status " + dbChild.DatStatus));
+                        _thWrk.Report(new bgwShowError(dbDir.FullName, CoreText.Format("UnknownDatStatus", dbChild.DatStatus)));
                         break;
                     }
 

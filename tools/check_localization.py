@@ -6,7 +6,8 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 
-ROOT = Path(__file__).resolve().parents[1] / 'ROMVault'
+PROJECT = Path(__file__).resolve().parents[1]
+ROOTS = (PROJECT / 'ROMVault', PROJECT / 'RomVaultCore')
 PLACEHOLDER = re.compile(r'(?<!\{)\{(\d+)(?:,[^}:]+)?(?::[^}]*)?\}(?!\})')
 
 
@@ -27,7 +28,7 @@ def read_resources(path, errors):
 
 def main():
     errors = []
-    files = sorted(path for path in ROOT.rglob('*.zh-Hans.resx')
+    files = sorted(path for root in ROOTS for path in root.rglob('*.zh-Hans.resx')
                    if not {'bin', 'obj'}.intersection(path.parts))
     if not files:
         errors.append('没有找到简体中文资源')
@@ -56,6 +57,14 @@ def main():
             for name in re.findall(r'resources\.ApplyResources\((?:this\.)?\w+,\s*"([\w$]+)"\)', designer.read_text(encoding='utf-8-sig')):
                 if not any(key.startswith(name + '.') for key in english):
                     errors.append(f'{designer}: 控件 {name} 缺少默认资源')
+    core = PROJECT / 'RomVaultCore'
+    core_strings = read_resources(core / 'CoreText.resx', errors) if (core / 'CoreText.resx').exists() else {}
+    for code in core.rglob('*.cs'):
+        if {'bin', 'obj'}.intersection(code.parts):
+            continue
+        for key in re.findall(r'CoreText\.(?:Get|Format)\("([\w]+)"', code.read_text(encoding='utf-8-sig')):
+            if key not in core_strings:
+                errors.append(f'{code}: CoreText 引用了不存在的默认资源 {key}')
     if errors:
         print('\n'.join(errors), file=sys.stderr)
         return 1

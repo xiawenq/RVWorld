@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="ClearDbStatus" xml:space="preserve"><value>Clearing DB Status</value></data>
+  <data name="FindDats" xml:space="preserve"><value>Finding Dats</value></data>
+  <data name="DatUpdateComplete" xml:space="preserve"><value>Dat Update Complete</value></data>
+  <data name="ScanDats" xml:space="preserve"><value>Scanning Dats</value></data>
+  <data name="UpdateMia" xml:space="preserve"><value>Updating MIA</value></data>
+  <data name="UpdateCache" xml:space="preserve"><value>Updating Cache</value></data>
+  <data name="CollectGarbage" xml:space="preserve"><value>Garbage Collecting</value></data>
+  <data name="Complete" xml:space="preserve"><value>Complete</value></data>
+  <data name="DatName" xml:space="preserve"><value>Dat : {0}</value></data>
+  <data name="ScanNewDat" xml:space="preserve"><value>Scanning New Dat : {0}</value></data>
+  <data name="FindScanDirs" xml:space="preserve"><value>Finding Dir's to Scan</value></data>
+  <data name="ScanDirs" xml:space="preserve"><value>Scanning Dir's</value></data>
+  <data name="ScanDirectory" xml:space="preserve"><value>Scanning Dir : {0}</value></data>
+  <data name="FileScanComplete" xml:space="preserve"><value>File Scan Complete</value></data>
+  <data name="ZipLocked" xml:space="preserve"><value>Zip File Locked</value></data>
+  <data name="ZipOpenError" xml:space="preserve"><value>Zip Error Opening File</value></data>
+  <data name="ZipChanged" xml:space="preserve"><value>Zip Error File Modified</value></data>
+  <data name="TmpDeleteError" xml:space="preserve"><value>Could not delete, un-needed tmp file.</value></data>
+  <data name="FileLocked" xml:space="preserve"><value>File Locked</value></data>
+  <data name="FileOpenError" xml:space="preserve"><value>Error Opening File</value></data>
+  <data name="FileScanError" xml:space="preserve"><value>Error Scanning File</value></data>
+  <data name="ChdError" xml:space="preserve"><value>CHD ERROR : {0}</value></data>
+  <data name="DatLogicError" xml:space="preserve"><value>Error in Logic</value></data>
+  <data name="UnknownDatStatus" xml:space="preserve"><value>Unknown Update Dat Status {0}</value></data>
+  <data name="UnsupportedFileType" xml:space="preserve"><value>Un supported file type in CheckADir {0}</value></data>
+  <data name="UnknownDirFileType" xml:space="preserve"><value>Unknown Reading File Type in Dir Scanner</value></data>
+  <data name="CacheWriteError" xml:space="preserve"><value>Error Writing Cache File, your cache is now out of date, fix this error and rescan: {0}</value></data>
+  <data name="CacheCorrupt" xml:space="preserve"><value>Cache is Corrupt, revert to Backup.</value></data>
+  <data name="CacheOldVersion" xml:space="preserve"><value>Data Cache version is out of date you should now rescan your dat directory and roms directory.</value></data>
+</root>

@@ -774,7 +774,7 @@ namespace ROMVault
                 }
 
                 MIA.updateType = MIA.MIAUpdateType.doUpdate;
-                using (FrmProgressWindow progress = new FrmProgressWindow(this, "Scanning Dats", MIA.UpdateMIA, null))
+                using (FrmProgressWindow progress = new FrmProgressWindow(this, UiStrings.GetString("ProgressDat"), MIA.UpdateMIA, null))
                 {
                     progress.HideCancelButton();
                     progress.ShowDialog(this);
@@ -918,7 +918,7 @@ namespace ROMVault
 
             FileScanning.StartAt = StartAt;
             FileScanning.EScanLevel = sd;
-            frmScanRoms = new FrmProgressWindow(this, "Scanning Dirs", FileScanning.ScanFiles, Finish);
+            frmScanRoms = new FrmProgressWindow(this, UiStrings.GetString("ProgressDirs"), FileScanning.ScanFiles, Finish);
             Start();
             setPos(frmScanRoms);
             if (fceh != null)
@@ -932,7 +932,7 @@ namespace ROMVault
             if (frmFindFixes != null && !frmFindFixes.IsDisposed)
                 frmFindFixes.Dispose();
 
-            frmFindFixes = new FrmProgressWindow(this, "Finding Fixes", RomVaultCore.FindFix.FindFixes.ScanFiles, Finish);
+            frmFindFixes = new FrmProgressWindow(this, UiStrings.GetString("ProgressFindFixes"), RomVaultCore.FindFix.FindFixes.ScanFiles, Finish);
             frmFindFixes.ShowTimeLog = showLog;
             Start();
             setPos(frmFindFixes);
@@ -1211,7 +1211,7 @@ namespace ROMVault
             }
 
             // update the dats
-            using (FrmProgressWindow progress = new FrmProgressWindow(this, "Scanning Dats", DatUpdate.UpdateDat, null))
+            using (FrmProgressWindow progress = new FrmProgressWindow(this, UiStrings.GetString("ProgressDat"), DatUpdate.UpdateDat, null))
             {
                 progress.HideCancelButton();
                 progress.ShowDialog(this);
@@ -1255,7 +1255,7 @@ namespace ROMVault
             MIA.updateType = (Control.ModifierKeys == Keys.Shift) ? MIA.MIAUpdateType.forceUpdate : MIA.MIAUpdateType.Regular;
 
             // update the dats
-            using (FrmProgressWindow progress = new FrmProgressWindow(this, "Scanning Dats", MIA.UpdateMIA, null))
+            using (FrmProgressWindow progress = new FrmProgressWindow(this, UiStrings.GetString("ProgressDat"), MIA.UpdateMIA, null))
             {
                 progress.HideCancelButton();
                 progress.ShowDialog(this);

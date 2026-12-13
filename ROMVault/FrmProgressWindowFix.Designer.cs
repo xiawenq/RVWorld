@@ -88,7 +88,7 @@
             cancelButton.Name = "cancelButton";
             cancelButton.Size = new System.Drawing.Size(75, 23);
             cancelButton.TabIndex = 9;
-            cancelButton.Text = "Cancel";
+            resources.ApplyResources(cancelButton, "cancelButton");
             cancelButton.Click += CancelButtonClick;
             // 
             // progressBar
@@ -106,7 +106,7 @@
             label.Name = "label";
             label.Size = new System.Drawing.Size(1002, 20);
             label.TabIndex = 4;
-            label.Text = "Starting operation...";
+            resources.ApplyResources(label, "label");
             label.UseMnemonic = false;
             // 
             // dataGridView1
@@ -138,97 +138,97 @@
             // 
             // DatTo
             // 
-            DatTo.HeaderText = "Directory (Fixing)";
+            resources.ApplyResources(DatTo, "DatTo");
             DatTo.Name = "DatTo";
             DatTo.ReadOnly = true;
             DatTo.Width = 250;
             // 
             // GameTo
             // 
-            GameTo.HeaderText = "Archive (Fixing)";
+            resources.ApplyResources(GameTo, "GameTo");
             GameTo.Name = "GameTo";
             GameTo.ReadOnly = true;
             GameTo.Width = 200;
             // 
             // RomTo
             // 
-            RomTo.HeaderText = "File (Fixing)";
+            resources.ApplyResources(RomTo, "RomTo");
             RomTo.Name = "RomTo";
             RomTo.ReadOnly = true;
             RomTo.Width = 200;
             // 
             // FileSize
             // 
-            FileSize.HeaderText = "Size (Fixing)";
+            resources.ApplyResources(FileSize, "FileSize");
             FileSize.Name = "FileSize";
             FileSize.ReadOnly = true;
             // 
             // Status
             // 
-            Status.HeaderText = "Status";
+            resources.ApplyResources(Status, "Status");
             Status.Name = "Status";
             Status.ReadOnly = true;
             // 
             // DatFrom
             // 
-            DatFrom.HeaderText = "Directory (From)";
+            resources.ApplyResources(DatFrom, "DatFrom");
             DatFrom.Name = "DatFrom";
             DatFrom.ReadOnly = true;
             DatFrom.Width = 150;
             // 
             // GameFrom
             // 
-            GameFrom.HeaderText = "Archive (From)";
+            resources.ApplyResources(GameFrom, "GameFrom");
             GameFrom.Name = "GameFrom";
             GameFrom.ReadOnly = true;
             // 
             // ROMFrom
             // 
-            ROMFrom.HeaderText = "File (From)";
+            resources.ApplyResources(ROMFrom, "ROMFrom");
             ROMFrom.Name = "ROMFrom";
             ROMFrom.ReadOnly = true;
             // 
             // dataGridViewTextBoxColumn1
             // 
-            dataGridViewTextBoxColumn1.HeaderText = "Dat (Fixing)";
+            resources.ApplyResources(dataGridViewTextBoxColumn1, "dataGridViewTextBoxColumn1");
             dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
             dataGridViewTextBoxColumn1.ReadOnly = true;
             dataGridViewTextBoxColumn1.Width = 150;
             // 
             // dataGridViewTextBoxColumn2
             // 
-            dataGridViewTextBoxColumn2.HeaderText = "Game (Fixing)";
+            resources.ApplyResources(dataGridViewTextBoxColumn2, "dataGridViewTextBoxColumn2");
             dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
             dataGridViewTextBoxColumn2.ReadOnly = true;
             // 
             // dataGridViewTextBoxColumn3
             // 
-            dataGridViewTextBoxColumn3.HeaderText = "ROM (Fixing)";
+            resources.ApplyResources(dataGridViewTextBoxColumn3, "dataGridViewTextBoxColumn3");
             dataGridViewTextBoxColumn3.Name = "dataGridViewTextBoxColumn3";
             dataGridViewTextBoxColumn3.ReadOnly = true;
             // 
             // dataGridViewTextBoxColumn4
             // 
-            dataGridViewTextBoxColumn4.HeaderText = "Status";
+            resources.ApplyResources(dataGridViewTextBoxColumn4, "dataGridViewTextBoxColumn4");
             dataGridViewTextBoxColumn4.Name = "dataGridViewTextBoxColumn4";
             dataGridViewTextBoxColumn4.ReadOnly = true;
             // 
             // dataGridViewTextBoxColumn5
             // 
-            dataGridViewTextBoxColumn5.HeaderText = "Dat (From)";
+            resources.ApplyResources(dataGridViewTextBoxColumn5, "dataGridViewTextBoxColumn5");
             dataGridViewTextBoxColumn5.Name = "dataGridViewTextBoxColumn5";
             dataGridViewTextBoxColumn5.ReadOnly = true;
             dataGridViewTextBoxColumn5.Width = 150;
             // 
             // dataGridViewTextBoxColumn6
             // 
-            dataGridViewTextBoxColumn6.HeaderText = "Game (From)";
+            resources.ApplyResources(dataGridViewTextBoxColumn6, "dataGridViewTextBoxColumn6");
             dataGridViewTextBoxColumn6.Name = "dataGridViewTextBoxColumn6";
             dataGridViewTextBoxColumn6.ReadOnly = true;
             // 
             // dataGridViewTextBoxColumn7
             // 
-            dataGridViewTextBoxColumn7.HeaderText = "Rom (From)";
+            resources.ApplyResources(dataGridViewTextBoxColumn7, "dataGridViewTextBoxColumn7");
             dataGridViewTextBoxColumn7.Name = "dataGridViewTextBoxColumn7";
             dataGridViewTextBoxColumn7.ReadOnly = true;
             // 
@@ -246,7 +246,7 @@
             Icon = (System.Drawing.Icon)resources.GetObject("$this.Icon");
             Name = "FrmProgressWindowFix";
             StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            Text = "Fixing Files";
+            resources.ApplyResources(this, "$this");
             Shown += FrmProgressWindowFixShown;
             Resize += FrmProgressWindowFixResize;
             splitContainer1.Panel1.ResumeLayout(false);

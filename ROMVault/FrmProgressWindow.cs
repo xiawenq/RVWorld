@@ -19,6 +19,8 @@ namespace ROMVault
 
     public partial class FrmProgressWindow : Form
     {
+        private static readonly System.ComponentModel.ComponentResourceManager UiStrings = new System.ComponentModel.ComponentResourceManager(typeof(FrmProgressWindow));
+
         private readonly string _titleRoot;
         private readonly Form _parentForm;
         private bool _errorOpen;
@@ -52,7 +54,7 @@ namespace ROMVault
             _dateTimeLast = _dateTime;
 
             _titleRoot = titleRoot;
-            _lastMessage = "Initializing";
+            _lastMessage = UiStrings.GetString("Initializing");
 
             if (Settings.rvSettings.Darkness)
                 Dark.dark.SetColors(this);
@@ -65,7 +67,7 @@ namespace ROMVault
 
         public void HideCancelButton()
         {
-            cancelButton.Text = "Close";
+            cancelButton.Text = UiStrings.GetString("Close");
             cancelButton.Enabled = false;
         }
 
@@ -96,8 +98,8 @@ namespace ROMVault
                 _errorOpen = true;
                 ClientSize = new Size(511, 292);
                 MinimumSize = new Size(511, 292);
-                ErrorGrid.Columns[0].HeaderText = "Time";
-                ErrorGrid.Columns[1].HeaderText = "Log";
+                ErrorGrid.Columns[0].HeaderText = UiStrings.GetString("Time");
+                ErrorGrid.Columns[1].HeaderText = UiStrings.GetString("Log");
             }
 
             ErrorGrid.Rows.Add();
@@ -109,7 +111,7 @@ namespace ROMVault
             _dateTimeLast = dtNow;
             ErrorGrid.Rows[row].Cells["CError"].Value = $"{total} s  ,  ({part} s)";
 
-            ErrorGrid.Rows[row].Cells["CErrorFile"].Value = $"Completed: {_lastMessage}";
+            ErrorGrid.Rows[row].Cells["CErrorFile"].Value = string.Format(UiStrings.GetString("Completed"), _lastMessage);
             _lastMessage = message;
 
             if (row >= 0)
@@ -234,7 +236,7 @@ namespace ROMVault
             int range = progressBar.Maximum - progressBar.Minimum;
             int percent = range > 0 ? progressBar.Value * 100 / range : 0;
 
-            Text = $"{_titleRoot} - {percent}% complete";
+            Text = string.Format(UiStrings.GetString("ProgressTitle"), _titleRoot, percent);
         }
 
         private void UpdateStatusText2()
@@ -254,7 +256,7 @@ namespace ROMVault
             if (_errorOpen)
             {
                 cancelButton.Visible = true;
-                cancelButton.Text = "Close";
+                cancelButton.Text = UiStrings.GetString("Close");
                 cancelButton.Enabled = true;
                 _bDone = true;
             }
@@ -302,7 +304,7 @@ namespace ROMVault
             {
                 Cancelled = true;
                 cancelButton.Visible = true;
-                cancelButton.Text = "Cancelling";
+                cancelButton.Text = UiStrings.GetString("Cancelling");
                 cancelButton.Enabled = false;
                 _thWrk.Cancel();
             }

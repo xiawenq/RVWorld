@@ -1840,4 +1840,7 @@
   <data name="OpenDir" xml:space="preserve"><value>Open Dir</value></data>
   <data name="OpenZip" xml:space="preserve"><value>Open Zip</value></data>
   <data name="Open7Zip" xml:space="preserve"><value>Open 7Zip</value></data>
+  <data name="ProgressDat" xml:space="preserve"><value>Scanning Dats</value></data>
+  <data name="ProgressDirs" xml:space="preserve"><value>Scanning Dirs</value></data>
+  <data name="ProgressFindFixes" xml:space="preserve"><value>Finding Fixes</value></data>
 </root>

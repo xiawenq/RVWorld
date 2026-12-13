@@ -2582,4 +2582,5 @@
         AAAAAAAAAAAAAAAAAAAAAAAA
 </value>
   </data>
+  <data name="VersionFormat" xml:space="preserve"><value>Version {0} : {1}</value></data>
 </root>

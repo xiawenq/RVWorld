@@ -47,6 +47,7 @@ namespace ROMVault
             CultureInfo ui = CultureInfo.GetCultureInfo(Settings.rvSettings.UILanguage == "zh-Hans" ? "zh-Hans" : "en");
             CultureInfo.DefaultThreadCurrentUICulture = ui;
             Thread.CurrentThread.CurrentUICulture = ui;
+            CoreText.UICulture = ui;
 
             if (!string.IsNullOrWhiteSpace(errorReadingSettings))
                 MessageBox.Show(errorReadingSettings, "Error Reading Settings", MessageBoxButtons.OK, MessageBoxIcon.Error);

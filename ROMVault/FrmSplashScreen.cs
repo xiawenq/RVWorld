@@ -13,13 +13,15 @@ namespace ROMVault
 {
     public partial class FrmSplashScreen : Form
     {
+        private static readonly System.ComponentModel.ComponentResourceManager UiStrings = new System.ComponentModel.ComponentResourceManager(typeof(FrmSplashScreen));
+
         private double _opacityIncrement = 0.05;
         private readonly ThreadWorker _thWrk;
         
         public FrmSplashScreen()
         {
             InitializeComponent();
-            lblVersion.Text = $@"Version {Program.strVersion} : {Application.StartupPath}";
+            lblVersion.Text = string.Format(UiStrings.GetString("VersionFormat"), Program.strVersion, Application.StartupPath);
             Opacity = 0;
             timer1.Interval = 50;
 

@@ -1793,4 +1793,16 @@
         AAAAAAAAAAAAAAAAAAAAAAAA
 </value>
   </data>
+  <data name="label.Text" xml:space="preserve"><value>Starting operation...</value></data>
+  <data name="cancelButton.Text" xml:space="preserve"><value>Cancel</value></data>
+  <data name="CError.HeaderText" xml:space="preserve"><value>Error</value></data>
+  <data name="CErrorFile.HeaderText" xml:space="preserve"><value>Error Filename</value></data>
+  <data name="$this.Text" xml:space="preserve"><value>RomVault Progress</value></data>
+  <data name="Initializing" xml:space="preserve"><value>Initializing</value></data>
+  <data name="Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Cancelling" xml:space="preserve"><value>Cancelling</value></data>
+  <data name="Time" xml:space="preserve"><value>Time</value></data>
+  <data name="Log" xml:space="preserve"><value>Log</value></data>
+  <data name="Completed" xml:space="preserve"><value>Completed: {0}</value></data>
+  <data name="ProgressTitle" xml:space="preserve"><value>{0} - {1}% complete</value></data>
 </root>

@@ -87,7 +87,7 @@ namespace RomVaultCore.RvDB
             }
             catch (Exception e)
             {
-                ReportError.Show($"Error Writing Cache File, your cache is now out of date, fix this error and rescan: {e.Message}");
+                ReportError.Show(CoreText.Format("CacheWriteError", e.Message));
                 return;
             }
 
@@ -132,7 +132,7 @@ namespace RomVaultCore.RvDB
             {
                 if (fs.Length < 4)
                 {
-                    ReportError.UnhandledExceptionHandler("Cache is Corrupt, revert to Backup.");
+                    ReportError.UnhandledExceptionHandler(CoreText.Get("CacheCorrupt"));
                 }
 
                 using (BinaryReader br = new BinaryReader(fs, Encoding.UTF8, true))
@@ -149,8 +149,7 @@ namespace RomVaultCore.RvDB
                     {
                         if (DBVersion.VersionNow < 2)
                         {
-                            ReportError.Show(
-                                "Data Cache version is out of date you should now rescan your dat directory and roms directory.");
+                            ReportError.Show(CoreText.Get("CacheOldVersion"));
                             br.Close();
                             fs.Close();
                             fs.Dispose();
@@ -176,13 +175,13 @@ namespace RomVaultCore.RvDB
 
                     if (fs.Position > fs.Length - 8)
                     {
-                        ReportError.UnhandledExceptionHandler("Cache is Corrupt, revert to Backup.");
+                        ReportError.UnhandledExceptionHandler(CoreText.Get("CacheCorrupt"));
                     }
 
                     ulong testEOF = br.ReadUInt64();
                     if (testEOF != EndCacheMarker)
                     {
-                        ReportError.UnhandledExceptionHandler("Cache is Corrupt, revert to Backup.");
+                        ReportError.UnhandledExceptionHandler(CoreText.Get("CacheCorrupt"));
                     }
                 }
             }

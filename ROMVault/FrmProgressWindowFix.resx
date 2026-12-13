@@ -1811,4 +1811,25 @@
         AAAAAAAAAAAAAAAAAAAAAAAA
 </value>
   </data>
+  <data name="cancelButton.Text" xml:space="preserve"><value>Cancel</value></data>
+  <data name="label.Text" xml:space="preserve"><value>Starting operation...</value></data>
+  <data name="DatTo.HeaderText" xml:space="preserve"><value>Directory (Fixing)</value></data>
+  <data name="GameTo.HeaderText" xml:space="preserve"><value>Archive (Fixing)</value></data>
+  <data name="RomTo.HeaderText" xml:space="preserve"><value>File (Fixing)</value></data>
+  <data name="FileSize.HeaderText" xml:space="preserve"><value>Size (Fixing)</value></data>
+  <data name="Status.HeaderText" xml:space="preserve"><value>Status</value></data>
+  <data name="DatFrom.HeaderText" xml:space="preserve"><value>Directory (From)</value></data>
+  <data name="GameFrom.HeaderText" xml:space="preserve"><value>Archive (From)</value></data>
+  <data name="ROMFrom.HeaderText" xml:space="preserve"><value>File (From)</value></data>
+  <data name="dataGridViewTextBoxColumn1.HeaderText" xml:space="preserve"><value>Dat (Fixing)</value></data>
+  <data name="dataGridViewTextBoxColumn2.HeaderText" xml:space="preserve"><value>Game (Fixing)</value></data>
+  <data name="dataGridViewTextBoxColumn3.HeaderText" xml:space="preserve"><value>ROM (Fixing)</value></data>
+  <data name="dataGridViewTextBoxColumn4.HeaderText" xml:space="preserve"><value>Status</value></data>
+  <data name="dataGridViewTextBoxColumn5.HeaderText" xml:space="preserve"><value>Dat (From)</value></data>
+  <data name="dataGridViewTextBoxColumn6.HeaderText" xml:space="preserve"><value>Game (From)</value></data>
+  <data name="dataGridViewTextBoxColumn7.HeaderText" xml:space="preserve"><value>Rom (From)</value></data>
+  <data name="$this.Text" xml:space="preserve"><value>Fixing Files</value></data>
+  <data name="Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Cancelling" xml:space="preserve"><value>Cancelling</value></data>
+  <data name="ProgressTitle" xml:space="preserve"><value>Fixing Files - {0}% complete</value></data>
 </root>
