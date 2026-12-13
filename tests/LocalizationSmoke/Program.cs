@@ -35,6 +35,7 @@ internal static class Program
     private static object _cancelWorker;
     private static readonly List<string> DatErrors = new List<string>();
     private static readonly List<string> DatErrorFiles = new List<string>();
+    private static readonly List<string> SentDiagnostics = new List<string>();
     private static string _samCollisionTarget;
     private static bool _samCollisionInjected;
     private static string _samLockTarget;
@@ -69,6 +70,7 @@ internal static class Program
             TestOldConfig();
             TestSettingsDiagnostics();
             TestCoreDefaultLanguage();
+            TestScanAndDatErrors();
             TestArchiveErrorText();
             TestDatInputs();
             TestCacheFailures();
@@ -203,6 +205,79 @@ internal static class Program
             }
         }
         coreText.GetProperty("UICulture").SetValue(null, CultureInfo.GetCultureInfo("en"));
+    }
+
+    private static void TestScanAndDatErrors()
+    {
+        Type coreText = _core.GetType("RomVaultCore.CoreText", true);
+        PropertyInfo uiCulture = coreText.GetProperty("UICulture");
+        object oldCulture = uiCulture.GetValue(null);
+        FieldInfo currentSettings = _settingsType.GetField("rvSettings");
+        object oldSettings = currentSettings.GetValue(null);
+        Type report = _core.GetType("RomVaultCore.ReportError", true);
+        FieldInfo external = report.GetField("SendErrorMessageExternalLink");
+        object oldExternal = external.GetValue(null);
+        object settings = Activator.CreateInstance(_settingsType);
+        _settingsType.GetField("DoNotReportFeedback").SetValue(settings, false);
+        currentSettings.SetValue(null, settings);
+        // 拦截本地回调以核对诊断文本，不连接外部服务。
+        external.SetValue(null, Delegate.CreateDelegate(report.GetNestedType("SendError"), typeof(Program).GetMethod(nameof(RecordDiagnostic), BindingFlags.Static | BindingFlags.NonPublic)));
+        try
+        {
+            string directory = Path.Combine(_testDirectory, "errors {0}");
+            Directory.CreateDirectory(directory);
+            string datPath = Path.Combine(directory, "missing DAT {1}");
+            _settingsType.GetField("DatRoot").SetValue(settings, datPath);
+            Type datDir = _core.GetType("RomVaultCore.Storage.Dat.DatImportDir", true);
+            MethodInfo scanDats = datDir.GetMethods(BindingFlags.Static | BindingFlags.NonPublic)
+                .Single(method => method.Name == "RecursiveDatTree" && method.GetParameters()[0].IsOut);
+            Assembly scanner = Assembly.LoadFrom(Path.Combine(_appDirectory, "FileScanner.dll"));
+            Type scannedType = scanner.GetType("FileScanner.ScannedFile", true);
+            Type fileType = scannedType.GetConstructors()[0].GetParameters()[0].ParameterType;
+            Type workerType = _core.GetType("RomVaultCore.ThreadWorker", true);
+            Type levelType = _core.GetType("RomVaultCore.EScanLevel", true);
+            MethodInfo scanFile = _core.GetType("RomVaultCore.Scanner.Populate", true).GetMethod("FromAFile");
+            MethodInfo internalFailure = _core.GetType("RomVaultCore.Scanner.FileScanning", true).GetMethod("NewFileFound", BindingFlags.Static | BindingFlags.NonPublic);
+            foreach (string language in new[] { "en", "zh-Hans", "fr-FR" })
+            {
+                bool chinese = language == "zh-Hans";
+                uiCulture.SetValue(null, CultureInfo.GetCultureInfo(language));
+                WorkerErrors.Clear();
+                object[] datArgs = { null, 0 };
+                Assert(!(bool)scanDats.Invoke(null, datArgs) && (int)datArgs[1] == 0, language + " 不存在的 DAT 路径应停止导入");
+                string expectedDat = chinese ? "路径不存在：" + datPath : "Path: " + datPath + " Not Found.";
+                Assert(WorkerErrors.SequenceEqual(new[] { "RomVault: " + expectedDat }), language + " DAT 路径错误文字或路径发生变化");
+
+                WorkerErrors.Clear();
+                string name = "lost {1}.rom";
+                string filename = Path.Combine(directory, name);
+                object file = Activator.CreateInstance(scannedType, new[] { Enum.Parse(fileType, "File") });
+                scannedType.GetField("Name").SetValue(file, name);
+                object worker = Activator.CreateInstance(workerType, new object[] { null });
+                object[] fileArgs = { file, directory, Enum.Parse(levelType, "Level2"), worker, false };
+                scanFile.Invoke(null, fileArgs);
+                string expectedFile = chinese ? "扫描文件时出错：" + filename + "。错误代码：ErrorFileNotFound。扫描已中止。"
+                    : "File: " + filename + " Error: ErrorFileNotFound. Scan Aborted.";
+                Assert((bool)fileArgs[4] && scannedType.GetField("GotStatus").GetValue(file).ToString() == "FileLocked", language + " 缺失文件扫描状态发生变化");
+                Assert(WorkerErrors.SequenceEqual(new[] { "RomVault: " + expectedFile }), language + " 文件扫描错误文字或错误代码发生变化");
+
+                WorkerErrors.Clear();
+                SentDiagnostics.Clear();
+                Assert(!(bool)internalFailure.Invoke(null, new object[] { null, null, 0, 0 }), language + " 扫描内部错误应停止当前处理");
+                string expectedInternal = chinese ? "文件扫描程序出现内部错误。" : "Error in File Scanning Code.";
+                Assert(WorkerErrors.SequenceEqual(new[] { "RomVault: " + expectedInternal }), language + " 扫描内部错误未显示正确语言");
+                Assert(SentDiagnostics.SequenceEqual(new[] { "Error in File Scanning Code." }), language + " 本地捕获的原始诊断信息发生变化");
+            }
+            Console.WriteLine("DAT 路径和扫描错误：中英文、回退及本地诊断文本通过");
+        }
+        finally
+        {
+            external.SetValue(null, oldExternal);
+            currentSettings.SetValue(null, oldSettings);
+            uiCulture.SetValue(null, oldCulture);
+            WorkerErrors.Clear();
+            SentDiagnostics.Clear();
+        }
     }
 
     private static string TestLanguage(string language, string expectedTitle, string expectedFirstOption, string expectedButton)
@@ -1687,6 +1762,7 @@ internal static class Program
 
     private static void RecordError(string message) => WorkerErrors.Add(message);
     private static void RecordDialog(string text, string caption) => WorkerErrors.Add(caption + ": " + text);
+    private static void RecordDiagnostic(string message, int major, int minor, int build) => SentDiagnostics.Add(message);
 
     private static T Find<T>(Control parent, string name) where T : Control
     {

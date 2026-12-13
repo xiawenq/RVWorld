@@ -110,6 +110,12 @@ namespace RomVaultCore
             Show(message);
         }
 
+        public static void SendAndShowLocalized(string diagnostic, string displayMessage)
+        {
+            SendErrorMessage(diagnostic);
+            Show(displayMessage);
+        }
+
         public static void Show(string text, string caption = "RomVault")
         {
             Dialog?.Invoke(text, caption);

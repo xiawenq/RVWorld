@@ -109,7 +109,7 @@ namespace RomVaultCore.Scanner
             FileType ft = dbDir.FileType;
             if (!(ft == FileType.Zip || ft == FileType.SevenZip))
             {
-                ReportError.SendAndShow(CoreText.Format("UnsupportedFileType", ft));
+                ReportError.SendAndShowLocalized($"Un supported file type in CheckADir {ft}", CoreText.Format("UnsupportedFileType", ft));
                 return;
             }
 
@@ -153,7 +153,7 @@ namespace RomVaultCore.Scanner
         {
             if (dbDir.FileType != FileType.Dir)
             {
-                ReportError.SendAndShow(CoreText.Format("UnsupportedFileType", dbDir.FileType));
+                ReportError.SendAndShowLocalized($"Un supported file type in CheckADir {dbDir.FileType}", CoreText.Format("UnsupportedFileType", dbDir.FileType));
                 return;
             }
 
@@ -177,7 +177,7 @@ namespace RomVaultCore.Scanner
 
             if (fileDir == null)
             {
-                ReportError.SendAndShow(CoreText.Get("UnknownDirFileType"));
+                ReportError.SendAndShowLocalized("Unknown Reading File Type in Dir Scanner", CoreText.Get("UnknownDirFileType"));
                 return;
             }
 
@@ -234,7 +234,7 @@ namespace RomVaultCore.Scanner
 
                         if (dbChild == null || fileChild == null)
                         {
-                            ReportError.SendAndShow("Error in File Scanning Code.");
+                            ReportError.SendAndShowLocalized("Error in File Scanning Code.", CoreText.Get("FileScanningCodeError"));
                             break;
                         }
 
@@ -437,7 +437,7 @@ namespace RomVaultCore.Scanner
         {
             if (fileChild == null)
             {
-                ReportError.SendAndShow("Error in File Scanning Code.");
+                ReportError.SendAndShowLocalized("Error in File Scanning Code.", CoreText.Get("FileScanningCodeError"));
                 return false;
             }
 
@@ -484,7 +484,7 @@ namespace RomVaultCore.Scanner
         {
             if (dbChild == null)
             {
-                ReportError.SendAndShow("Error in File Scanning Code.");
+                ReportError.SendAndShowLocalized("Error in File Scanning Code.", CoreText.Get("FileScanningCodeError"));
                 return;
             }
 

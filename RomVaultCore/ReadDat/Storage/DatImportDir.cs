@@ -114,7 +114,7 @@ namespace RomVaultCore.Storage.Dat
 
             if (!Directory.Exists(strPath))
             {
-                ReportError.Show($"Path: {strPath} Not Found.");
+                ReportError.Show(CoreText.Format("DatPathNotFound", strPath));
                 return false;
             }
 

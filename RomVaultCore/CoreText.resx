@@ -25,6 +25,9 @@
   <data name="FileLocked" xml:space="preserve"><value>File Locked</value></data>
   <data name="FileOpenError" xml:space="preserve"><value>Error Opening File</value></data>
   <data name="FileScanError" xml:space="preserve"><value>Error Scanning File</value></data>
+  <data name="DatPathNotFound" xml:space="preserve"><value>Path: {0} Not Found.</value></data>
+  <data name="FileScanAborted" xml:space="preserve"><value>File: {0} Error: {1}. Scan Aborted.</value></data>
+  <data name="FileScanningCodeError" xml:space="preserve"><value>Error in File Scanning Code.</value></data>
   <data name="ChdError" xml:space="preserve"><value>CHD ERROR : {0}</value></data>
   <data name="DatLogicError" xml:space="preserve"><value>Error in Logic</value></data>
   <data name="UnknownDatStatus" xml:space="preserve"><value>Unknown Update Dat Status {0}</value></data>

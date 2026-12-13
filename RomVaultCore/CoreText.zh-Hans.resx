@@ -25,6 +25,9 @@
   <data name="FileLocked" xml:space="preserve"><value>文件已被占用</value></data>
   <data name="FileOpenError" xml:space="preserve"><value>打开文件时出错</value></data>
   <data name="FileScanError" xml:space="preserve"><value>扫描文件时出错</value></data>
+  <data name="DatPathNotFound" xml:space="preserve"><value>路径不存在：{0}</value></data>
+  <data name="FileScanAborted" xml:space="preserve"><value>扫描文件时出错：{0}。错误代码：{1}。扫描已中止。</value></data>
+  <data name="FileScanningCodeError" xml:space="preserve"><value>文件扫描程序出现内部错误。</value></data>
   <data name="ChdError" xml:space="preserve"><value>CHD 错误：{0}</value></data>
   <data name="DatLogicError" xml:space="preserve"><value>内部逻辑错误</value></data>
   <data name="UnknownDatStatus" xml:space="preserve"><value>未知的 DAT 更新状态：{0}</value></data>

@@ -187,7 +187,7 @@ namespace RomVaultCore.Scanner
                 if (error.ToLower().StartsWith("zip"))
                     error = error.Substring(3);
 
-                ReportError.Show($"File: {filename} Error: {error}. Scan Aborted.");
+                ReportError.Show(CoreText.Format("FileScanAborted", filename, error));
                 file.GotStatus = GotStatus.FileLocked;
                 fileErrorAbort = true;
                 return;
