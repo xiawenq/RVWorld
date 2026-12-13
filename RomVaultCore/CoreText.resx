@@ -80,4 +80,13 @@
   <data name="InvalidDatFile" xml:space="preserve"><value>Invalid DAT File</value></data>
   <data name="DatOpeningError" xml:space="preserve"><value>Error Occured Opening Dat:</value></data>
   <data name="DatReadingError" xml:space="preserve"><value>Error Occured Reading Dat:</value></data>
+  <data name="FixAttributeBeforeCaseRename" xml:space="preserve"><value>Error Setting File Attributes to Normal. Before Case correction Rename. {0}</value></data>
+  <data name="FixCaseRenameError" xml:space="preserve"><value>Error Renaming file to correct case. {0}</value></data>
+  <data name="FixAttributeBeforeDelete" xml:space="preserve"><value>Error Setting File Attributes to Normal. Before Delete. {0}</value></data>
+  <data name="FixDeleteError" xml:space="preserve"><value>Error Deleting File. {0}</value></data>
+  <data name="FixMoveToSortLogicError" xml:space="preserve"><value>Logic error moving this file to ToSort</value></data>
+  <data name="FixAttributeBeforeRename" xml:space="preserve"><value>Error Setting File Attributes to Normal. Before Rename. {0}</value></data>
+  <data name="FixMoveTmpError" xml:space="preserve"><value>Error Movingfile to .tmp location. {0}</value></data>
+  <data name="FixAttributeOriginal" xml:space="preserve"><value>Error Setting File Attributes to Normal. Deleting Original Fix File. Code {0}</value></data>
+  <data name="FixAttributeBeforeCorrupt" xml:space="preserve"><value>Error Setting File Attributes to Normal. Before Moving To Corrupt. Code {0}</value></data>
 </root>

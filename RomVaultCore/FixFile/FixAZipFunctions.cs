@@ -141,7 +141,7 @@ namespace RomVaultCore.FixFile
 
             if (!File.SetAttributes(fixZipFullName, FileAttributes.Normal))
             {
-                Report.ReportProgress(new bgwShowError(fixZipFullName, "Error Setting File Attributes to Normal. Before Moving To Corrupt. Code " + RVIO.Error.ErrorMessage));
+                Report.ReportProgress(new bgwShowError(fixZipFullName, CoreText.Format("FixAttributeBeforeCorrupt", RVIO.Error.ErrorMessage)));
             }
 
 

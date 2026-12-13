@@ -80,4 +80,13 @@
   <data name="InvalidDatFile" xml:space="preserve"><value>DAT 文件格式无效。</value></data>
   <data name="DatOpeningError" xml:space="preserve"><value>打开 DAT 文件时出错：</value></data>
   <data name="DatReadingError" xml:space="preserve"><value>读取 DAT 文件时出错：</value></data>
+  <data name="FixAttributeBeforeCaseRename" xml:space="preserve"><value>更正文件名大小写前，无法恢复文件属性：{0}</value></data>
+  <data name="FixCaseRenameError" xml:space="preserve"><value>更正文件名大小写失败：{0}</value></data>
+  <data name="FixAttributeBeforeDelete" xml:space="preserve"><value>删除文件前，无法恢复文件属性：{0}</value></data>
+  <data name="FixDeleteError" xml:space="preserve"><value>删除文件失败：{0}</value></data>
+  <data name="FixMoveToSortLogicError" xml:space="preserve"><value>将文件移至 ToSort 时发生逻辑错误。</value></data>
+  <data name="FixAttributeBeforeRename" xml:space="preserve"><value>重命名文件前，无法恢复文件属性：{0}</value></data>
+  <data name="FixMoveTmpError" xml:space="preserve"><value>将文件移至 .tmp 位置失败：{0}</value></data>
+  <data name="FixAttributeOriginal" xml:space="preserve"><value>删除原始待修复文件前，无法恢复文件属性。错误代码：{0}</value></data>
+  <data name="FixAttributeBeforeCorrupt" xml:space="preserve"><value>移至损坏目录前，无法恢复文件属性。错误代码：{0}</value></data>
 </root>

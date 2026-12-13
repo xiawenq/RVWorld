@@ -159,27 +159,34 @@ namespace ROMVault
             }
         }
 
+        private void AddReportLine(string[] values)
+        {
+            int reportLineIndex = _rowCount % 1000;
+            if (reportLineIndex == 0)
+            {
+                pageNow = new string[1000][];
+                _reportPages.Add(pageNow);
+            }
+            pageNow[reportLineIndex] = values;
+            _rowCount += 1;
+        }
 
 
         private void BgwProgressChanged(object e)
         {
             if (e is bgwShowFix bgwSf)
             {
-                int reportLineIndex = _rowCount % 1000;
-
-                if (reportLineIndex == 0)
-                {
-                    pageNow = new string[1000][];
-                    _reportPages.Add(pageNow);
-                }
-
-                pageNow[reportLineIndex] =
+                AddReportLine(
                     new[]
                     {
                         bgwSf.FixDir, bgwSf.FixZip, bgwSf.FixFile, bgwSf.Size, OperationText(bgwSf.Dir),
                         bgwSf.SourceDir, bgwSf.SourceZip, bgwSf.SourceFile,null
-                    };
-                _rowCount += 1;
+                    });
+                return;
+            }
+            if (e is bgwShowError bgwError)
+            {
+                AddReportLine(new[] { bgwError.filename, "", "", "", bgwError.error, "", "", "", "error" });
                 return;
             }
 
@@ -191,13 +198,18 @@ namespace ROMVault
 
             if (e is bgwShowFixError bgwSFE)
             {
+                if (_rowCount == 0)
+                {
+                    AddReportLine(new[] { "", "", "", "", FixErrorText(bgwSFE.FixError), "", "", "", "error" });
+                    return;
+                }
                 int errorRowCount = _rowCount - 1;
                 int pageIndex = errorRowCount / 1000;
                 int rowIndex = errorRowCount % 1000;
 
                 string[] errorRow = _reportPages[pageIndex][rowIndex];
                 errorRow[4] = FixErrorText(bgwSFE.FixError);
-                errorRow[7] = "error";
+                errorRow[8] = "error";
 
                 dataGridView1.Refresh();
                 return;

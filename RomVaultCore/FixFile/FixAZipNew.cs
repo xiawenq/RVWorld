@@ -353,7 +353,7 @@ namespace RomVaultCore.FixFile
                     ReportError.procLog($"FixAZip: {filename} exists setting attributes");
                     if (!File.SetAttributes(filename, FileAttributes.Normal))
                     {
-                        Report.ReportProgress(new bgwShowError(filename, $"Error Setting File Attributes to Normal. Deleting Original Fix File. Code {RVIO.Error.ErrorMessage}"));
+                        Report.ReportProgress(new bgwShowError(filename, CoreText.Format("FixAttributeOriginal", RVIO.Error.ErrorMessage)));
                     }
 
                     try

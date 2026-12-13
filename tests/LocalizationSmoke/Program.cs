@@ -205,6 +205,20 @@ internal static class Program
         string formatted = (string)coreText.GetMethod("Format").Invoke(null, new object[] { "ScanDirectory", new object[] { samplePath } });
         string prefix = language == "zh-Hans" ? "正在扫描目录：" : "Scanning Dir : ";
         Assert(formatted == prefix + samplePath, language + " 进度中的路径发生变化");
+        foreach ((string key, string englishPrefix) in new[] {
+            ("FixAttributeBeforeCaseRename", "Error Setting File Attributes to Normal. Before Case correction Rename. "),
+            ("FixCaseRenameError", "Error Renaming file to correct case. "),
+            ("FixAttributeBeforeDelete", "Error Setting File Attributes to Normal. Before Delete. "),
+            ("FixDeleteError", "Error Deleting File. "),
+            ("FixAttributeBeforeRename", "Error Setting File Attributes to Normal. Before Rename. "),
+            ("FixMoveTmpError", "Error Movingfile to .tmp location. "),
+            ("FixAttributeOriginal", "Error Setting File Attributes to Normal. Deleting Original Fix File. Code "),
+            ("FixAttributeBeforeCorrupt", "Error Setting File Attributes to Normal. Before Moving To Corrupt. Code ") })
+        {
+            string message = (string)coreText.GetMethod("Format").Invoke(null, new object[] { key, new object[] { samplePath } });
+            Assert(message.EndsWith(samplePath, StringComparison.Ordinal), language + " 修复错误详情被改变：" + key);
+            if (language != "zh-Hans") Assert(message == englishPrefix + samplePath, language + " 修复错误的英文输出被改变：" + key);
+        }
 
         _settingsType.GetMethod("checkdirs").Invoke(null, null);
         object[] defaultsArgs = { null };
@@ -382,15 +396,23 @@ internal static class Program
         using (Form fixProgress = (Form)Activator.CreateInstance(fixProgressType, new object[] { parent, false, null }))
         {
             MethodInfo show = fixProgressType.GetMethod("BgwProgressChanged", BindingFlags.Instance | BindingFlags.NonPublic);
+            object standaloneError = Activator.CreateInstance(_core.GetType("RomVaultCore.bgwShowFixError", true), new object[] { "Failed" });
+            show.Invoke(fixProgress, new[] { standaloneError });
+            IList pages = (IList)fixProgressType.GetField("_reportPages", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(fixProgress);
+            string[][] page = (string[][])pages[0];
+            Assert(page[0][4] == (chinese ? "失败" : "Failed") && page[0][8] == "error", language + " 无操作行时丢失修复错误");
             object fix = Activator.CreateInstance(_core.GetType("RomVaultCore.bgwShowFix", true),
                 new object[] { unknown, "target.zip", "target.bin", (ulong)40, "Delete", unknown, "source.zip", "source.bin" });
             show.Invoke(fixProgress, new[] { fix });
-            IList pages = (IList)fixProgressType.GetField("_reportPages", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(fixProgress);
-            string[] row = ((string[][])pages[0])[0];
+            string[] row = page[1];
             Assert(row[0] == unknown && row[5] == unknown && row[4] == (chinese ? "删除" : "Delete"), language + " 修复事件的路径或操作显示错误");
             object error = Activator.CreateInstance(_core.GetType("RomVaultCore.bgwShowFixError", true), new object[] { "CRC Error" });
             show.Invoke(fixProgress, new[] { error });
-            Assert(row[0] == unknown && row[5] == unknown && row[4] == (chinese ? "CRC 校验错误" : "CRC Error"), language + " 修复错误事件显示错误");
+            Assert(row[0] == unknown && row[5] == unknown && row[7] == "source.bin" && row[8] == "error" &&
+                row[4] == (chinese ? "CRC 校验错误" : "CRC Error"), language + " 修复错误事件显示错误");
+            object fileError = Activator.CreateInstance(_core.GetType("RomVaultCore.bgwShowError", true), new object[] { unknown, "disk error {1}" });
+            show.Invoke(fixProgress, new[] { fileError });
+            Assert(page[2][0] == unknown && page[2][4] == "disk error {1}" && page[2][8] == "error", language + " 文件错误事件被丢弃或内容被改变");
         }
         Type reportType = _app.GetType("ROMVault.Report", true);
         MethodInfo createReportDialog = reportType.GetMethod("CreateReportDialog", BindingFlags.Static | BindingFlags.NonPublic);

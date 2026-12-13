@@ -95,7 +95,7 @@ namespace RomVaultCore.FixFile
             string sourceFullName = Path.Combine(fixFile.Parent.FullName, fixFile.FileName);
             if (!File.SetAttributes(sourceFullName, FileAttributes.Normal))
             {
-                Report.ReportProgress(new bgwShowError(sourceFullName, $"Error Setting File Attributes to Normal. Before Case correction Rename. {Error.ErrorMessage}"));
+                Report.ReportProgress(new bgwShowError(sourceFullName, CoreText.Format("FixAttributeBeforeCaseRename", Error.ErrorMessage)));
             }
 
             try
@@ -104,8 +104,8 @@ namespace RomVaultCore.FixFile
             }
             catch (System.Exception ex)
             {
-                Report.ReportProgress(new bgwShowError(sourceFullName, $"Error Renaming file to correct case. {ex.Message}"));
-                errorMessage = $"Error Renaming file to correct case. {ex.Message}";
+                errorMessage = CoreText.Format("FixCaseRenameError", ex.Message);
+                Report.ReportProgress(new bgwShowError(sourceFullName, errorMessage));
                 return ReturnCode.FileSystemError;
             }
             fixFile.FileName = null;
@@ -130,7 +130,7 @@ namespace RomVaultCore.FixFile
 
                 if (!File.SetAttributes(filename, FileAttributes.Normal))
                 {
-                    Report.ReportProgress(new bgwShowError(filename, $"Error Setting File Attributes to Normal. Before Delete. {Error.ErrorMessage}"));
+                    Report.ReportProgress(new bgwShowError(filename, CoreText.Format("FixAttributeBeforeDelete", Error.ErrorMessage)));
                 }
                 try
                 {
@@ -138,8 +138,8 @@ namespace RomVaultCore.FixFile
                 }
                 catch (System.Exception ex)
                 {
-                    Report.ReportProgress(new bgwShowError(filename, $"Error Deleting File. {ex.Message}"));
-                    errorMessage = $"Error Deleting File. {ex.Message}";
+                    errorMessage = CoreText.Format("FixDeleteError", ex.Message);
+                    Report.ReportProgress(new bgwShowError(filename, errorMessage));
                     return ReturnCode.FileSystemError;
                 }
             }
@@ -183,7 +183,7 @@ namespace RomVaultCore.FixFile
             if (!fileMoved)
             {
                 string fixFilePath = fixFile.FullName;
-                Report.ReportProgress(new bgwShowError(fixFilePath, $"Logic error moving this file to ToSort"));
+                Report.ReportProgress(new bgwShowError(fixFilePath, CoreText.Get("FixMoveToSortLogicError")));
                 return ReturnCode.LogicError;
             }
 
@@ -231,7 +231,7 @@ namespace RomVaultCore.FixFile
             if (!fileMoved)
             {
                 string fixFilePath = fixFile.FullName;
-                Report.ReportProgress(new bgwShowError(fixFilePath, $"Logic error moving this file to ToSort"));
+                Report.ReportProgress(new bgwShowError(fixFilePath, CoreText.Get("FixMoveToSortLogicError")));
                 return ReturnCode.LogicError;
             }
 
@@ -338,7 +338,7 @@ namespace RomVaultCore.FixFile
                                 // need to check that the .tmp filename does not already exists.
                                 if (!File.SetAttributes(testChild.FullName, FileAttributes.Normal))
                                 {
-                                    Report.ReportProgress(new bgwShowError(testChild.FullName, $"Error Setting File Attributes to Normal. Before Rename. {Error.ErrorMessage}"));
+                                    Report.ReportProgress(new bgwShowError(testChild.FullName, CoreText.Format("FixAttributeBeforeRename", Error.ErrorMessage)));
                                 }
 
                                 try
@@ -347,8 +347,8 @@ namespace RomVaultCore.FixFile
                                 }
                                 catch (System.Exception ex)
                                 {
-                                    Report.ReportProgress(new bgwShowError(testChild.FullName, $"Error Movingfile to .tmp location. {ex.Message}"));
-                                    errorMessage = $"Error Movingfile to .tmp location. {ex.Message}";
+                                    errorMessage = CoreText.Format("FixMoveTmpError", ex.Message);
+                                    Report.ReportProgress(new bgwShowError(testChild.FullName, errorMessage));
                                     return ReturnCode.FileSystemError;
                                 }
 
