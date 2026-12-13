@@ -71,6 +71,7 @@ internal static class Program
             string fallback = TestLanguage("fr-FR", "Set DAT Rules", "Uncompressed", "Update DATs");
             Assert(english == chinese && english == fallback, "不同语言保存的规则值不一致");
             TestHashBoundary();
+            TestCollisionRepairFailure();
             if (args.Length == 4)
             {
                 string realEnglish = TestRealFixture("en", args[3]);
@@ -163,6 +164,11 @@ internal static class Program
         Type coreText = _core.GetType("RomVaultCore.CoreText", true);
         string value = (string)coreText.GetMethod("Get").Invoke(null, new object[] { "ScanDats" });
         Assert(value == "Scanning Dats", "核心默认语言应保持英文");
+        foreach (string hash in new[] { "CRC", "SHA1", "MD5" })
+        {
+            string key = hash == "CRC" ? "FixCrcChecksumError" : hash == "SHA1" ? "FixSha1ChecksumError" : "FixMd5ChecksumError";
+            Assert((string)coreText.GetMethod("Get").Invoke(null, new object[] { key }) == hash + " checksum error. Level 2 scan your files", "核心默认校验错误发生变化：" + hash);
+        }
         Thread.CurrentThread.CurrentUICulture = previous;
     }
 
@@ -386,8 +392,8 @@ internal static class Program
             ("<<--Raw", "<<--原样复制"), ("<--Compress", "<--压缩"), ("<<--Compress", "<<--压缩") })
             Assert((string)operationText.Invoke(null, new object[] { original }) == (chinese ? translation : original), language + " 修复操作文字错误：" + original);
         foreach ((string original, string translation) in new[] {
-            ("CRC Error", "CRC 校验错误"), ("Fix file CRC was not as expected", "修复来源的 CRC 与预期不符"),
-            ("Destination file CRC was not as expected", "目标文件的 CRC 与预期不符"), ("Cancelled", "已取消"), ("Failed", "失败") })
+            ("CRC Error", "CRC 校验错误"), ("Fix file CRC was not as expected", "修复来源的校验和与预期不符"),
+            ("Destination file CRC was not as expected", "目标文件的校验和与预期不符"), ("Cancelled", "已取消"), ("Failed", "失败") })
             Assert((string)fixErrorText.Invoke(null, new object[] { original }) == (chinese ? translation : original), language + " 修复错误文字错误：" + original);
         string unknown = @"D:\路径\source {1}.zip";
         Assert((string)operationText.Invoke(null, new object[] { unknown }) == unknown &&
@@ -638,6 +644,54 @@ internal static class Program
         Assert(good.GetType().GetProperty("RepStatus").GetValue(good).ToString() == "NeededForFix", "正确候选未标记为修复来源");
         Assert(wrong.GetType().GetProperty("RepStatus").GetValue(wrong).ToString() != "NeededForFix", "碰撞候选被错误选为修复来源");
         Console.WriteLine("CRC 碰撞：加入正确候选后，只将强哈希匹配的文件标记为修复来源");
+    }
+
+    private static void TestCollisionRepairFailure()
+    {
+        string source = Path.Combine(_fixtureDirectory, "hash-boundary");
+        string directory = Path.Combine(_testDirectory, "collision-repair");
+        foreach (string relative in new[] { @"DatRoot\hash-boundary.dat", @"ToSort\collision.zip", "hash-manifest.json" })
+        {
+            string target = Path.Combine(directory, relative);
+            Directory.CreateDirectory(Path.GetDirectoryName(target));
+            File.Copy(Path.Combine(source, relative), target);
+        }
+        Directory.SetCurrentDirectory(directory);
+        CultureInfo ui = CultureInfo.GetCultureInfo("zh-Hans");
+        CultureInfo.DefaultThreadCurrentUICulture = ui;
+        Thread.CurrentThread.CurrentUICulture = ui;
+        _core.GetType("RomVaultCore.CoreText", true).GetProperty("UICulture").SetValue(null, ui);
+        _settingsType.GetMethod("checkdirs").Invoke(null, null);
+        object settings = _settingsType.GetMethod("SetDefaults").Invoke(null, new object[] { null });
+        _settingsType.GetField("rvSettings").SetValue(null, settings);
+        _settingsType.GetField("DoNotReportFeedback").SetValue(settings, true);
+        _core.GetType("RomVaultCore.RepairStatus", true).GetMethod("InitStatusCheck").Invoke(null, null);
+        _core.GetType("RomVaultCore.RvDB.DB", true).GetMethod("Read").Invoke(null, new object[] { null });
+        RunWorker(_core.GetType("RomVaultCore.ReadDat.DatUpdate", true).GetMethod("UpdateDat"));
+        Type scanner = _core.GetType("RomVaultCore.Scanner.FileScanning", true);
+        scanner.GetField("EScanLevel").SetValue(null, Enum.Parse(_core.GetType("RomVaultCore.EScanLevel", true), "Level1"));
+        RunWorker(scanner.GetMethod("ScanFiles"));
+        RunWorker(_core.GetType("RomVaultCore.FindFix.FindFixes", true).GetMethod("ScanFiles"));
+        object wanted = FindDatFile(Root(), "wanted.bin");
+        Assert(wanted != null && wanted.GetType().GetProperty("RepStatus").GetValue(wanted).ToString() == "CanBeFixed", "碰撞修复实验未建立浅扫候选");
+        string isolatedRoot = Path.GetFullPath(directory).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
+        Assert(isolatedRoot.StartsWith(_testDirectory + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase), "碰撞修复目录不在隔离区内");
+        AssertTreePaths(Root(), isolatedRoot, true);
+        foreach (string field in new[] { "DatRoot", "CacheFile" })
+            Assert(Path.GetFullPath((string)_settingsType.GetField(field).GetValue(settings)).StartsWith(isolatedRoot, StringComparison.OrdinalIgnoreCase), "碰撞修复配置路径不在隔离区内：" + field);
+        string candidate = Path.Combine(directory, "ToSort", "collision.zip");
+        byte[] before = SHA256.HashData(File.ReadAllBytes(candidate));
+        RunWorker(_core.GetType("RomVaultCore.FixFile.Fix", true).GetMethod("PerformFixes"), false, true);
+        string destination = Path.Combine(directory, "RomRoot", "HashBoundary", "wanted.zip");
+        Console.WriteLine("浅扫碰撞修复：错误=" + string.Join("; ", WorkerErrors) + "，目标存在=" + File.Exists(destination));
+        Assert(WorkerErrors.Exists(message => message == "Destination file CRC was not as expected") &&
+            WorkerErrors.Exists(message => message.Contains("SHA1 校验失败。请对文件执行 2 级扫描。")), "浅扫碰撞修复没有报告 SHA1 校验不符");
+        Assert(File.Exists(candidate) && SHA256.HashData(File.ReadAllBytes(candidate)).SequenceEqual(before), "碰撞来源在修复失败后丢失或改变");
+        if (File.Exists(destination))
+        {
+            using JsonDocument manifest = JsonDocument.Parse(File.ReadAllText("hash-manifest.json"));
+            AssertZipSha(destination, "wanted.bin", manifest.RootElement.GetProperty("expected").GetProperty("sha1").GetString());
+        }
     }
 
     private static void TestDatInputs()
@@ -990,7 +1044,7 @@ internal static class Program
         return null;
     }
 
-    private static void RunWorker(MethodInfo method, bool expectFinished = true)
+    private static void RunWorker(MethodInfo method, bool expectFinished = true, bool allowErrors = false)
     {
         Type workerType = _core.GetType("RomVaultCore.ThreadWorker", true);
         Delegate start = Delegate.CreateDelegate(_core.GetType("RomVaultCore.WorkerStart", true), method);
@@ -1004,7 +1058,8 @@ internal static class Program
         workerType.GetMethod("Start").Invoke(worker, null);
         if (expectFinished)
             Assert((bool)workerType.GetField("Finished").GetValue(worker), method.Name + " 未完成");
-        Assert(WorkerErrors.Count == 0, method.Name + " 报错：" + string.Join("; ", WorkerErrors));
+        if (!allowErrors)
+            Assert(WorkerErrors.Count == 0, method.Name + " 报错：" + string.Join("; ", WorkerErrors));
     }
 
     private static void TestCancelFind(MethodInfo method, string language)

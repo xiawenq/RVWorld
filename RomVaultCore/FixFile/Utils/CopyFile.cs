@@ -727,7 +727,7 @@ namespace RomVaultCore.FixFile.Utils
 
             if (fileOut.FileStatusIs(FileStatus.CRCFromDAT) && fileOut.CRC != null && !ByteUtils.ByteArrEquals(fileOut.CRC, bCRC))
             {
-                error = "CRC checksum error. Level 2 scan your files";
+                error = CoreText.Get("FixCrcChecksumError");
                 return ReturnCode.DestinationCheckSumMismatch;
             }
 
@@ -743,7 +743,7 @@ namespace RomVaultCore.FixFile.Utils
                 if (fileOut.FileStatusIs(FileStatus.SHA1FromDAT) && fileOut.SHA1 != null && !ByteUtils.ByteArrEquals(fileOut.SHA1, bSHA1))
                 {
 
-                    error = "SHA1 checksum error. Level 2 scan your files";
+                    error = CoreText.Get("FixSha1ChecksumError");
                     return ReturnCode.DestinationCheckSumMismatch;
                 }
 
@@ -755,7 +755,7 @@ namespace RomVaultCore.FixFile.Utils
             {
                 if (fileOut.FileStatusIs(FileStatus.MD5FromDAT) && fileOut.MD5 != null && !ByteUtils.ByteArrEquals(fileOut.MD5, bMD5))
                 {
-                    error = "MD5 checksum error. Level 2 scan your files";
+                    error = CoreText.Get("FixMd5ChecksumError");
                     return ReturnCode.DestinationCheckSumMismatch;
                 }
                 fileOut.MD5 = bMD5;

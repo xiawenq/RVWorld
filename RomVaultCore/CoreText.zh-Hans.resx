@@ -89,4 +89,7 @@
   <data name="FixMoveTmpError" xml:space="preserve"><value>将文件移至 .tmp 位置失败：{0}</value></data>
   <data name="FixAttributeOriginal" xml:space="preserve"><value>删除原始待修复文件前，无法恢复文件属性。错误代码：{0}</value></data>
   <data name="FixAttributeBeforeCorrupt" xml:space="preserve"><value>移至损坏目录前，无法恢复文件属性。错误代码：{0}</value></data>
+  <data name="FixCrcChecksumError" xml:space="preserve"><value>CRC 校验失败。请对文件执行 2 级扫描。</value></data>
+  <data name="FixSha1ChecksumError" xml:space="preserve"><value>SHA1 校验失败。请对文件执行 2 级扫描。</value></data>
+  <data name="FixMd5ChecksumError" xml:space="preserve"><value>MD5 校验失败。请对文件执行 2 级扫描。</value></data>
 </root>

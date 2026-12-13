@@ -39,8 +39,8 @@
   <data name="ActionCompressIn" xml:space="preserve"><value>&lt;--压缩</value></data>
   <data name="ActionCompressOriginal" xml:space="preserve"><value>&lt;&lt;--压缩</value></data>
   <data name="FixCrcError" xml:space="preserve"><value>CRC 校验错误</value></data>
-  <data name="FixSourceCrcError" xml:space="preserve"><value>修复来源的 CRC 与预期不符</value></data>
-  <data name="FixDestinationCrcError" xml:space="preserve"><value>目标文件的 CRC 与预期不符</value></data>
+  <data name="FixSourceCrcError" xml:space="preserve"><value>修复来源的校验和与预期不符</value></data>
+  <data name="FixDestinationCrcError" xml:space="preserve"><value>目标文件的校验和与预期不符</value></data>
   <data name="FixCancelled" xml:space="preserve"><value>已取消</value></data>
   <data name="FixFailed" xml:space="preserve"><value>失败</value></data>
 </root>

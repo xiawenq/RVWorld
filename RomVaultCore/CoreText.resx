@@ -89,4 +89,7 @@
   <data name="FixMoveTmpError" xml:space="preserve"><value>Error Movingfile to .tmp location. {0}</value></data>
   <data name="FixAttributeOriginal" xml:space="preserve"><value>Error Setting File Attributes to Normal. Deleting Original Fix File. Code {0}</value></data>
   <data name="FixAttributeBeforeCorrupt" xml:space="preserve"><value>Error Setting File Attributes to Normal. Before Moving To Corrupt. Code {0}</value></data>
+  <data name="FixCrcChecksumError" xml:space="preserve"><value>CRC checksum error. Level 2 scan your files</value></data>
+  <data name="FixSha1ChecksumError" xml:space="preserve"><value>SHA1 checksum error. Level 2 scan your files</value></data>
+  <data name="FixMd5ChecksumError" xml:space="preserve"><value>MD5 checksum error. Level 2 scan your files</value></data>
 </root>
