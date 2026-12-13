@@ -43,4 +43,16 @@
   <data name="Status_CatchError" xml:space="preserve"><value>处理出错</value></data>
   <data name="Status_NeedsRepaired" xml:space="preserve"><value>需要修复</value></data>
   <data name="Status_DryRun" xml:space="preserve"><value>试运行</value></data>
+  <data name="ErrorRebuildCloseTempCrc" xml:space="preserve"><value>整理压缩包时 CRC 校验失败&#10;无法关闭临时归档：</value></data>
+  <data name="ErrorRebuildCloseSourceCrc" xml:space="preserve"><value>整理压缩包时 CRC 校验失败&#10;无法关闭源归档：</value></data>
+  <data name="ErrorRebuildDeleteTemp" xml:space="preserve"><value>整理压缩包时出错&#10;无法删除临时归档：</value></data>
+  <data name="ErrorRebuildCloseTemp" xml:space="preserve"><value>整理压缩包时出错&#10;无法关闭临时归档：</value></data>
+  <data name="ErrorRebuildCloseSource" xml:space="preserve"><value>整理压缩包时出错&#10;无法关闭源归档：</value></data>
+  <data name="ErrorRebuildRename" xml:space="preserve"><value>整理压缩包时出错&#10;无法移动临时文件，源和目标：</value></data>
+  <data name="ErrorRebuildDeleteSource" xml:space="preserve"><value>整理压缩包时出错&#10;无法删除源归档：</value></data>
+  <data name="ErrorRebuildGeneral" xml:space="preserve"><value>整理压缩包时出错：</value></data>
+  <data name="ErrorMakeCloseTemp" xml:space="preserve"><value>创建归档时出错&#10;无法关闭临时归档：</value></data>
+  <data name="ErrorMakeRename" xml:space="preserve"><value>创建归档时出错&#10;无法移动临时文件，源和目标：</value></data>
+  <data name="ErrorMakeDeleteSource" xml:space="preserve"><value>创建归档时出错&#10;无法删除源目录：</value></data>
+  <data name="ErrorMakeGeneral" xml:space="preserve"><value>创建归档时出错：</value></data>
 </root>

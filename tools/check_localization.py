@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """检查简体中文资源与默认资源的键、占位符和代码引用。"""
 from collections import Counter
+import ast
 from pathlib import Path
 import re
 import sys
@@ -80,6 +81,19 @@ def main():
         for name in re.findall(r'^\s*(\w+)\s*=\s*\d+', sam_flags, re.MULTILINE):
             if 'Status_' + name not in values:
                 errors.append(f'{sam / resource}: 状态 {name} 缺少资源')
+    sam_code = (sam / 'FrmTrrntzip.cs').read_text(encoding='utf-8-sig')
+    marker = 'string[,] ErrorPrefixes ='
+    block = sam_code.split(marker, 1)[1].split('};', 1)[0] if marker in sam_code else ''
+    mappings = re.findall(r'\{\s*("(?:[^"\\]|\\.)*")\s*,\s*"(Error\w+)"\s*\}', block)
+    neutral = read_resources(sam / 'FrmTrrntzip.resx', errors)
+    translated = read_resources(sam / 'FrmTrrntzip.zh-Hans.resx', errors)
+    if not mappings:
+        errors.append('SAM 错误前缀映射为空')
+    for prefix, key in mappings:
+        if neutral.get(key) != ast.literal_eval(prefix):
+            errors.append(f'SAM 错误前缀 {key} 与英文资源不一致')
+        if not translated.get(key):
+            errors.append(f'SAM 错误前缀 {key} 缺少中文资源')
     if errors:
         print('\n'.join(errors), file=sys.stderr)
         return 1

@@ -500,6 +500,27 @@ internal static class Program
             string actual = (string)format.Invoke(null, new[] { Enum.ToObject(statusType, status), structure });
             Assert(actual == (chinese ? translated : english), language + " SAM 状态错误：" + actual);
         }
+        MethodInfo formatError = formType.GetMethod("FormatErrorMessage", BindingFlags.Static | BindingFlags.NonPublic);
+        string errorDetails = @"C:\中文\源 {1}.tmp to D:\目标 {0}.zip" + "\n异常详情 {2}";
+        foreach ((string english, string translated) in new[] {
+            ("Error In TorrentZipRebuid\nError Closing Temp zipfile With CRC match error ", "整理压缩包时 CRC 校验失败\n无法关闭临时归档："),
+            ("Error In TorrentZipRebuid\nError Closing Source zipfile With CRC match error ", "整理压缩包时 CRC 校验失败\n无法关闭源归档："),
+            ("Error In TorrentZipRebuid\nError Deleting temp zipfile ", "整理压缩包时出错\n无法删除临时归档："),
+            ("Error In TorrentZipRebuid\nError Closing Temp zipfile ", "整理压缩包时出错\n无法关闭临时归档："),
+            ("Error In TorrentZipRebuid\nError Closing Source zipfile ", "整理压缩包时出错\n无法关闭源归档："),
+            ("Error In TorrentZipRebuid\nError Renameing temp file ", "整理压缩包时出错\n无法移动临时文件，源和目标："),
+            ("Error In TorrentZipRebuid\nError Deleting Source zipfile ", "整理压缩包时出错\n无法删除源归档："),
+            ("Error In TorrentZipRebuid - ", "整理压缩包时出错："),
+            ("Error In TorrentZipMake\n Error Closing Temp zipfile ", "创建归档时出错\n无法关闭临时归档："),
+            ("Error In TorrentZipMake\n Error Renameing temp file ", "创建归档时出错\n无法移动临时文件，源和目标："),
+            ("Error In TorrentZipMake\n Error Deleting Source Directory ", "创建归档时出错\n无法删除源目录："),
+            ("Error in TorrentZipMake - ", "创建归档时出错：") })
+        {
+            string actual = (string)formatError.Invoke(null, new object[] { english + errorDetails });
+            Assert(actual == (chinese ? translated : english) + errorDetails, language + " SAM 错误详情或路径发生变化：" + actual);
+        }
+        Assert((string)formatError.Invoke(null, new object[] { "unknown {1} 错误" }) == "unknown {1} 错误", language + " SAM 未知错误应保留原文");
+        Assert(formatError.Invoke(null, new object[] { null }) == null, language + " SAM 空错误应保持为空");
         using (Form errorLog = (Form)Activator.CreateInstance(sam.GetType("TrrntZipUICore.frmErrorLog", true)))
             Assert(errorLog.Text == (chinese ? "错误日志" : "ErrorLog"), language + " SAM 错误日志标题错误");
 
@@ -508,6 +529,11 @@ internal static class Program
         {
             form.Show();
             Application.DoEvents();
+            string sampleError = "Error In TorrentZipRebuid\nError Renameing temp file " + errorDetails;
+            formType.GetMethod("ErrorCallBack", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(form, new object[] { 0, sampleError });
+            Form errorWindow = (Form)formType.GetField("frmErrorLog", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(form);
+            string expectedError = chinese ? "整理压缩包时出错\n无法移动临时文件，源和目标：" + errorDetails : sampleError;
+            Assert(Find<TextBox>(errorWindow, "txtLog").Text.Replace("\r\n", "\n").Contains(expectedError), language + " SAM 错误日志未显示预期内容");
             Assert(Find<Label>(form, "label2").Text == (chinese ? "输入：" : "Input:"), language + " SAM 输入标签错误");
             Assert(Find<Label>(form, "label3").Text == (chinese ? "输出：" : "Output:"), language + " SAM 输出标签错误");
             Assert(Find<Label>(form, "label1").Text == (chinese ? "← 拖入文件或文件夹" : "<-- drop Files/Dirs here"), language + " SAM 拖放提示错误");

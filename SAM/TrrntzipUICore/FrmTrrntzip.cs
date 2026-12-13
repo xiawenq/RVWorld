@@ -15,6 +15,21 @@ namespace TrrntZipUICore
     public partial class FrmTrrntzip : Form
     {
         private static readonly System.ComponentModel.ComponentResourceManager UiStrings = new System.ComponentModel.ComponentResourceManager(typeof(FrmTrrntzip));
+        private static readonly string[,] ErrorPrefixes =
+        {
+            { "Error In TorrentZipRebuid\nError Closing Temp zipfile With CRC match error ", "ErrorRebuildCloseTempCrc" },
+            { "Error In TorrentZipRebuid\nError Closing Source zipfile With CRC match error ", "ErrorRebuildCloseSourceCrc" },
+            { "Error In TorrentZipRebuid\nError Deleting temp zipfile ", "ErrorRebuildDeleteTemp" },
+            { "Error In TorrentZipRebuid\nError Closing Temp zipfile ", "ErrorRebuildCloseTemp" },
+            { "Error In TorrentZipRebuid\nError Closing Source zipfile ", "ErrorRebuildCloseSource" },
+            { "Error In TorrentZipRebuid\nError Renameing temp file ", "ErrorRebuildRename" },
+            { "Error In TorrentZipRebuid\nError Deleting Source zipfile ", "ErrorRebuildDeleteSource" },
+            { "Error In TorrentZipRebuid - ", "ErrorRebuildGeneral" },
+            { "Error In TorrentZipMake\n Error Closing Temp zipfile ", "ErrorMakeCloseTemp" },
+            { "Error In TorrentZipMake\n Error Renameing temp file ", "ErrorMakeRename" },
+            { "Error In TorrentZipMake\n Error Deleting Source Directory ", "ErrorMakeDeleteSource" },
+            { "Error in TorrentZipMake - ", "ErrorMakeGeneral" }
+        };
         private int _fileIndex;
         private int FileCount;
         private int FileCountProcessed;
@@ -541,7 +556,20 @@ namespace TrrntZipUICore
             {
                 frmErrorLog = new frmErrorLog();
             }
-            frmErrorLog.AddError(message);
+            frmErrorLog.AddError(FormatErrorMessage(message));
+        }
+
+        private static string FormatErrorMessage(string message)
+        {
+            if (message == null)
+                return null;
+            for (int i = 0; i < ErrorPrefixes.GetLength(0); i++)
+            {
+                string prefix = ErrorPrefixes[i, 0];
+                if (message.StartsWith(prefix, StringComparison.Ordinal))
+                    return (UiStrings.GetString(ErrorPrefixes[i, 1]) ?? prefix) + message.Substring(prefix.Length);
+            }
+            return message;
         }
 
         #endregion

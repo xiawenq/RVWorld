@@ -6621,4 +6621,16 @@
   <data name="Status_CatchError" xml:space="preserve"><value>CatchError</value></data>
   <data name="Status_NeedsRepaired" xml:space="preserve"><value>NeedsRepaired</value></data>
   <data name="Status_DryRun" xml:space="preserve"><value>DryRun</value></data>
+  <data name="ErrorRebuildCloseTempCrc" xml:space="preserve"><value>Error In TorrentZipRebuid&#10;Error Closing Temp zipfile With CRC match error </value></data>
+  <data name="ErrorRebuildCloseSourceCrc" xml:space="preserve"><value>Error In TorrentZipRebuid&#10;Error Closing Source zipfile With CRC match error </value></data>
+  <data name="ErrorRebuildDeleteTemp" xml:space="preserve"><value>Error In TorrentZipRebuid&#10;Error Deleting temp zipfile </value></data>
+  <data name="ErrorRebuildCloseTemp" xml:space="preserve"><value>Error In TorrentZipRebuid&#10;Error Closing Temp zipfile </value></data>
+  <data name="ErrorRebuildCloseSource" xml:space="preserve"><value>Error In TorrentZipRebuid&#10;Error Closing Source zipfile </value></data>
+  <data name="ErrorRebuildRename" xml:space="preserve"><value>Error In TorrentZipRebuid&#10;Error Renameing temp file </value></data>
+  <data name="ErrorRebuildDeleteSource" xml:space="preserve"><value>Error In TorrentZipRebuid&#10;Error Deleting Source zipfile </value></data>
+  <data name="ErrorRebuildGeneral" xml:space="preserve"><value>Error In TorrentZipRebuid - </value></data>
+  <data name="ErrorMakeCloseTemp" xml:space="preserve"><value>Error In TorrentZipMake&#10; Error Closing Temp zipfile </value></data>
+  <data name="ErrorMakeRename" xml:space="preserve"><value>Error In TorrentZipMake&#10; Error Renameing temp file </value></data>
+  <data name="ErrorMakeDeleteSource" xml:space="preserve"><value>Error In TorrentZipMake&#10; Error Deleting Source Directory </value></data>
+  <data name="ErrorMakeGeneral" xml:space="preserve"><value>Error in TorrentZipMake - </value></data>
 </root>
