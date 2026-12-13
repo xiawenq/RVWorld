@@ -209,7 +209,7 @@ namespace RomVaultCore.FixFile
                                 )
                             )
                             {
-                                ReportError.SendAndShow($"Error in Fix Rom Status {fixZippedFile.RepStatus} : {fixZippedFile.DatStatus} : {fixZippedFile.GotStatus}");
+                                FixFileUtils.ReportFixStatus(fixZippedFile);
                             }
                             ReportError.procLog("FixAZip: Entered Missing/delete");
                             if (fixZippedFile.RepStatus == RepStatus.Delete)

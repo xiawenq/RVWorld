@@ -267,7 +267,7 @@ namespace RomVaultCore.FixFile
             // start by finding the first file in the DB. (This should always work, as it will at least find the current file that CanBeFixed
             if (parent.ChildNameSearch(fixFile, out int index) != 0)
             {
-                ReportError.Show("Logic error trying to find the file we are fixing " + fileName);
+                ReportError.Show(CoreText.Format("FixFileNotFoundLogic", fileName));
                 return ReturnCode.LogicError;
             }
             testList.Add(parent.Child(index++));
@@ -291,14 +291,14 @@ namespace RomVaultCore.FixFile
 
                     if (testChild.DatStatus != DatStatus.NotInDat)
                     {
-                        ReportError.Show("Trying to fix a file that already exists " + fileName);
+                        ReportError.Show(CoreText.Format("FixFileAlreadyExists", fileName));
                         return ReturnCode.LogicError;
                     }
 
                     RvFile testFile = testChild;
                     if (!testFile.IsFile)
                     {
-                        ReportError.Show("Did not find a file logic error while fixing duplicate named file. in FixFile");
+                        ReportError.Show(CoreText.Get("FixDuplicateNotFile"));
                         return ReturnCode.LogicError;
                     }
 
@@ -354,7 +354,7 @@ namespace RomVaultCore.FixFile
 
                                 if (!parent.FindChild(testChild, out index))
                                 {
-                                    ReportError.Show("Unknown file status in Matching File found of " + testFile.RepStatus);
+                                    ReportError.Show(CoreText.Format("FixUnknownMatchingStatus", testFile.RepStatus));
                                     return ReturnCode.LogicError;
                                 }
                                 parent.ChildRemove(index);
@@ -364,7 +364,7 @@ namespace RomVaultCore.FixFile
                             }
                         default:
                             {
-                                ReportError.Show("Unknown file status in Matching File found of " + testFile.RepStatus);
+                                ReportError.Show(CoreText.Format("FixUnknownMatchingStatus", testFile.RepStatus));
                                 return ReturnCode.LogicError;
                             }
                     }
@@ -375,7 +375,7 @@ namespace RomVaultCore.FixFile
                 // if there is only one file in the DB then it must be the current file that CanBeFixed
                 if (testList[0] != fixFile)
                 {
-                    ReportError.Show("Logic error trying to find the file we are fixing " + fileName + " DB found file does not match");
+                    ReportError.Show(CoreText.Format("FixDatabaseMismatch", fileName));
                     return ReturnCode.LogicError;
                 }
             }

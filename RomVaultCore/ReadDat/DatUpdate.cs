@@ -481,7 +481,7 @@ namespace RomVaultCore.ReadDat
             // Read the new Dat File into newDatFile
             if (!DatReader.ReadInDatFile(fileDat, _thWrk))
             {
-                ReportError.Show("Error reading Dat " + fileDat.DatFullName);
+                ReportError.Show(CoreText.Format("DatReadFileError", fileDat.DatFullName));
                 return false;
             }
 

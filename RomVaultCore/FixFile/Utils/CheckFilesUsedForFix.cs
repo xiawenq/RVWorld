@@ -61,7 +61,7 @@ namespace RomVaultCore.FixFile.Utils
                         }
                         break;
                     default:
-                        ReportError.SendAndShow("Unknown repair fixRom type recheck.");
+                        ReportError.SendAndShowLocalized("Unknown repair fixRom type recheck.", CoreText.Get("FixUnknownTypeRecheck"));
                         break;
                 }
 

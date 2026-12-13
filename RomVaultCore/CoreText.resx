@@ -95,4 +95,12 @@
   <data name="FixCrcChecksumError" xml:space="preserve"><value>CRC checksum error. Level 2 scan your files</value></data>
   <data name="FixSha1ChecksumError" xml:space="preserve"><value>SHA1 checksum error. Level 2 scan your files</value></data>
   <data name="FixMd5ChecksumError" xml:space="preserve"><value>MD5 checksum error. Level 2 scan your files</value></data>
+  <data name="FixRomStatusError" xml:space="preserve"><value>Error in Fix Rom Status {0} : {1} : {2}</value></data>
+  <data name="FixUnknownTypeRecheck" xml:space="preserve"><value>Unknown repair fixRom type recheck.</value></data>
+  <data name="FixFileNotFoundLogic" xml:space="preserve"><value>Logic error trying to find the file we are fixing {0}</value></data>
+  <data name="FixFileAlreadyExists" xml:space="preserve"><value>Trying to fix a file that already exists {0}</value></data>
+  <data name="FixDuplicateNotFile" xml:space="preserve"><value>Did not find a file logic error while fixing duplicate named file. in FixFile</value></data>
+  <data name="FixUnknownMatchingStatus" xml:space="preserve"><value>Unknown file status in Matching File found of {0}</value></data>
+  <data name="FixDatabaseMismatch" xml:space="preserve"><value>Logic error trying to find the file we are fixing {0} DB found file does not match</value></data>
+  <data name="DatReadFileError" xml:space="preserve"><value>Error reading Dat {0}</value></data>
 </root>

@@ -95,4 +95,12 @@
   <data name="FixCrcChecksumError" xml:space="preserve"><value>CRC 校验失败。请对文件执行 2 级扫描。</value></data>
   <data name="FixSha1ChecksumError" xml:space="preserve"><value>SHA1 校验失败。请对文件执行 2 级扫描。</value></data>
   <data name="FixMd5ChecksumError" xml:space="preserve"><value>MD5 校验失败。请对文件执行 2 级扫描。</value></data>
+  <data name="FixRomStatusError" xml:space="preserve"><value>修复 ROM 时状态错误：{0} : {1} : {2}</value></data>
+  <data name="FixUnknownTypeRecheck" xml:space="preserve"><value>重新检查修复来源时遇到未知文件类型。</value></data>
+  <data name="FixFileNotFoundLogic" xml:space="preserve"><value>查找待修复文件时发生逻辑错误：{0}</value></data>
+  <data name="FixFileAlreadyExists" xml:space="preserve"><value>尝试修复已存在的文件：{0}</value></data>
+  <data name="FixDuplicateNotFile" xml:space="preserve"><value>处理同名项时发生逻辑错误：未找到文件。</value></data>
+  <data name="FixUnknownMatchingStatus" xml:space="preserve"><value>找到匹配项时遇到未知文件状态：{0}</value></data>
+  <data name="FixDatabaseMismatch" xml:space="preserve"><value>查找待修复文件时发生逻辑错误：{0}；数据库中找到的文件不匹配。</value></data>
+  <data name="DatReadFileError" xml:space="preserve"><value>读取 DAT 时出错：{0}</value></data>
 </root>

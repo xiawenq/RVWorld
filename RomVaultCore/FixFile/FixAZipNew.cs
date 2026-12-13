@@ -196,7 +196,7 @@ namespace RomVaultCore.FixFile
                                 )
                             )
                             {
-                                ReportError.SendAndShow($"Error in Fix Rom Status {fixingChild.RepStatus} : {fixingChild.DatStatus} : {fixingChild.GotStatus}");
+                                FixFileUtils.ReportFixStatus(fixingChild);
                             }
                             ReportError.procLog("FixAZip: Entered Missing/delete");
                             if (fixingChild.RepStatus == RepStatus.Delete)

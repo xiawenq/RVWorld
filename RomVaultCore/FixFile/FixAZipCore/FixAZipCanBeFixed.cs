@@ -33,14 +33,14 @@ namespace RomVaultCore.FixFile.FixAZipCore
                 fixZippedFile.DatStatus == DatStatus.NotInDat && fixZippedFile.GotStatus == GotStatus.Got ||
                 fixZippedFile.DatStatus == DatStatus.InToSort && fixZippedFile.GotStatus == GotStatus.Got ||
                 fixZippedFile.DatStatus == DatStatus.InToSort && fixZippedFile.GotStatus == GotStatus.Corrupt))
-                { ReportError.SendAndShow("Error in Fix Rom Status " + fixZippedFile.RepStatus + " : " + fixZippedFile.DatStatus + " : " + fixZippedFile.GotStatus); }
+                { FixFileUtils.ReportFixStatus(fixZippedFile); }
             }
             else
             {
                 if (!(
                     (fixZippedFile.DatStatus == DatStatus.InDatCollect) &&
                     (fixZippedFile.GotStatus == GotStatus.NotGot || fixZippedFile.GotStatus == GotStatus.Corrupt)))
-                { ReportError.SendAndShow("Error in Fix Rom Status " + fixZippedFile.RepStatus + " : " + fixZippedFile.DatStatus + " : " + fixZippedFile.GotStatus); }
+                { FixFileUtils.ReportFixStatus(fixZippedFile); }
 
             }
             ReportError.LogOut($"{logMsg}:");

@@ -71,6 +71,7 @@ internal static class Program
             TestSettingsDiagnostics();
             TestCoreDefaultLanguage();
             TestScanAndDatErrors();
+            TestFixErrorTexts();
             TestArchiveErrorText();
             TestDatInputs();
             TestCacheFailures();
@@ -269,6 +270,66 @@ internal static class Program
                 Assert(SentDiagnostics.SequenceEqual(new[] { "Error in File Scanning Code." }), language + " 本地捕获的原始诊断信息发生变化");
             }
             Console.WriteLine("DAT 路径和扫描错误：中英文、回退及本地诊断文本通过");
+        }
+        finally
+        {
+            external.SetValue(null, oldExternal);
+            currentSettings.SetValue(null, oldSettings);
+            uiCulture.SetValue(null, oldCulture);
+            WorkerErrors.Clear();
+            SentDiagnostics.Clear();
+        }
+    }
+
+    private static void TestFixErrorTexts()
+    {
+        string directory = Path.Combine(_testDirectory, "fix-errors");
+        Directory.CreateDirectory(directory);
+        Directory.SetCurrentDirectory(directory);
+        _settingsType.GetMethod("checkdirs").Invoke(null, null);
+        object settings = _settingsType.GetMethod("SetDefaults").Invoke(null, new object[] { null });
+        FieldInfo currentSettings = _settingsType.GetField("rvSettings");
+        object oldSettings = currentSettings.GetValue(null);
+        currentSettings.SetValue(null, settings);
+        Type report = _core.GetType("RomVaultCore.ReportError", true);
+        FieldInfo external = report.GetField("SendErrorMessageExternalLink");
+        object oldExternal = external.GetValue(null);
+        external.SetValue(null, Delegate.CreateDelegate(report.GetNestedType("SendError"), typeof(Program).GetMethod(nameof(RecordDiagnostic), BindingFlags.Static | BindingFlags.NonPublic)));
+        Type coreText = _core.GetType("RomVaultCore.CoreText", true);
+        PropertyInfo uiCulture = coreText.GetProperty("UICulture");
+        object oldCulture = uiCulture.GetValue(null);
+        try
+        {
+            _core.GetType("RomVaultCore.RepairStatus", true).GetMethod("InitStatusCheck").Invoke(null, null);
+            Type rvFile = _core.GetType("RomVaultCore.RvDB.RvFile", true);
+            Type fileType = rvFile.GetConstructors()[0].GetParameters()[0].ParameterType;
+            object parent = Activator.CreateInstance(rvFile, new[] { Enum.Parse(fileType, "Dir") });
+            object file = Activator.CreateInstance(rvFile, new[] { Enum.Parse(fileType, "File") });
+            rvFile.GetField("Name").SetValue(parent, "RomVault");
+            rvFile.GetField("Name").SetValue(file, "待修复 {1}.rom");
+            rvFile.GetField("Parent").SetValue(file, parent);
+            string path = (string)rvFile.GetProperty("FullName").GetValue(file);
+            string statuses = rvFile.GetProperty("RepStatus").GetValue(file) + " : " + rvFile.GetProperty("DatStatus").GetValue(file) + " : " + rvFile.GetProperty("GotStatus").GetValue(file);
+            MethodInfo precheck = _core.GetType("RomVaultCore.FixFile.FixAFile", true).GetMethod("FixFilePreCheckFixFile", BindingFlags.Static | BindingFlags.NonPublic);
+            MethodInfo statusError = _core.GetType("RomVaultCore.FixFile.Utils.FixFileUtils", true).GetMethod("ReportFixStatus", BindingFlags.Static | BindingFlags.NonPublic);
+            foreach (string language in new[] { "en", "zh-Hans", "fr-FR" })
+            {
+                bool chinese = language == "zh-Hans";
+                uiCulture.SetValue(null, CultureInfo.GetCultureInfo(language));
+                WorkerErrors.Clear();
+                object[] args = { file, null };
+                Assert(precheck.Invoke(null, args).ToString() == "LogicError", language + " 待修复文件缺失应返回逻辑错误");
+                string expectedFile = chinese ? "查找待修复文件时发生逻辑错误：" + path : "Logic error trying to find the file we are fixing " + path;
+                Assert(WorkerErrors.SequenceEqual(new[] { "RomVault: " + expectedFile }), language + " 待修复文件错误或路径不正确");
+
+                WorkerErrors.Clear();
+                SentDiagnostics.Clear();
+                statusError.Invoke(null, new[] { file });
+                string expectedStatus = chinese ? "修复 ROM 时状态错误：" + statuses : "Error in Fix Rom Status " + statuses;
+                Assert(WorkerErrors.SequenceEqual(new[] { "RomVault: " + expectedStatus }), language + " 修复状态提示不正确");
+                Assert(SentDiagnostics.SequenceEqual(new[] { "Error in Fix Rom Status " + statuses }), language + " 修复诊断原文发生变化");
+            }
+            Console.WriteLine("修复错误：中英文、回退、路径与原始状态诊断通过");
         }
         finally
         {

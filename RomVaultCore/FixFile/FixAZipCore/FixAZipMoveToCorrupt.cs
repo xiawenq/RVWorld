@@ -12,7 +12,7 @@ namespace RomVaultCore.FixFile.FixAZipCore
         {
             if (!((fixZippedFile.DatStatus == DatStatus.InDatCollect || fixZippedFile.DatStatus == DatStatus.NotInDat) && fixZippedFile.GotStatus == GotStatus.Corrupt))
             {
-                ReportError.SendAndShow("Error in Fix Rom Status " + fixZippedFile.RepStatus + " : " + fixZippedFile.DatStatus + " : " + fixZippedFile.GotStatus);
+                FixFileUtils.ReportFixStatus(fixZippedFile);
             }
 
             ReportError.LogOut("Moving File to Corrupt");
