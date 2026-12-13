@@ -335,7 +335,7 @@ namespace RomVaultCore.ReadDat
                         // found a matching directory in DatRoot So recurse back into it
                         if (dbChild.DatStatus == DatStatus.InDatCollect)
                         {
-                            ReportError.Show($"DAT directory conflict: An auto-created virtual directory is using the same name as a real directory. Resolve the conflict and refresh DATs:\n\n{dbChild.DatTreeFullName}");
+                            ReportError.Show(CoreText.Format("DatDirectoryConflict", dbChild.DatTreeFullName));
                         }
                         else
                         {
@@ -501,7 +501,7 @@ namespace RomVaultCore.ReadDat
             string errorMessage;
             if (MergeInDat(dbDir, fileDat.datHeader.BaseDir, thisDat, out RvDat conflictDat, true, out errorMessage))
             {
-                ReportError.Show($"Dat Merge conflict occured Cache contains {conflictDat.GetData(RvDat.DatData.DatRootFullName)} new dat {fileDat.DatFullName} is trying to use the same directory and so will be ignored.\nPlease report this to RomVault Discord:\n{errorMessage}");
+                ReportError.Show(CoreText.Format("DatMergeConflict", conflictDat.GetData(RvDat.DatData.DatRootFullName), fileDat.DatFullName, errorMessage));
                 return false;
             }
 

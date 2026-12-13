@@ -103,4 +103,6 @@
   <data name="FixUnknownMatchingStatus" xml:space="preserve"><value>Unknown file status in Matching File found of {0}</value></data>
   <data name="FixDatabaseMismatch" xml:space="preserve"><value>Logic error trying to find the file we are fixing {0} DB found file does not match</value></data>
   <data name="DatReadFileError" xml:space="preserve"><value>Error reading Dat {0}</value></data>
+  <data name="DatDirectoryConflict" xml:space="preserve"><value>DAT directory conflict: An auto-created virtual directory is using the same name as a real directory. Resolve the conflict and refresh DATs:&#10;&#10;{0}</value></data>
+  <data name="DatMergeConflict" xml:space="preserve"><value>Dat Merge conflict occured Cache contains {0} new dat {1} is trying to use the same directory and so will be ignored.&#10;Please report this to RomVault Discord:&#10;{2}</value></data>
 </root>

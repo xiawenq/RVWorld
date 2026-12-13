@@ -103,4 +103,6 @@
   <data name="FixUnknownMatchingStatus" xml:space="preserve"><value>找到匹配项时遇到未知文件状态：{0}</value></data>
   <data name="FixDatabaseMismatch" xml:space="preserve"><value>查找待修复文件时发生逻辑错误：{0}；数据库中找到的文件不匹配。</value></data>
   <data name="DatReadFileError" xml:space="preserve"><value>读取 DAT 时出错：{0}</value></data>
+  <data name="DatDirectoryConflict" xml:space="preserve"><value>DAT 目录冲突：自动创建的虚拟目录与实际目录同名。请解决冲突后重新更新 DAT：&#10;&#10;{0}</value></data>
+  <data name="DatMergeConflict" xml:space="preserve"><value>DAT 合并冲突：缓存中的 {0} 与新 DAT {1} 使用同一目录，新 DAT 将被忽略。&#10;请将以下信息报告给 RomVault Discord：&#10;{2}</value></data>
 </root>

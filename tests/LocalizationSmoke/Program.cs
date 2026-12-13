@@ -385,6 +385,7 @@ internal static class Program
         string datCompleted = language == "zh-Hans" ? "DAT 更新完成" : "Dat Update Complete";
         Assert(ProgressMessages.Contains(datCompleted), language + " DAT 更新未正常完成：" + string.Join(", ", ProgressMessages));
         Assert(Counts() == "0|3|0", language + " DAT 导入计数错误：" + Counts());
+        TestDatConflicts(language, workingDirectory, datUpdate.GetMethod("UpdateDat"));
 
         Type scanType = _core.GetType("RomVaultCore.Scanner.FileScanning", true);
         scanType.GetField("EScanLevel").SetValue(null, Enum.Parse(_core.GetType("RomVaultCore.EScanLevel", true), "Level2"));
@@ -1091,6 +1092,39 @@ internal static class Program
                 dark.GetField("darkEnabled").SetValue(null, false);
             }
         }
+    }
+
+    private static void TestDatConflicts(string language, string directory, MethodInfo update)
+    {
+        bool chinese = language == "zh-Hans";
+        string original = Path.Combine(directory, "DatRoot", "synthetic.dat");
+        string duplicate = Path.Combine(directory, "DatRoot", "冲突 {1}.dat");
+        string snapshot = TreeSnapshot();
+        File.Copy(original, duplicate);
+        RunWorker(update, allowErrors: true);
+        string mergePrefix = chinese ? "RomVault: DAT 合并冲突：缓存中的 " : "RomVault: Dat Merge conflict occured Cache contains ";
+        Assert(WorkerErrors.Count == 1 && WorkerErrors[0].StartsWith(mergePrefix, StringComparison.Ordinal) &&
+            WorkerErrors[0].Contains("synthetic.dat") && WorkerErrors[0].Contains("冲突 {1}.dat") &&
+            WorkerErrors[0].Contains("Found Status:") && WorkerErrors[0].Contains("datName:"),
+            language + " DAT 合并冲突提示或原始详情错误：" + string.Join("; ", WorkerErrors));
+        Assert(TreeSnapshot() == snapshot, language + " 冲突 DAT 不应改变原有目录树");
+        File.Delete(duplicate);
+        RunWorker(update);
+        Assert(TreeSnapshot() == snapshot, language + " 删除冲突 DAT 后原有目录树发生变化");
+
+        string conflictDirectory = Path.Combine(directory, "DatRoot", "Synthetic");
+        Directory.CreateDirectory(conflictDirectory);
+        File.Copy(original, Path.Combine(conflictDirectory, "nested.dat"));
+        RunWorker(update, allowErrors: true);
+        string directoryPrefix = chinese ? "RomVault: DAT 目录冲突：" : "RomVault: DAT directory conflict:";
+        Assert(WorkerErrors.Count == 1 && WorkerErrors[0].StartsWith(directoryPrefix, StringComparison.Ordinal) &&
+            WorkerErrors[0].EndsWith(@"DatRoot\Synthetic", StringComparison.Ordinal),
+            language + " DAT 目录冲突提示或路径错误：" + string.Join("; ", WorkerErrors));
+        Assert(TreeSnapshot() == snapshot, language + " 同名目录冲突不应改变原有目录树");
+        Directory.Delete(conflictDirectory, true);
+        RunWorker(update);
+        Assert(TreeSnapshot() == snapshot, language + " 删除同名目录后原有目录树发生变化");
+        Console.WriteLine(language + "：DAT 合并冲突和同名目录冲突提示及恢复通过");
     }
 
     private static void TestDatUpdate(string language, string directory, MethodInfo update)
