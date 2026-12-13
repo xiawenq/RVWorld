@@ -6,9 +6,12 @@ namespace ROMVault
 {
     public partial class FrmRomInfo : Form
     {
+        private static readonly System.ComponentModel.ComponentResourceManager UiStrings = new System.ComponentModel.ComponentResourceManager(typeof(FrmRomInfo));
+
         public FrmRomInfo()
         {
             InitializeComponent();
+            Text = UiStrings.GetString("WindowTitle");
         }
 
         public bool SetRom(RvFile tFile)
@@ -20,7 +23,8 @@ namespace ROMVault
 
             foreach(var v in tFile.FileGroup.Files)
             {
-                sb.AppendLine(v.GotStatus+" | "+   v.FullName);
+                string status = v.GotStatus.ToString();
+                sb.AppendLine((UiStrings.GetString(status) ?? status) + " | " + v.FullName);
             }
             textBox1.Text = sb.ToString();
             return true;

@@ -14,11 +14,12 @@ namespace ROMVault
 {
     public partial class FrmKey : Form
     {
+        private static readonly System.ComponentModel.ComponentResourceManager UiStrings = new System.ComponentModel.ComponentResourceManager(typeof(FrmKey));
+
         public FrmKey()
         {
             InitializeComponent();
-            
-
+            Text = UiStrings.GetString("WindowTitle");
         }
 
         private void AddLabel(Point location, Size size, string name, string text)
@@ -64,20 +65,20 @@ namespace ROMVault
                 RepStatus.UnScanned,
             };
             Height = displayList.Count * 46 + 110;
-            AddLabel(new Point(6,6),new Size(538,20),"LabelBasic","Basic Statuses");
+            AddLabel(new Point(6,6),new Size(538,20),"LabelBasic", UiStrings.GetString("BasicStatuses"));
             int eOffset = 28;
 
             for (int i = 0; i < displayList.Count; i++)
             {
-                if (i == 9)
+                if (i == 10)
                 {
-                    AddLabel(new Point(6, i * 46 + eOffset), new Size(538, 20), "LabelFix", "Fix Statuses");
+                    AddLabel(new Point(6, i * 46 + eOffset), new Size(538, 20), "LabelFix", UiStrings.GetString("FixStatuses"));
                     eOffset += 20;
                 }
 
-                if (i == 16)
+                if (i == 17)
                 {
-                    AddLabel(new Point(6, i * 46 + eOffset), new Size(538, 20), "LabelProblem", "Problem Statuses");
+                    AddLabel(new Point(6, i * 46 + eOffset), new Size(538, 20), "LabelProblem", UiStrings.GetString("ProblemStatuses"));
                     eOffset += 20;
                 }
                 PictureBox pictureBox = new PictureBox
@@ -106,73 +107,7 @@ namespace ROMVault
                     TabIndex = 0
                 };
 
-                string text;
-                switch (displayList[i])
-                {
-                    case RepStatus.Missing:
-                        text = "This ROM is missing.";
-                        break;
-                    case RepStatus.MissingNew:
-                        text = "This ROM is new and has not been reported found yet. (DatVault members only feature.)";
-                        break;
-                    case RepStatus.MissingMIA:
-                        text = "This ROM is known to be private or missing in action (MIA).";
-                        break;
-                    case RepStatus.Correct:
-                        text = "This ROM is Correct.";
-                        break;
-                    case RepStatus.CorrectMIA:
-                        text = "The ROM was known to be MIA (Missing In Action), but you found it. (Good Job!)";
-                        break;
-                    case RepStatus.NotCollected:
-                        text = "The ROM is not collected here because it belongs in the parent or primary deduped set.";
-                        break;
-                    case RepStatus.UnNeeded:
-                        text = "The ROM is not needed here because it belongs in the parent or primary deduped set.";
-                        break;
-                    case RepStatus.Unknown:
-                        text = "The ROM is not needed here. Use 'Find Fixes' to see what should be done with the ROM.";
-                        break;
-                    case RepStatus.InToSort:
-                        text = "The ROM is in a ToSort directory.";
-                        break;
-                    case RepStatus.Corrupt:
-                        text = "This file is corrupt.";
-                        break;
-                    case RepStatus.UnScanned:
-                        text = "The file could not be scanned. The file could be locked or have incompatible permissions.";
-                        break;
-                    case RepStatus.Ignore:
-                        text = "The file matches an ignore rule.";
-                        break;
-                    case RepStatus.CanBeFixed:
-                        text = "The ROM is missing here, but it's available elsewhere. The ROM will be fixed.";
-                        break;
-                    case RepStatus.CanBeFixedMIA:
-                        text = "The MIA ROM is missing here, but it's available elsewhere. The ROM will be fixed.";
-                        break;
-                    case RepStatus.MoveToSort:
-                        text = "The ROM is not needed here, but a copy isn't located elsewhere. The ROM will be moved to the Primary ToSort.";
-                        break;
-                    case RepStatus.Delete:
-                        text = "The ROM is not needed here, but a copy is located elsewhere. The ROM will be deleted.";
-                        break;
-                    case RepStatus.NeededForFix:
-                        text = "The ROM is not needed here, but it's needed elsewhere. The ROM will be moved.";
-                        break;
-                    case RepStatus.Rename:
-                        text = "The ROM is needed here, but has the incorrect name. The ROM will be renamed.";
-                        break;
-                    case RepStatus.Incomplete:
-                        text = "This is a ROM that could be fixed, but will not be because it is part of an incomplete set.";
-                        break;
-
-                    default:
-                        text = "";
-                        break;
-                }
-
-                label.Text = text;
+                label.Text = UiStrings.GetString(displayList[i].ToString()) ?? "";
                 Controls.Add(label);
             }
 

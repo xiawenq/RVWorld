@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -1784,4 +1784,27 @@
         AAAAAAAAAAAAAAAAAAAAAAAA
 </value>
   </data>
+  <data name="Missing" xml:space="preserve"><value>This ROM is missing.</value></data>
+  <data name="MissingNew" xml:space="preserve"><value>This ROM is new and has not been reported found yet. (DatVault members only feature.)</value></data>
+  <data name="MissingMIA" xml:space="preserve"><value>This ROM is known to be private or missing in action (MIA).</value></data>
+  <data name="Correct" xml:space="preserve"><value>This ROM is Correct.</value></data>
+  <data name="CorrectMIA" xml:space="preserve"><value>The ROM was known to be MIA (Missing In Action), but you found it. (Good Job!)</value></data>
+  <data name="NotCollected" xml:space="preserve"><value>The ROM is not collected here because it belongs in the parent or primary deduped set.</value></data>
+  <data name="UnNeeded" xml:space="preserve"><value>The ROM is not needed here because it belongs in the parent or primary deduped set.</value></data>
+  <data name="Unknown" xml:space="preserve"><value>The ROM is not needed here. Use 'Find Fixes' to see what should be done with the ROM.</value></data>
+  <data name="InToSort" xml:space="preserve"><value>The ROM is in a ToSort directory.</value></data>
+  <data name="Corrupt" xml:space="preserve"><value>This file is corrupt.</value></data>
+  <data name="UnScanned" xml:space="preserve"><value>The file could not be scanned. The file could be locked or have incompatible permissions.</value></data>
+  <data name="Ignore" xml:space="preserve"><value>The file matches an ignore rule.</value></data>
+  <data name="CanBeFixed" xml:space="preserve"><value>The ROM is missing here, but it's available elsewhere. The ROM will be fixed.</value></data>
+  <data name="CanBeFixedMIA" xml:space="preserve"><value>The MIA ROM is missing here, but it's available elsewhere. The ROM will be fixed.</value></data>
+  <data name="MoveToSort" xml:space="preserve"><value>The ROM is not needed here, but a copy isn't located elsewhere. The ROM will be moved to the Primary ToSort.</value></data>
+  <data name="Delete" xml:space="preserve"><value>The ROM is not needed here, but a copy is located elsewhere. The ROM will be deleted.</value></data>
+  <data name="NeededForFix" xml:space="preserve"><value>The ROM is not needed here, but it's needed elsewhere. The ROM will be moved.</value></data>
+  <data name="Rename" xml:space="preserve"><value>The ROM is needed here, but has the incorrect name. The ROM will be renamed.</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>This is a ROM that could be fixed, but will not be because it is part of an incomplete set.</value></data>
+  <data name="WindowTitle" xml:space="preserve"><value>Icon Key to ROM Status</value></data>
+  <data name="BasicStatuses" xml:space="preserve"><value>Basic Statuses</value></data>
+  <data name="FixStatuses" xml:space="preserve"><value>Fix Statuses</value></data>
+  <data name="ProblemStatuses" xml:space="preserve"><value>Problem Statuses</value></data>
 </root>

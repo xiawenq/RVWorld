@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -1784,4 +1784,8 @@
         AAAAAAAAAAAAAAAAAAAAAAAA
 </value>
   </data>
+  <data name="WindowTitle" xml:space="preserve"><value>RomVault Error report</value></data>
+  <data name="ExitButton" xml:space="preserve"><value>Exit</value></data>
+  <data name="SendingReport" xml:space="preserve"><value>Sending Error Message to RomVault.Com</value></data>
+  <data name="ReportDisabled" xml:space="preserve"><value>You have opted out of sending this Crash Report</value></data>
 </root>

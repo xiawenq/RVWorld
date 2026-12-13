@@ -12,11 +12,16 @@ namespace ROMVault
 {
     public partial class FrmShowError : Form
     {
+        private static readonly System.ComponentModel.ComponentResourceManager UiStrings = new System.ComponentModel.ComponentResourceManager(typeof(FrmShowError));
+
         public FrmShowError()
         {
             InitializeComponent();
+            Text = UiStrings.GetString("WindowTitle");
+            button1.Text = UiStrings.GetString("ExitButton");
+            label1.Text = UiStrings.GetString("SendingReport");
             if (Settings.rvSettings.DoNotReportFeedback)
-                label1.Text = "You have opted out of sending this Crash Report";
+                label1.Text = UiStrings.GetString("ReportDisabled");
         }
 
         public void settype(string s)

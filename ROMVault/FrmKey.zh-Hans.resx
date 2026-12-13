@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Missing" xml:space="preserve"><value>此 ROM 缺失。</value></data>
+  <data name="MissingNew" xml:space="preserve"><value>此 ROM 为新增项，尚未报告找到。（仅限 DatVault 会员。）</value></data>
+  <data name="MissingMIA" xml:space="preserve"><value>此 ROM 已知为私有或失踪（MIA）。</value></data>
+  <data name="Correct" xml:space="preserve"><value>此 ROM 正确。</value></data>
+  <data name="CorrectMIA" xml:space="preserve"><value>此 ROM 曾被认为失踪（MIA），但现已找到。</value></data>
+  <data name="NotCollected" xml:space="preserve"><value>此处不收集此 ROM，因为它属于父集合或去重后的主集合。</value></data>
+  <data name="UnNeeded" xml:space="preserve"><value>此处不需要此 ROM，因为它属于父集合或去重后的主集合。</value></data>
+  <data name="Unknown" xml:space="preserve"><value>此处不需要此 ROM。请通过“查找修复方案”查看处理方式。</value></data>
+  <data name="InToSort" xml:space="preserve"><value>此 ROM 位于待整理目录。</value></data>
+  <data name="Corrupt" xml:space="preserve"><value>此文件已损坏。</value></data>
+  <data name="UnScanned" xml:space="preserve"><value>无法扫描此文件，可能被占用或权限不足。</value></data>
+  <data name="Ignore" xml:space="preserve"><value>此文件符合忽略规则。</value></data>
+  <data name="CanBeFixed" xml:space="preserve"><value>此处缺少 ROM，但可在其他位置找到，将进行修复。</value></data>
+  <data name="CanBeFixedMIA" xml:space="preserve"><value>此处缺少 MIA ROM，但可在其他位置找到，将进行修复。</value></data>
+  <data name="MoveToSort" xml:space="preserve"><value>此处不需要此 ROM，且其他位置没有副本；将移到主待整理目录。</value></data>
+  <data name="Delete" xml:space="preserve"><value>此处不需要此 ROM，且其他位置已有副本；将被删除。</value></data>
+  <data name="NeededForFix" xml:space="preserve"><value>此处不需要此 ROM，但其他位置需要；将移动此 ROM。</value></data>
+  <data name="Rename" xml:space="preserve"><value>此处需要此 ROM，但名称不正确；将重命名。</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>此 ROM 可以修复，但所在集合不完整，因此不会修复。</value></data>
+  <data name="WindowTitle" xml:space="preserve"><value>ROM 状态图例</value></data>
+  <data name="BasicStatuses" xml:space="preserve"><value>基本状态</value></data>
+  <data name="FixStatuses" xml:space="preserve"><value>修复状态</value></data>
+  <data name="ProblemStatuses" xml:space="preserve"><value>问题状态</value></data>
+</root>

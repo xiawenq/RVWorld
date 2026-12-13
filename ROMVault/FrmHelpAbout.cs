@@ -12,11 +12,13 @@ namespace ROMVault
 {
     public partial class FrmHelpAbout : Form
     {
+        private static readonly System.ComponentModel.ComponentResourceManager UiStrings = new System.ComponentModel.ComponentResourceManager(typeof(FrmHelpAbout));
+
         public FrmHelpAbout()
         {
             InitializeComponent();
-            Text = "Version " + Program.strVersion + " : " + Application.StartupPath;
-            lblVersion.Text = "Version " + Program.strVersion;
+            Text = string.Format(UiStrings.GetString("WindowTitle"), Program.strVersion, Application.StartupPath);
+            lblVersion.Text = string.Format(UiStrings.GetString("VersionLabel"), Program.strVersion);
         }
 
         private void label1_Click(object sender, EventArgs e)

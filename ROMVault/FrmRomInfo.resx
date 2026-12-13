@@ -1784,4 +1784,9 @@
         AAAAAAAAAAAAAAAAAAAAAAAA
 </value>
   </data>
+  <data name="WindowTitle" xml:space="preserve"><value>Rom Occurrence list</value></data>
+  <data name="NotGot" xml:space="preserve"><value>NotGot</value></data>
+  <data name="Got" xml:space="preserve"><value>Got</value></data>
+  <data name="Corrupt" xml:space="preserve"><value>Corrupt</value></data>
+  <data name="FileLocked" xml:space="preserve"><value>FileLocked</value></data>
 </root>

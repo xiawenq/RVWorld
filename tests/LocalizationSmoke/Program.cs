@@ -163,6 +163,7 @@ internal static class Program
         }
         else
             Assert(snapshot == _referenceSnapshot, language + " 样本扫描或修复候选状态与英文不一致");
+        TestAuxiliaryForms(language, settings);
         string repaired = TestRepair(language, workingDirectory, settings);
         if (_referenceRepairedSnapshot == null)
             _referenceRepairedSnapshot = repaired;
@@ -241,6 +242,52 @@ internal static class Program
             Directory.CreateDirectory(Path.GetDirectoryName(target));
             File.Copy(Path.Combine(_fixtureDirectory, relative), target);
         }
+    }
+
+    private static void TestAuxiliaryForms(string language, object settings)
+    {
+        bool chinese = language == "zh-Hans";
+        Type keyType = _app.GetType("ROMVault.FrmKey", true);
+        using (Form key = (Form)Activator.CreateInstance(keyType))
+        {
+            Assert(key.Text == (chinese ? "ROM 状态图例" : "Icon Key to ROM Status"), language + " 图例标题错误");
+            keyType.GetMethod("FrmKey_Load", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(key, new object[] { key, EventArgs.Empty });
+            Assert(Find<Label>(key, "label0").Text == (chinese ? "此 ROM 正确。" : "This ROM is Correct."), language + " 图例状态错误");
+            for (int i = 0; i < 19; i++)
+                Assert(!string.IsNullOrWhiteSpace(Find<Label>(key, "label" + i).Text), language + " 图例状态为空：" + i);
+            Assert(Find<Label>(key, "label9").Bottom <= Find<Label>(key, "LabelFix").Top &&
+                Find<Label>(key, "LabelFix").Bottom <= Find<Label>(key, "label10").Top, language + " 基本状态分组错误");
+            Assert(Find<Label>(key, "label16").Bottom <= Find<Label>(key, "LabelProblem").Top &&
+                Find<Label>(key, "LabelProblem").Bottom <= Find<Label>(key, "label17").Top, language + " 修复状态分组错误");
+        }
+        Type infoType = _app.GetType("ROMVault.FrmRomInfo", true);
+        using (Form info = (Form)Activator.CreateInstance(infoType))
+        {
+            object missing = FindDatFile(Root(), "missing.bin");
+            Assert((bool)infoType.GetMethod("SetRom").Invoke(info, new[] { missing }), language + " 无法显示 ROM 来源");
+            string text = Find<TextBox>(info, "textBox1").Text;
+            Assert(info.Text == (chinese ? "ROM 出现位置" : "Rom Occurrence list"), language + " ROM 信息标题错误");
+            Assert(text.Contains((chinese ? "缺失" : "NotGot") + " | "), language + " ROM 信息状态错误");
+            Assert(text.Contains((string)missing.GetType().GetProperty("FullName").GetValue(missing)), language + " ROM 信息路径发生变化");
+        }
+        Type aboutType = _app.GetType("ROMVault.FrmHelpAbout", true);
+        using (Form about = (Form)Activator.CreateInstance(aboutType))
+        {
+            Assert(about.Text.StartsWith(chinese ? "版本 " : "Version ", StringComparison.Ordinal), language + " 关于窗口标题错误");
+            Assert(about.Text.Contains(Application.StartupPath), language + " 关于窗口路径发生变化");
+        }
+        Type errorType = _app.GetType("ROMVault.FrmShowError", true);
+        foreach (bool disabled in new[] { false, true })
+        {
+            _settingsType.GetField("DoNotReportFeedback").SetValue(settings, disabled);
+            using Form error = (Form)Activator.CreateInstance(errorType);
+            Assert(Find<Button>(error, "button1").Text == (chinese ? "退出" : "Exit"), language + " 错误窗口按钮错误");
+            string expected = disabled
+                ? (chinese ? "已选择不发送此崩溃报告" : "You have opted out of sending this Crash Report")
+                : (chinese ? "正在向 RomVault.Com 发送错误报告" : "Sending Error Message to RomVault.Com");
+            Assert(Find<Label>(error, "label1").Text == expected, language + " 错误报告隐私提示错误");
+        }
+        _settingsType.GetField("DoNotReportFeedback").SetValue(settings, false);
     }
 
     private static string TestRealFixture(string language, string fixture)
