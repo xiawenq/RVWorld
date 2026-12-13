@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="SettingsErrorTitle" xml:space="preserve"><value>Error Reading Settings</value></data>
+  <data name="AlreadyRunning" xml:space="preserve"><value>You cannot run two copies of the same instance of RomVault.</value></data>
+  <data name="AlreadyRunningTitle" xml:space="preserve"><value>You are already running RomVault</value></data>
+  <data name="DuplicateIntro" xml:space="preserve"><value>Multiple DAT rules / directory mappings exist for the following paths:</value></data>
+  <data name="DuplicateDatRules" xml:space="preserve"><value>DAT Rules:</value></data>
+  <data name="DuplicateDirMappings" xml:space="preserve"><value>Directory Mappings:</value></data>
+  <data name="DuplicateHelp" xml:space="preserve"><value>The first instance of any duplicate rule will be used. Unused duplicates will be removed on the next configuration save.</value></data>
+</root>

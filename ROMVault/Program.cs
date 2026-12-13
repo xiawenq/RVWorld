@@ -16,6 +16,7 @@ namespace ROMVault
 {
     internal static class Program
     {
+        private static readonly System.ComponentModel.ComponentResourceManager UiStrings = new System.ComponentModel.ComponentResourceManager(typeof(Program));
         private static readonly Version Version = Assembly.GetEntryAssembly().GetName().Version;
         public static string strVersion;
 
@@ -41,16 +42,16 @@ namespace ROMVault
 
             Settings.checkdirs();
             Settings.rvSettings = new Settings();
-            Settings.rvSettings = Settings.SetDefaults(out string errorReadingSettings);
+            Settings.rvSettings = Settings.SetDefaultsWithDiagnostics(out SettingsDiagnostics diagnostics);
 
             // 旧配置和不支持的语言回退到英文，保留系统的数字、日期和排序规则。
-            CultureInfo ui = CultureInfo.GetCultureInfo(Settings.rvSettings.UILanguage == "zh-Hans" ? "zh-Hans" : "en");
+            CultureInfo ui = GetUiCulture(Settings.rvSettings.UILanguage);
             CultureInfo.DefaultThreadCurrentUICulture = ui;
             Thread.CurrentThread.CurrentUICulture = ui;
             CoreText.UICulture = ui;
 
-            if (!string.IsNullOrWhiteSpace(errorReadingSettings))
-                MessageBox.Show(errorReadingSettings, "Error Reading Settings", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            if (diagnostics.HasDuplicates)
+                MessageBox.Show(FormatSettingsDiagnostics(diagnostics), UiStrings.GetString("SettingsErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Error);
 
 
             if (args.Length == 1 && args[0] == "sam")
@@ -83,7 +84,7 @@ namespace ROMVault
             mutex = new Mutex(true, appName, out bool createdNew);
             if (!createdNew)
             {
-                DialogResult res = MessageBox.Show($"You cannot run two copies of the same instance of RomVault.", $"You are already running RomVault", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                MessageBox.Show(UiStrings.GetString("AlreadyRunning"), UiStrings.GetString("AlreadyRunningTitle"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 return;
             }
 
@@ -115,6 +116,23 @@ namespace ROMVault
             Application.Run(frmMain);
 
             RomVaultCore.ReportError.Close();
+        }
+
+        internal static CultureInfo GetUiCulture(string language)
+        {
+            return CultureInfo.GetCultureInfo(language == "zh-Hans" ? "zh-Hans" : "en");
+        }
+
+        internal static string FormatSettingsDiagnostics(SettingsDiagnostics diagnostics)
+        {
+            if (!diagnostics.HasDuplicates)
+                return "";
+            string message = UiStrings.GetString("DuplicateIntro") + "\n\n";
+            if (diagnostics.HasDatDuplicates)
+                message += UiStrings.GetString("DuplicateDatRules") + "\n" + string.Join("\n", diagnostics.DuplicateDatRules) + "\n\n\n";
+            if (diagnostics.HasDirDuplicates)
+                message += UiStrings.GetString("DuplicateDirMappings") + "\n" + string.Join("\n", diagnostics.DuplicateDirMappings) + "\n\n\n";
+            return message + UiStrings.GetString("DuplicateHelp");
         }
 
         public static void ShowErrorForm(string message)

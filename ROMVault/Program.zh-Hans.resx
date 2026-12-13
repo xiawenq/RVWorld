@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="SettingsErrorTitle" xml:space="preserve"><value>读取设置时出错</value></data>
+  <data name="AlreadyRunning" xml:space="preserve"><value>无法同时运行同一 RomVault 实例的两个副本。</value></data>
+  <data name="AlreadyRunningTitle" xml:space="preserve"><value>RomVault 已在运行</value></data>
+  <data name="DuplicateIntro" xml:space="preserve"><value>以下路径存在重复的 DAT 规则或目录映射：</value></data>
+  <data name="DuplicateDatRules" xml:space="preserve"><value>DAT 规则：</value></data>
+  <data name="DuplicateDirMappings" xml:space="preserve"><value>目录映射：</value></data>
+  <data name="DuplicateHelp" xml:space="preserve"><value>将使用每条重复规则的第一项，并在下次保存配置时移除其余项。</value></data>
+</root>

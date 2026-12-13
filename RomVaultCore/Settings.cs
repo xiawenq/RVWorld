@@ -152,7 +152,14 @@ namespace RomVaultCore
 
         public static Settings SetDefaults(out string errorMessage)
         {
-            errorMessage = "";
+            Settings settings = SetDefaultsWithDiagnostics(out SettingsDiagnostics diagnostics);
+            errorMessage = diagnostics.ToEnglishMessage();
+            return settings;
+        }
+
+        public static Settings SetDefaultsWithDiagnostics(out SettingsDiagnostics diagnostics)
+        {
+            diagnostics = new SettingsDiagnostics();
 
             Settings ret = ReadConfig();
             if (ret == null)
@@ -187,14 +194,13 @@ namespace RomVaultCore
             }
             ret.DatRules.Sort();
 
-            string repeatDatRules = "";
             for (int i = 0; i < ret.DatRules.Count - 1; i++)
             {
                 if (i + 1 >= ret.DatRules.Count)
                     break;
                 if (ret.DatRules[i].DirKey == ret.DatRules[i + 1].DirKey)
                 {
-                    repeatDatRules += ret.DatRules[i].DirKey + "\n";
+                    diagnostics.DuplicateDatRules.Add(ret.DatRules[i].DirKey);
                     ret.DatRules.RemoveAt(i + 1);
                     i--;
                 }
@@ -215,38 +221,18 @@ namespace RomVaultCore
             }
             ret.DirMappings.Sort();
 
-            string repeatDirMappings = "";
             for (int i = 0; i < ret.DirMappings.Count - 1; i++)
             {
                 if (i + 1 >= ret.DirMappings.Count)
                     break;
                 if (ret.DirMappings[i].DirKey == ret.DirMappings[i + 1].DirKey)
                 {
-                    repeatDirMappings += ret.DirMappings[i].DirKey + "\n";
+                    diagnostics.DuplicateDirMappings.Add(ret.DirMappings[i].DirKey);
                     ret.DirMappings.RemoveAt(i + 1);
                     i--;
                 }
             }
 
-            if (!string.IsNullOrWhiteSpace(repeatDatRules) || !string.IsNullOrWhiteSpace(repeatDirMappings))
-            {
-                errorMessage += "Multiple DAT rules / directory mappings exist for the following paths:\n\n";
-            }
-
-            if (!string.IsNullOrWhiteSpace(repeatDatRules))
-            {
-                errorMessage += "DAT Rules:\n";
-                errorMessage += repeatDatRules + "\n\n";
-            }
-            if (!string.IsNullOrWhiteSpace(repeatDirMappings))
-            {
-                errorMessage += "Directory Mappings:\n";
-                errorMessage += repeatDirMappings + "\n\n";
-            }
-            if (!string.IsNullOrWhiteSpace(errorMessage))
-            {
-                errorMessage += "The first instance of any duplicate rule will be used. Unused duplicates will be removed on the next configuration save.";
-            }
             return ret;
         }
 

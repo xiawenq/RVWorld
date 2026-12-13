@@ -51,6 +51,7 @@ internal static class Program
             Application.SetCompatibleTextRenderingDefault(false);
 
             TestOldConfig();
+            TestSettingsDiagnostics();
             TestCoreDefaultLanguage();
             TestArchiveErrorText();
             string english = TestLanguage("en", "Set DAT Rules", "Uncompressed", "Update DATs");
@@ -95,6 +96,51 @@ internal static class Program
         using StringReader oldConfig = new StringReader("<Settings />");
         object settings = serializer.Deserialize(oldConfig);
         Assert((string)_settingsType.GetField("UILanguage").GetValue(settings) == "en", "旧配置未回退到英文");
+    }
+
+    private static void TestSettingsDiagnostics()
+    {
+        string directory = Path.Combine(_testDirectory, "duplicate-config");
+        Directory.CreateDirectory(directory);
+        Directory.SetCurrentDirectory(directory);
+        _settingsType.GetMethod("checkdirs").Invoke(null, null);
+        object settings = _settingsType.GetMethod("SetDefaults").Invoke(null, new object[] { null });
+        IList rules = (IList)_settingsType.GetField("DatRules").GetValue(settings);
+        IList mappings = (IList)_settingsType.GetField("DirMappings").GetValue(settings);
+        rules.Add(rules[0]);
+        mappings.Add(mappings[0]);
+        using (FileStream file = File.Create(Path.Combine("config", "RomVault3cfg.xml")))
+            new XmlSerializer(_settingsType).Serialize(file, settings);
+
+        object[] legacyArgs = { null };
+        object legacy = _settingsType.GetMethod("SetDefaults").Invoke(null, legacyArgs);
+        string expected = "Multiple DAT rules / directory mappings exist for the following paths:\n\n" +
+            "DAT Rules:\nRomVault\n\n\nDirectory Mappings:\nRomVault\n\n\n" +
+            "The first instance of any duplicate rule will be used. Unused duplicates will be removed on the next configuration save.";
+        Assert((string)legacyArgs[0] == expected, "命令行重复配置诊断的英文内容发生变化");
+        Assert(((IList)_settingsType.GetField("DatRules").GetValue(legacy)).Count == 1 &&
+            ((IList)_settingsType.GetField("DirMappings").GetValue(legacy)).Count == 1, "重复配置未按原规则去重");
+
+        object[] diagnosticArgs = { null };
+        object typed = _settingsType.GetMethod("SetDefaultsWithDiagnostics").Invoke(null, diagnosticArgs);
+        object diagnostics = diagnosticArgs[0];
+        Assert(((IList)_settingsType.GetField("DatRules").GetValue(typed)).Count == 1 &&
+            ((IList)_settingsType.GetField("DirMappings").GetValue(typed)).Count == 1, "界面配置去重结果与命令行不一致");
+        Type program = _app.GetType("ROMVault.Program", true);
+        MethodInfo format = program.GetMethod("FormatSettingsDiagnostics", BindingFlags.Static | BindingFlags.NonPublic);
+        MethodInfo getCulture = program.GetMethod("GetUiCulture", BindingFlags.Static | BindingFlags.NonPublic);
+        foreach ((string input, string output) in new[] { ("zh-Hans", "zh-Hans"), ("en", "en"), ("zh-CN", "en"), ("unknown-language", "en") })
+            Assert(((CultureInfo)getCulture.Invoke(null, new object[] { input })).Name == output, "界面语言回退错误：" + input);
+        Assert(((CultureInfo)getCulture.Invoke(null, new object[] { null })).Name == "en", "空界面语言未回退英文");
+        foreach (string language in new[] { "en", "zh-Hans", "fr-FR" })
+        {
+            Thread.CurrentThread.CurrentUICulture = CultureInfo.GetCultureInfo(language);
+            string message = (string)format.Invoke(null, new[] { diagnostics });
+            if (language == "zh-Hans")
+                Assert(message.Contains("DAT 规则：\nRomVault") && message.Contains("目录映射：\nRomVault"), "中文重复配置诊断或路径错误");
+            else
+                Assert(message == expected, language + " 重复配置诊断未回退到原英文");
+        }
     }
 
     private static void TestCoreDefaultLanguage()
