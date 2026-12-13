@@ -33,7 +33,7 @@ namespace RomVaultCore.FixFile
                 }
 
 
-                Report.ReportProgress(new bgwText("Fixing Files"));
+                Report.ReportProgress(new bgwText(CoreText.Get("FixingFiles")));
 
                 int totalFixes = 0;
                 int totalFixed = 0;
@@ -63,9 +63,9 @@ namespace RomVaultCore.FixFile
                     }
                 }
 
-                Report.ReportProgress(new bgwText("Updating Cache"));
+                Report.ReportProgress(new bgwText(CoreText.Get("UpdateCache")));
                 DB.Write();
-                Report.ReportProgress(new bgwText("Complete"));
+                Report.ReportProgress(new bgwText(CoreText.Get("Complete")));
 
                 Report.Set(null);
             }
@@ -73,10 +73,10 @@ namespace RomVaultCore.FixFile
             {
                 ReportError.UnhandledExceptionHandler(exc);
 
-                Report.ReportProgress(new bgwText("Updating Cache"));
+                Report.ReportProgress(new bgwText(CoreText.Get("UpdateCache")));
 
                 DB.Write();
-                Report.ReportProgress(new bgwText("Complete"));
+                Report.ReportProgress(new bgwText(CoreText.Get("Complete")));
 
 
                 Report.Set(null);
@@ -254,10 +254,10 @@ namespace RomVaultCore.FixFile
                     ReportError.Show($"{errorMessage}\n{returnCode}\n");
                     break;
                 case ReturnCode.FindFixesMissingFileGroups:
-                    ReportError.Show("You Need to Find Fixes before Fixing.");
+                    ReportError.Show(CoreText.Get("FindFixesRequired"));
                     break;
                 case ReturnCode.FindFixesInvalidStatus:
-                    ReportError.Show("You Need to Find Fixes before Fixing. (Incorrect File Status's found for fixing.)");
+                    ReportError.Show(CoreText.Get("FindFixesInvalidStatus"));
                     break;
                 case ReturnCode.SourceCheckSumMismatch:
                 case ReturnCode.DestinationCheckSumMismatch:
@@ -268,7 +268,7 @@ namespace RomVaultCore.FixFile
                     ReportError.Show(errorMessage);
                     break;
                 case ReturnCode.ToSortNotFound:
-                    ReportError.Show("Your Primary ToSort directory could not be found.");
+                    ReportError.Show(CoreText.Get("PrimaryToSortMissing"));
                     break;
                 default:
                     ReportError.UnhandledExceptionHandler($"Unknown result type: {returnCode}\n{errorMessage}\n");

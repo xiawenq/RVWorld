@@ -42,4 +42,8 @@
   <data name="MergeMissingFiles" xml:space="preserve"><value>正在合并缺失文件列表</value></data>
   <data name="FindFixes" xml:space="preserve"><value>正在查找修复方案</value></data>
   <data name="FindFixesComplete" xml:space="preserve"><value>完成（不同文件数：{0}）</value></data>
+  <data name="FixingFiles" xml:space="preserve"><value>正在修复文件</value></data>
+  <data name="FindFixesRequired" xml:space="preserve"><value>修复前请先查找修复方案。</value></data>
+  <data name="FindFixesInvalidStatus" xml:space="preserve"><value>修复前请先查找修复方案。（文件状态不适合修复。）</value></data>
+  <data name="PrimaryToSortMissing" xml:space="preserve"><value>找不到主待整理目录。</value></data>
 </root>

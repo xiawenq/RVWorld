@@ -1,6 +1,6 @@
 # 本地化运行验证
 
-这是无第三方测试包的 Windows 桌面程序，加载已经构建的 `ROMVault38.dll` 和卫星资源。它在独立目录中检查旧配置、语言回退、界面文字和规则持久化；使用自制样本验证 DAT 哈希、Level2 扫描、缓存恢复及修复候选，并比较各语言下的文件状态。不会使用实际 ROM。
+这是无第三方测试包的 Windows 桌面程序，加载已经构建的 `ROMVault38.dll` 和卫星资源。它在独立目录中检查旧配置、语言回退、界面文字和规则持久化；使用自制样本验证 DAT 哈希、Level2 扫描、缓存恢复、修复候选及实际修复，比较各语言下的文件状态和修复后内容。
 
 用装有 Python 3 和 .NET 10 Windows SDK 的环境构建，先在空目录生成样本，然后传入应用构建目录、测试输出目录和样本目录：
 
@@ -11,7 +11,7 @@ python tests\fixtures\create_synthetic_set.py C:\rv-fixture
 tests\LocalizationSmoke\bin\Release\net10.0-windows\LocalizationSmoke.exe <应用构建目录> <测试输出目录> C:\rv-fixture
 ```
 
-第二个目录下每次创建随机子目录，测试会复制样本并生成配置；原始样本和应用目录不会被修改。应用必须先构建，且构建目录内包含 `zh-Hans` 卫星程序集。
+第二个目录下每次创建随机子目录，测试会复制样本、生成配置并修改副本；实际修复前会检查整个文件树及配置路径都在该隔离目录内。原始样本和应用目录不会被修改。应用必须先构建，且构建目录内包含 `zh-Hans` 卫星程序集。
 
 在本工作区的 macOS + CrossOver 环境中，也可在工作区根目录运行 `OUT_MAC="$PWD/out/i18n-branch" ./rv-smoke.sh`。脚本使用 `romvault` 容器，可通过 `BOTTLE` 指定其他容器。
 

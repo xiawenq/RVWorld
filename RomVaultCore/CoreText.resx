@@ -42,4 +42,8 @@
   <data name="MergeMissingFiles" xml:space="preserve"><value>Merging in missing file list</value></data>
   <data name="FindFixes" xml:space="preserve"><value>Finding Fixes</value></data>
   <data name="FindFixesComplete" xml:space="preserve"><value>Complete (Unique Files {0})</value></data>
+  <data name="FixingFiles" xml:space="preserve"><value>Fixing Files</value></data>
+  <data name="FindFixesRequired" xml:space="preserve"><value>You Need to Find Fixes before Fixing.</value></data>
+  <data name="FindFixesInvalidStatus" xml:space="preserve"><value>You Need to Find Fixes before Fixing. (Incorrect File Status's found for fixing.)</value></data>
+  <data name="PrimaryToSortMissing" xml:space="preserve"><value>Your Primary ToSort directory could not be found.</value></data>
 </root>

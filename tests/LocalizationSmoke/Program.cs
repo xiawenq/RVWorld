@@ -4,8 +4,10 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Globalization;
 using System.IO;
+using System.IO.Compression;
 using System.Reflection;
 using System.Runtime.Loader;
+using System.Security.Cryptography;
 using System.Text.Json;
 using System.Threading;
 using System.Windows.Forms;
@@ -22,6 +24,7 @@ internal static class Program
     private static readonly List<string> ProgressMessages = new List<string>();
     private static readonly List<string> WorkerErrors = new List<string>();
     private static string _referenceSnapshot;
+    private static string _referenceRepairedSnapshot;
 
     [STAThread]
     private static int Main(string[] args)
@@ -42,6 +45,8 @@ internal static class Program
             Type reportError = _core.GetType("RomVaultCore.ReportError", true);
             reportError.GetField("ErrorForm").SetValue(null, Delegate.CreateDelegate(
                 reportError.GetNestedType("ShowError"), typeof(Program).GetMethod(nameof(RecordError), BindingFlags.Static | BindingFlags.NonPublic)));
+            reportError.GetField("Dialog").SetValue(null, Delegate.CreateDelegate(
+                reportError.GetNestedType("MessageDialog"), typeof(Program).GetMethod(nameof(RecordDialog), BindingFlags.Static | BindingFlags.NonPublic)));
             Application.SetCompatibleTextRenderingDefault(false);
 
             TestOldConfig();
@@ -58,6 +63,7 @@ internal static class Program
             }
             Console.WriteLine("通过：旧配置、资源回退、自制样本导入和扫描、查找修复、界面选项及规则持久化");
             Console.WriteLine("独立测试数据：" + _testDirectory);
+            Console.WriteLine("本地化回归全部完成");
             return 0;
         }
         catch (Exception error)
@@ -157,6 +163,11 @@ internal static class Program
         }
         else
             Assert(snapshot == _referenceSnapshot, language + " 样本扫描或修复候选状态与英文不一致");
+        string repaired = TestRepair(language, workingDirectory, settings);
+        if (_referenceRepairedSnapshot == null)
+            _referenceRepairedSnapshot = repaired;
+        else
+            Assert(repaired == _referenceRepairedSnapshot, language + " 修复后的文件状态与英文不一致");
 
         using (Form parent = new Form())
         {
@@ -278,7 +289,7 @@ internal static class Program
         return TreeSnapshot();
     }
 
-    private static void RunWorker(MethodInfo method)
+    private static void RunWorker(MethodInfo method, bool expectFinished = true)
     {
         Type workerType = _core.GetType("RomVaultCore.ThreadWorker", true);
         Delegate start = Delegate.CreateDelegate(_core.GetType("RomVaultCore.WorkerStart", true), method);
@@ -289,8 +300,63 @@ internal static class Program
         ProgressMessages.Clear();
         WorkerErrors.Clear();
         workerType.GetMethod("Start").Invoke(worker, null);
-        Assert((bool)workerType.GetField("Finished").GetValue(worker), method.Name + " 未完成");
+        if (expectFinished)
+            Assert((bool)workerType.GetField("Finished").GetValue(worker), method.Name + " 未完成");
         Assert(WorkerErrors.Count == 0, method.Name + " 报错：" + string.Join("; ", WorkerErrors));
+    }
+
+    private static string TestRepair(string language, string directory, object settings)
+    {
+        string isolatedRoot = Path.GetFullPath(directory).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
+        Assert(isolatedRoot.StartsWith(_testDirectory + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase), "修复测试目录不在隔离区内");
+        AssertTreePaths(Root(), isolatedRoot, true);
+        foreach (string field in new[] { "DatRoot", "CacheFile" })
+            Assert(Path.GetFullPath((string)_settingsType.GetField(field).GetValue(settings)).StartsWith(isolatedRoot, StringComparison.OrdinalIgnoreCase), "配置路径不在隔离区内：" + field);
+        _settingsType.GetField("DoNotReportFeedback").SetValue(settings, true);
+        RunWorker(_core.GetType("RomVaultCore.FixFile.Fix", true).GetMethod("PerformFixes"), false);
+        string completed = language == "zh-Hans" ? "完成" : "Complete";
+        Assert(ProgressMessages.Contains(completed), language + " 修复未正常完成：" + string.Join(", ", ProgressMessages));
+        Assert(Counts() == "2|1|1", language + " 修复后计数错误：" + Counts());
+        using JsonDocument manifest = JsonDocument.Parse(File.ReadAllText(Path.Combine(directory, "synthetic-manifest.json")));
+        JsonElement expected = manifest.RootElement.GetProperty("expected");
+        AssertZipSha(Path.Combine(directory, "RomRoot", "Synthetic", "missing.zip"), "missing.bin",
+            expected.GetProperty("missing").GetProperty("sha1").GetString());
+        AssertZipSha(Path.Combine(directory, "RomRoot", "Synthetic", "present.zip"), "present.bin",
+            expected.GetProperty("present").GetProperty("sha1").GetString());
+        AssertZipSha(Path.Combine(directory, "ToSort", "Synthetic", "damaged.zip"), "damaged.bin",
+            manifest.RootElement.GetProperty("damaged_actual").GetProperty("sha1").GetString());
+        Assert(!File.Exists(Path.Combine(directory, "RomRoot", "Synthetic", "damaged.zip")), language + " 错误内容未从原目录移走");
+        Assert(!File.Exists(Path.Combine(directory, "ToSort", "alternate-name.bin")), language + " 修复来源未按预期移动");
+        Type scanner = _core.GetType("RomVaultCore.Scanner.FileScanning", true);
+        RunWorker(scanner.GetMethod("ScanFiles"));
+        Assert(Counts() == "2|1|1", language + " 修复后重扫计数错误：" + Counts());
+        Console.WriteLine(language + "：修复后 2 项正确、1 项缺失，修复内容与移出的错误内容均已校验");
+        return TreeSnapshot();
+    }
+
+    private static void AssertZipSha(string archivePath, string filename, string expected)
+    {
+        Assert(File.Exists(archivePath), "找不到 ZIP：" + archivePath);
+        using ZipArchive archive = ZipFile.OpenRead(archivePath);
+        ZipArchiveEntry entry = archive.GetEntry(filename);
+        Assert(entry != null && archive.Entries.Count == 1, "ZIP 成员错误：" + archivePath);
+        using Stream content = entry.Open();
+        using SHA1 sha1 = SHA1.Create();
+        string actual = BitConverter.ToString(sha1.ComputeHash(content)).Replace("-", "");
+        Assert(actual.Equals(expected, StringComparison.OrdinalIgnoreCase), "ZIP 内文件内容不匹配：" + archivePath);
+    }
+
+    private static void AssertTreePaths(object node, string isolatedRoot, bool isRoot)
+    {
+        Type type = node.GetType();
+        if (!isRoot)
+        {
+            string fullName = (string)type.GetProperty("FullName").GetValue(node);
+            Assert(Path.GetFullPath(fullName).StartsWith(isolatedRoot, StringComparison.OrdinalIgnoreCase), "文件树路径不在隔离区内：" + fullName);
+        }
+        int count = (int)type.GetProperty("ChildCount").GetValue(node);
+        for (int i = 0; i < count; i++)
+            AssertTreePaths(type.GetMethod("Child").Invoke(node, new object[] { i }), isolatedRoot, false);
     }
 
     private static object Root()
@@ -367,9 +433,12 @@ internal static class Program
             ProgressMessages.Add((string)value.GetType().GetProperty("Text").GetValue(value));
         if (value != null && value.GetType().FullName == "RomVaultCore.bgwShowError")
             WorkerErrors.Add((string)value.GetType().GetProperty("error").GetValue(value));
+        if (value != null && value.GetType().FullName == "RomVaultCore.bgwShowFixError")
+            WorkerErrors.Add((string)value.GetType().GetProperty("FixError").GetValue(value));
     }
 
     private static void RecordError(string message) => WorkerErrors.Add(message);
+    private static void RecordDialog(string text, string caption) => WorkerErrors.Add(caption + ": " + text);
 
     private static T Find<T>(Control parent, string name) where T : Control
     {
