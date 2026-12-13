@@ -61,6 +61,9 @@ internal static class Program
                 string realChinese = TestRealFixture("zh-Hans", args[3]);
                 Assert(realEnglish == realChinese, "真实样本的中英文扫描结果不一致");
             }
+            string fullDat = Environment.GetEnvironmentVariable("RV_FBNEO_FULL_FIXTURE");
+            if (!string.IsNullOrEmpty(fullDat))
+                TestFullDat(fullDat);
             string archives = Environment.GetEnvironmentVariable("RV_ARCHIVE_FIXTURE");
             if (!string.IsNullOrEmpty(archives))
                 TestArchiveFormats(archives);
@@ -425,6 +428,75 @@ internal static class Program
                 Console.WriteLine(name + " 扫描：头部 SHA1=" + headerSha1 + "，已验证=" + verifiedSha1);
             }
         }
+    }
+
+    private static void TestFullDat(string fixture)
+    {
+        string directory = Path.Combine(_testDirectory, "FBNeo-full");
+        Directory.CreateDirectory(directory);
+        foreach (string relative in new[] { @"DatRoot\fbneo-full.dat", @"RomRoot\1941.zip", "real-manifest.json" })
+        {
+            string target = Path.Combine(directory, relative);
+            Directory.CreateDirectory(Path.GetDirectoryName(target));
+            File.Copy(Path.Combine(fixture, relative), target);
+        }
+        Directory.CreateDirectory(Path.Combine(directory, "ToSort"));
+        Directory.SetCurrentDirectory(directory);
+        CultureInfo ui = CultureInfo.GetCultureInfo("zh-Hans");
+        CultureInfo.DefaultThreadCurrentUICulture = ui;
+        Thread.CurrentThread.CurrentUICulture = ui;
+        _core.GetType("RomVaultCore.CoreText", true).GetProperty("UICulture").SetValue(null, ui);
+        _settingsType.GetMethod("checkdirs").Invoke(null, null);
+        object[] defaultsArgs = { null };
+        object settings = _settingsType.GetMethod("SetDefaults").Invoke(null, defaultsArgs);
+        Assert(string.IsNullOrEmpty((string)defaultsArgs[0]), "完整 DAT 默认配置产生意外错误");
+        _settingsType.GetField("rvSettings").SetValue(null, settings);
+        _core.GetType("RomVaultCore.RepairStatus", true).GetMethod("InitStatusCheck").Invoke(null, null);
+        _core.GetType("RomVaultCore.RvDB.DB", true).GetMethod("Read").Invoke(null, new object[] { null });
+        var timer = System.Diagnostics.Stopwatch.StartNew();
+        RunWorker(_core.GetType("RomVaultCore.ReadDat.DatUpdate", true).GetMethod("UpdateDat"));
+        string imported = Counts();
+        string[] importedCounts = imported.Split('|');
+        Assert(importedCounts[0] == "0" && int.Parse(importedCounts[1], CultureInfo.InvariantCulture) > 19 && importedCounts[2] == "0",
+            "完整 DAT 导入统计错误：" + imported);
+        Type scanner = _core.GetType("RomVaultCore.Scanner.FileScanning", true);
+        scanner.GetField("EScanLevel").SetValue(null, Enum.Parse(_core.GetType("RomVaultCore.EScanLevel", true), "Level2"));
+        RunWorker(scanner.GetMethod("ScanFiles"));
+        timer.Stop();
+        string scanned = Counts();
+        string[] scannedCounts = scanned.Split('|');
+        Assert(scannedCounts[0] == "19" && int.Parse(scannedCounts[1], CultureInfo.InvariantCulture) == int.Parse(importedCounts[1], CultureInfo.InvariantCulture) - 19 && scannedCounts[2] == "0",
+            "完整 DAT 扫描统计错误：" + scanned);
+        object archive = FindNamedNode(Root(), "1941.zip");
+        Assert(archive != null, "完整 DAT 中找不到 1941.zip；统计：" + Counts());
+        using JsonDocument manifest = JsonDocument.Parse(File.ReadAllText("real-manifest.json"));
+        int count = 0;
+        foreach (JsonProperty entry in manifest.RootElement.GetProperty("members").EnumerateObject())
+        {
+            object node = FindDatFile(archive, entry.Name);
+            Assert(node != null, "完整 DAT 中找不到 1941 成员：" + entry.Name);
+            Type type = node.GetType();
+            Assert(type.GetProperty("RepStatus").GetValue(node).ToString() == "Correct", "完整 DAT 中的成员状态错误：" + entry.Name);
+            Assert(Convert.ToUInt64(type.GetField("Size").GetValue(node)) == entry.Value.GetProperty("size").GetUInt64(), "完整 DAT 中的成员大小错误：" + entry.Name);
+            Assert(Hash(node, "CRC").Equals(entry.Value.GetProperty("crc").GetString(), StringComparison.OrdinalIgnoreCase), "完整 DAT 中的成员 CRC 错误：" + entry.Name);
+            count++;
+        }
+        Assert(count == 19, "完整 DAT 的 1941 成员数错误");
+        Console.WriteLine("完整 FBNeo DAT：导入 " + imported + "，扫描 " + scanned + "，1941 的 19 个成员正确；用时 " + timer.ElapsedMilliseconds + " 毫秒");
+    }
+
+    private static object FindNamedNode(object node, string name)
+    {
+        Type type = node.GetType();
+        if (string.Equals((string)type.GetField("Name").GetValue(node), name, StringComparison.OrdinalIgnoreCase))
+            return node;
+        int count = (int)type.GetProperty("ChildCount").GetValue(node);
+        for (int i = 0; i < count; i++)
+        {
+            object result = FindNamedNode(type.GetMethod("Child").Invoke(node, new object[] { i }), name);
+            if (result != null) return result;
+        }
+        return null;
     }
 
     private static void RunWorker(MethodInfo method, bool expectFinished = true)

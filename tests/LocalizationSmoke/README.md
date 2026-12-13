@@ -17,4 +17,6 @@ tests\LocalizationSmoke\bin\Release\net10.0-windows\LocalizationSmoke.exe <应�
 
 可选真实样本：设置 `REAL_DATA_ROOT=/Volumes/data/arcade-pool-overflow/testdata` 后运行同一命令。脚本只读原 DAT 和 `1941.zip`，生成单游戏 DAT 和 ZIP 副本，核对原始 ZIP 的 SHA256，并在两个独立副本中比较中英文 Level2 扫描结果。真实 ROM 和提取的 DAT 不应提交到仓库或分发。
 
+再设置 `REAL_FULL_DAT=1` 可额外复制并导入完整 FBNeo Arcade DAT，然后扫描唯一放入的 `1941.zip`；检查导入总数的变化及 19 个成员，并在测试前后对比原 DAT、ZIP 与副本。这项检查需要额外空间，默认关闭。
+
 若系统提供 `7z`，脚本还会生成 ZIP/7Z 格式样本，检查正常数据的哈希以及损坏数据的浅扫、深扫和不支持方法。设置 `REAL_DATA_ROOT` 时会复制四个 CHD 演示样本，验证头部、深检、坏签名及构造的父盘依赖；未设置时会跳过 CHD 部分。
