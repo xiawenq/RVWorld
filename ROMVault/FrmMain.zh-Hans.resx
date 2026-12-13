@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="tsmUpdateDATs.Text" xml:space="preserve"><value>更新 DAT</value></data>
+  <data name="updateNewDATsToolStripMenuItem.Text" xml:space="preserve"><value>更新新增的 DAT</value></data>
+  <data name="updateAllDATsToolStripMenuItem.Text" xml:space="preserve"><value>刷新全部 DAT</value></data>
+  <data name="tsmScanROMs.Text" xml:space="preserve"><value>扫描 ROM</value></data>
+  <data name="tsmScanLevel1.Text" xml:space="preserve"><value>仅扫描勾选目录中新 ROM 的文件头</value></data>
+  <data name="tsmScanLevel2.Text" xml:space="preserve"><value>完整校验勾选目录中的新 ROM</value></data>
+  <data name="tsmScanLevel3.Text" xml:space="preserve"><value>重新完整校验勾选目录中的全部 ROM</value></data>
+  <data name="tsmFindFixes.Text" xml:space="preserve"><value>查找修复方案</value></data>
+  <data name="FixROMsToolStripMenuItem.Text" xml:space="preserve"><value>修复 ROM</value></data>
+  <data name="reportsToolStripMenuItem.Text" xml:space="preserve"><value>报告</value></data>
+  <data name="fixDatReportToolStripMenuItem.Text" xml:space="preserve"><value>生成修复 DAT 报告</value></data>
+  <data name="fullReportToolStripMenuItem.Text" xml:space="preserve"><value>完整报告</value></data>
+  <data name="fixReportToolStripMenuItem.Text" xml:space="preserve"><value>修复报告</value></data>
+  <data name="settingsToolStripMenuItem.Text" xml:space="preserve"><value>设置</value></data>
+  <data name="romVaultSettingsToolStripMenuItem.Text" xml:space="preserve"><value>RomVault 设置</value></data>
+  <data name="directorySettingsToolStripMenuItem.Text" xml:space="preserve"><value>目录 DAT 规则</value></data>
+  <data name="directoryMappingsToolStripMenuItem.Text" xml:space="preserve"><value>目录映射</value></data>
+  <data name="addToSortToolStripMenuItem.Text" xml:space="preserve"><value>添加 ToSort 目录</value></data>
+  <data name="helpToolStripMenuItem.Text" xml:space="preserve"><value>帮助</value></data>
+  <data name="torrentZipToolStripMenuItem.Text" xml:space="preserve"><value>Structured Archive Maker（归档工具）</value></data>
+  <data name="colorKeyToolStripMenuItem.Text" xml:space="preserve"><value>图标说明</value></data>
+  <data name="visitHelpWikiToolStripMenuItem.Text" xml:space="preserve"><value>访问帮助 Wiki</value></data>
+  <data name="whatsNewToolStripMenuItem.Text" xml:space="preserve"><value>更新内容</value></data>
+  <data name="aboutRomVaultToolStripMenuItem.Text" xml:space="preserve"><value>关于 RomVault</value></data>
+  <data name="Scan" xml:space="preserve"><value>扫描</value></data>
+  <data name="ScanQuick" xml:space="preserve"><value>快速扫描（仅文件头）</value></data>
+  <data name="ScanFull" xml:space="preserve"><value>完整扫描（全部重新扫描）</value></data>
+  <data name="DatRules" xml:space="preserve"><value>设置目录 DAT 规则</value></data>
+  <data name="Mappings" xml:space="preserve"><value>设置目录映射</value></data>
+  <data name="Directory" xml:space="preserve"><value>打开目录</value></data>
+  <data name="SaveFix" xml:space="preserve"><value>保存修复 DAT</value></data>
+  <data name="SaveFull" xml:space="preserve"><value>保存完整 DAT</value></data>
+  <data name="ResetCorrupt" xml:space="preserve"><value>重置损坏标记以便重新扫描</value></data>
+  <data name="OpenToSort" xml:space="preserve"><value>打开 ToSort 目录</value></data>
+  <data name="Primary" xml:space="preserve"><value>设为主 ToSort 目录</value></data>
+  <data name="Cache" xml:space="preserve"><value>设为缓存 ToSort 目录</value></data>
+  <data name="FileOnly" xml:space="preserve"><value>将 ToSort 设为仅文件模式</value></data>
+  <data name="ClearFileOnly" xml:space="preserve"><value>取消 ToSort 仅文件模式</value></data>
+  <data name="Remove" xml:space="preserve"><value>移除</value></data>
+  <data name="Up" xml:space="preserve"><value>上移</value></data>
+  <data name="Down" xml:space="preserve"><value>下移</value></data>
+  <data name="Parent" xml:space="preserve"><value>打开上级目录</value></data>
+  <data name="Dir2Dat" xml:space="preserve"><value>从目录生成 DAT</value></data>
+  <data name="Launch" xml:space="preserve"><value>启动模拟器</value></data>
+  <data name="OpenDir" xml:space="preserve"><value>打开目录</value></data>
+  <data name="OpenZip" xml:space="preserve"><value>打开 ZIP</value></data>
+  <data name="Open7Zip" xml:space="preserve"><value>打开 7Zip</value></data>
+</root>

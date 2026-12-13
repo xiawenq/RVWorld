@@ -29,6 +29,8 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmSettings));
+            lblLanguage = new System.Windows.Forms.Label();
+            cboLanguage = new System.Windows.Forms.ComboBox();
             label1 = new System.Windows.Forms.Label();
             lblDATRoot = new System.Windows.Forms.Label();
             btnDAT = new System.Windows.Forms.Button();
@@ -83,7 +85,7 @@
             label1.Name = "label1";
             label1.Size = new System.Drawing.Size(55, 13);
             label1.TabIndex = 0;
-            label1.Text = "DATRoot:";
+            resources.ApplyResources(label1, "label1");
             // 
             // lblDATRoot
             // 
@@ -103,7 +105,7 @@
             btnDAT.Name = "btnDAT";
             btnDAT.Size = new System.Drawing.Size(44, 24);
             btnDAT.TabIndex = 6;
-            btnDAT.Text = "Set";
+            resources.ApplyResources(btnDAT, "btnDAT");
             btnDAT.UseVisualStyleBackColor = true;
             btnDAT.Click += BtnDatClick;
             // 
@@ -114,7 +116,7 @@
             btnOK.Name = "btnOK";
             btnOK.Size = new System.Drawing.Size(89, 23);
             btnOK.TabIndex = 9;
-            btnOK.Text = "OK";
+            resources.ApplyResources(btnOK, "btnOK");
             btnOK.UseVisualStyleBackColor = true;
             btnOK.Click += BtnOkClick;
             // 
@@ -125,7 +127,7 @@
             btnCancel.Name = "btnCancel";
             btnCancel.Size = new System.Drawing.Size(89, 23);
             btnCancel.TabIndex = 10;
-            btnCancel.Text = "Cancel";
+            resources.ApplyResources(btnCancel, "btnCancel");
             btnCancel.UseVisualStyleBackColor = true;
             btnCancel.Click += BtnCancelClick;
             // 
@@ -145,7 +147,7 @@
             label4.Name = "label4";
             label4.Size = new System.Drawing.Size(348, 67);
             label4.TabIndex = 13;
-            label4.Text = "Filenames not to remove:\r\n- One rule per line\r\n- Basic rules support * and ? wildcards\r\n- Regex rules must start with regex:'\r\n- Scanning Ignore rules must start with 'ignore:'";
+            resources.ApplyResources(label4, "label4");
             // 
             // cboFixLevel
             // 
@@ -164,7 +166,7 @@
             label3.Name = "label3";
             label3.Size = new System.Drawing.Size(66, 13);
             label3.TabIndex = 17;
-            label3.Text = "Fixing Level:";
+            resources.ApplyResources(label3, "label3");
             // 
             // chkDebugLogs
             // 
@@ -173,7 +175,7 @@
             chkDebugLogs.Name = "chkDebugLogs";
             chkDebugLogs.Size = new System.Drawing.Size(131, 17);
             chkDebugLogs.TabIndex = 18;
-            chkDebugLogs.Text = "Enable Debug logging";
+            resources.ApplyResources(chkDebugLogs, "chkDebugLogs");
             chkDebugLogs.UseVisualStyleBackColor = true;
             // 
             // chkCacheSaveTimer
@@ -183,7 +185,7 @@
             chkCacheSaveTimer.Name = "chkCacheSaveTimer";
             chkCacheSaveTimer.Size = new System.Drawing.Size(154, 17);
             chkCacheSaveTimer.TabIndex = 19;
-            chkCacheSaveTimer.Text = "Save Cache on timer every";
+            resources.ApplyResources(chkCacheSaveTimer, "chkCacheSaveTimer");
             chkCacheSaveTimer.UseVisualStyleBackColor = true;
             // 
             // upTime
@@ -204,7 +206,7 @@
             label5.Name = "label5";
             label5.Size = new System.Drawing.Size(44, 13);
             label5.TabIndex = 21;
-            label5.Text = "Minutes";
+            resources.ApplyResources(label5, "label5");
             // 
             // chkDoubleCheckDelete
             // 
@@ -213,7 +215,7 @@
             chkDoubleCheckDelete.Name = "chkDoubleCheckDelete";
             chkDoubleCheckDelete.Size = new System.Drawing.Size(262, 17);
             chkDoubleCheckDelete.TabIndex = 22;
-            chkDoubleCheckDelete.Text = "Double check file exists elsewhere before deleting";
+            resources.ApplyResources(chkDoubleCheckDelete, "chkDoubleCheckDelete");
             chkDoubleCheckDelete.UseVisualStyleBackColor = true;
             // 
             // chkDetailedReporting
@@ -223,7 +225,7 @@
             chkDetailedReporting.Name = "chkDetailedReporting";
             chkDetailedReporting.Size = new System.Drawing.Size(243, 17);
             chkDetailedReporting.TabIndex = 25;
-            chkDetailedReporting.Text = "Show detailed actions in Fixing Status window";
+            resources.ApplyResources(chkDetailedReporting, "chkDetailedReporting");
             chkDetailedReporting.UseVisualStyleBackColor = true;
             // 
             // chkSendFoundMIA
@@ -233,7 +235,7 @@
             chkSendFoundMIA.Name = "chkSendFoundMIA";
             chkSendFoundMIA.Size = new System.Drawing.Size(165, 17);
             chkSendFoundMIA.TabIndex = 27;
-            chkSendFoundMIA.Text = "Send Found MIA notifications";
+            resources.ApplyResources(chkSendFoundMIA, "chkSendFoundMIA");
             chkSendFoundMIA.UseVisualStyleBackColor = true;
             chkSendFoundMIA.CheckedChanged += chkSendFoundMIA_CheckedChanged;
             // 
@@ -244,7 +246,7 @@
             chkSendFoundMIAAnon.Name = "chkSendFoundMIAAnon";
             chkSendFoundMIAAnon.Size = new System.Drawing.Size(115, 17);
             chkSendFoundMIAAnon.TabIndex = 28;
-            chkSendFoundMIAAnon.Text = "Send anonymously";
+            resources.ApplyResources(chkSendFoundMIAAnon, "chkSendFoundMIAAnon");
             chkSendFoundMIAAnon.UseVisualStyleBackColor = true;
             // 
             // chkDeleteOldCueFiles
@@ -254,7 +256,7 @@
             chkDeleteOldCueFiles.Name = "chkDeleteOldCueFiles";
             chkDeleteOldCueFiles.Size = new System.Drawing.Size(208, 17);
             chkDeleteOldCueFiles.TabIndex = 30;
-            chkDeleteOldCueFiles.Text = "Delete previous Cue file zips in ToSort ";
+            resources.ApplyResources(chkDeleteOldCueFiles, "chkDeleteOldCueFiles");
             chkDeleteOldCueFiles.UseVisualStyleBackColor = true;
             // 
             // label2
@@ -264,7 +266,7 @@
             label2.Name = "label2";
             label2.Size = new System.Drawing.Size(102, 13);
             label2.TabIndex = 37;
-            label2.Text = "Max ZSTD workers:";
+            resources.ApplyResources(label2, "label2");
             // 
             // label7
             // 
@@ -273,7 +275,7 @@
             label7.Name = "label7";
             label7.Size = new System.Drawing.Size(83, 13);
             label7.TabIndex = 39;
-            label7.Text = "Default 7Z type:";
+            resources.ApplyResources(label7, "label7");
             // 
             // cbo7zStruct
             // 
@@ -300,7 +302,7 @@
             chkDarkMode.Name = "chkDarkMode";
             chkDarkMode.Size = new System.Drawing.Size(166, 17);
             chkDarkMode.TabIndex = 42;
-            chkDarkMode.Text = "Dark Mode (Restart required.)";
+            resources.ApplyResources(chkDarkMode, "chkDarkMode");
             chkDarkMode.UseVisualStyleBackColor = true;
             // 
             // chkDoNotReportFeedback
@@ -310,7 +312,7 @@
             chkDoNotReportFeedback.Name = "chkDoNotReportFeedback";
             chkDoNotReportFeedback.Size = new System.Drawing.Size(136, 17);
             chkDoNotReportFeedback.TabIndex = 43;
-            chkDoNotReportFeedback.Text = "Do not report feedback";
+            resources.ApplyResources(chkDoNotReportFeedback, "chkDoNotReportFeedback");
             chkDoNotReportFeedback.UseVisualStyleBackColor = true;
             // 
             // lblMIADays
@@ -320,7 +322,7 @@
             lblMIADays.Name = "lblMIADays";
             lblMIADays.Size = new System.Drawing.Size(165, 13);
             lblMIADays.TabIndex = 45;
-            lblMIADays.Text = "Consider files MIA if unfound after";
+            resources.ApplyResources(lblMIADays, "lblMIADays");
             // 
             // upMIADays
             // 
@@ -338,7 +340,7 @@
             chkShowNewMIA.Name = "chkShowNewMIA";
             chkShowNewMIA.Size = new System.Drawing.Size(180, 17);
             chkShowNewMIA.TabIndex = 47;
-            chkShowNewMIA.Text = "Enable Newly Missing rom status";
+            resources.ApplyResources(chkShowNewMIA, "chkShowNewMIA");
             chkShowNewMIA.UseVisualStyleBackColor = true;
             // 
             // lblDays
@@ -348,7 +350,7 @@
             lblDays.Name = "lblDays";
             lblDays.Size = new System.Drawing.Size(29, 13);
             lblDays.TabIndex = 48;
-            lblDays.Text = "days";
+            resources.ApplyResources(lblDays, "lblDays");
             // 
             // grpCoreSettings
             // 
@@ -370,7 +372,7 @@
             grpCoreSettings.Size = new System.Drawing.Size(547, 333);
             grpCoreSettings.TabIndex = 49;
             grpCoreSettings.TabStop = false;
-            grpCoreSettings.Text = "Core Settings:";
+            resources.ApplyResources(grpCoreSettings, "grpCoreSettings");
             // 
             // grpCompression
             // 
@@ -384,7 +386,7 @@
             grpCompression.Size = new System.Drawing.Size(547, 73);
             grpCompression.TabIndex = 50;
             grpCompression.TabStop = false;
-            grpCompression.Text = "Compression:";
+            resources.ApplyResources(grpCompression, "grpCompression");
             // 
             // grpMIA
             // 
@@ -400,7 +402,7 @@
             grpMIA.Size = new System.Drawing.Size(547, 99);
             grpMIA.TabIndex = 51;
             grpMIA.TabStop = false;
-            grpMIA.Text = "MIA:";
+            resources.ApplyResources(grpMIA, "grpMIA");
             // 
             // grpDatVault
             // 
@@ -415,7 +417,7 @@
             grpDatVault.Size = new System.Drawing.Size(547, 64);
             grpDatVault.TabIndex = 52;
             grpDatVault.TabStop = false;
-            grpDatVault.Text = "DatVault:";
+            resources.ApplyResources(grpDatVault, "grpDatVault");
             // 
             // btnValidate
             // 
@@ -424,7 +426,7 @@
             btnValidate.Name = "btnValidate";
             btnValidate.Size = new System.Drawing.Size(89, 23);
             btnValidate.TabIndex = 41;
-            btnValidate.Text = "Validate Online";
+            resources.ApplyResources(btnValidate, "btnValidate");
             btnValidate.UseVisualStyleBackColor = true;
             btnValidate.Click += btnValidate_Click;
             // 
@@ -460,7 +462,7 @@
             lblDatVaultKey.Name = "lblDatVaultKey";
             lblDatVaultKey.Size = new System.Drawing.Size(72, 13);
             lblDatVaultKey.TabIndex = 38;
-            lblDatVaultKey.Text = "DatVault Key:";
+            resources.ApplyResources(lblDatVaultKey, "lblDatVaultKey");
             // 
             // grpLogging
             // 
@@ -473,13 +475,31 @@
             grpLogging.Size = new System.Drawing.Size(547, 83);
             grpLogging.TabIndex = 53;
             grpLogging.TabStop = false;
-            grpLogging.Text = "Logging:";
-            // 
+            resources.ApplyResources(grpLogging, "grpLogging");
+            //
+            // lblLanguage
+            //
+            lblLanguage.AutoSize = true;
+            lblLanguage.Location = new System.Drawing.Point(12, 693);
+            lblLanguage.Name = "lblLanguage";
+            lblLanguage.TabIndex = 7;
+            resources.ApplyResources(lblLanguage, "lblLanguage");
+            //
+            // cboLanguage
+            //
+            cboLanguage.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            cboLanguage.Location = new System.Drawing.Point(180, 689);
+            cboLanguage.Name = "cboLanguage";
+            cboLanguage.Size = new System.Drawing.Size(145, 21);
+            cboLanguage.TabIndex = 8;
+            //
             // FrmSettings
             // 
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             BackColor = System.Drawing.SystemColors.Control;
             ClientSize = new System.Drawing.Size(568, 720);
+            Controls.Add(lblLanguage);
+            Controls.Add(cboLanguage);
             Controls.Add(grpLogging);
             Controls.Add(grpDatVault);
             Controls.Add(grpMIA);
@@ -492,7 +512,7 @@
             Icon = (System.Drawing.Icon)resources.GetObject("$this.Icon");
             Name = "FrmSettings";
             StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            Text = "RomVault Settings";
+            resources.ApplyResources(this, "$this");
             Load += FrmConfigLoad;
             ((System.ComponentModel.ISupportInitialize)upTime).EndInit();
             ((System.ComponentModel.ISupportInitialize)upMIADays).EndInit();
@@ -508,11 +528,14 @@
             grpLogging.ResumeLayout(false);
             grpLogging.PerformLayout();
             ResumeLayout(false);
+            PerformLayout();
 
         }
 
         #endregion
 
+        private System.Windows.Forms.Label lblLanguage;
+        private System.Windows.Forms.ComboBox cboLanguage;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label lblDATRoot;
         private System.Windows.Forms.Button btnDAT;

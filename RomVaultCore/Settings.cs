@@ -99,6 +99,9 @@ namespace RomVaultCore
         [XmlElement(ElementName = "Darkness", DataType = "boolean", IsNullable = false), DefaultValue(false)]
         public bool Darkness = false;
 
+        [DefaultValue("en")]
+        public string UILanguage = "en";
+
 
         [XmlElement(ElementName = "CheckCHDVersion", DataType = "boolean", IsNullable = false), DefaultValue(false)]
         public bool CheckCHDVersion = false;

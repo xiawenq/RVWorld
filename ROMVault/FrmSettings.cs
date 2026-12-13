@@ -9,30 +9,34 @@ using RomVaultCore;
 using RomVaultCore.Utils;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Windows.Forms;
 
 namespace ROMVault
 {
     public partial class FrmSettings : Form
     {
+        private static readonly ComponentResourceManager UiStrings = new ComponentResourceManager(typeof(FrmSettings));
+
         public FrmSettings()
         {
 
             InitializeComponent();
+            cboLanguage.Items.AddRange(new object[] { "English", "简体中文" });
 
             cboFixLevel.Items.Clear();
-            cboFixLevel.Items.Add("Level 1 - Fast copy Match on CRC");
-            cboFixLevel.Items.Add("Level 2 - Fast copy if SHA1 scanned");
-            cboFixLevel.Items.Add("Level 3 - Uncompress/Hash/Compress");
+            cboFixLevel.Items.Add(UiStrings.GetString("Fix1"));
+            cboFixLevel.Items.Add(UiStrings.GetString("Fix2"));
+            cboFixLevel.Items.Add(UiStrings.GetString("Fix3"));
 
-            cboCores.Items.Add("Auto");
+            cboCores.Items.Add(UiStrings.GetString("Auto"));
             for (int i = 1; i <= 64; i++)
                 cboCores.Items.Add(i.ToString());
 
-            cbo7zStruct.Items.Add("LZMA Solid - rv7z");
-            cbo7zStruct.Items.Add("LZMA Non-Solid");
-            cbo7zStruct.Items.Add("ZSTD Solid");
-            cbo7zStruct.Items.Add("ZSTD Non-Solid");
+            cbo7zStruct.Items.Add(UiStrings.GetString("LzmaSolid"));
+            cbo7zStruct.Items.Add(UiStrings.GetString("LzmaSeparate"));
+            cbo7zStruct.Items.Add(UiStrings.GetString("ZstdSolid"));
+            cbo7zStruct.Items.Add(UiStrings.GetString("ZstdSeparate"));
 
             if (Settings.rvSettings.Darkness)
                 Dark.dark.SetColors(this);
@@ -67,6 +71,7 @@ namespace ROMVault
             cboCores.SelectedIndex = Settings.rvSettings.zstdCompCount >= cboCores.Items.Count ? 0 : Settings.rvSettings.zstdCompCount;
             cbo7zStruct.SelectedIndex = Settings.rvSettings.sevenZDefaultStruct;
             chkDarkMode.Checked = Settings.rvSettings.Darkness;
+            cboLanguage.SelectedIndex = Settings.rvSettings.UILanguage == "zh-Hans" ? 1 : 0;
             chkDoNotReportFeedback.Checked = Settings.rvSettings.DoNotReportFeedback;
 
             upMIADays.Value = Settings.rvSettings.MIADays;
@@ -118,6 +123,7 @@ namespace ROMVault
 
             Settings.rvSettings.sevenZDefaultStruct = cbo7zStruct.SelectedIndex;
             Settings.rvSettings.Darkness = chkDarkMode.Checked;
+            Settings.rvSettings.UILanguage = cboLanguage.SelectedIndex == 1 ? "zh-Hans" : "en";
 
             Settings.rvSettings.DoNotReportFeedback = chkDoNotReportFeedback.Checked;
 
@@ -138,7 +144,7 @@ namespace ROMVault
             FolderBrowserDialog browse = new FolderBrowserDialog
             {
                 ShowNewFolderButton = true,
-                Description = "Select a folder for DAT Root",
+                Description = UiStrings.GetString("SelectDatRoot"),
                 RootFolder = Environment.SpecialFolder.MyComputer,
                 SelectedPath = Settings.rvSettings.DatRoot
             };
@@ -165,12 +171,12 @@ namespace ROMVault
         {
             if (string.IsNullOrWhiteSpace(txtDATVaultKey.Text))
             {
-                MessageBox.Show("Please enter a DATVault key.", "DATVault Key Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(UiStrings.GetString("MissingKey"), UiStrings.GetString("KeyTitle"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             bool res = ExtHelper.ValidateKey(txtDATVaultKey.Text);
-            MessageBox.Show((res ? "Valid" : "Invalid") + " Key", "DATVault Key Validation", MessageBoxButtons.OK, res ? MessageBoxIcon.Information : MessageBoxIcon.Error);
+            MessageBox.Show(UiStrings.GetString(res ? "KeyValid" : "KeyInvalid"), UiStrings.GetString("KeyTitle"), MessageBoxButtons.OK, res ? MessageBoxIcon.Information : MessageBoxIcon.Error);
         }
 
 

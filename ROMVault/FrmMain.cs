@@ -16,6 +16,7 @@ using RomVaultCore.Utils;
 using RVIO;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
 using System.Reflection;
@@ -30,6 +31,8 @@ namespace ROMVault
         private RvFile _clickedTree;
 
         #region FrmMainOpenClose
+
+        private static readonly ComponentResourceManager UiStrings = new ComponentResourceManager(typeof(FrmMain));
 
         public FrmMain()
         {
@@ -227,18 +230,18 @@ namespace ROMVault
         private void InitializeTreeMainMenu()
         {
             _mnuTreeMain = new ContextMenuStrip();
-            addMenuItem(_mnuTreeMain, "Scan", MnuScan, EScanLevel.Level2);
-            addMenuItem(_mnuTreeMain, "Scan Quick (Headers Only)", MnuScan, EScanLevel.Level1);
-            addMenuItem(_mnuTreeMain, "Scan Full (Complete Re-Scan)", MnuScan, EScanLevel.Level3);
-            addMenuItem(_mnuTreeMain, "Set Dir Dat Settings", MnuDirSettings);
-            addMenuItem(_mnuTreeMain, "Set Dir Mappings", MnuDirMappings);
+            addMenuItem(_mnuTreeMain, UiStrings.GetString("Scan"), MnuScan, EScanLevel.Level2);
+            addMenuItem(_mnuTreeMain, UiStrings.GetString("ScanQuick"), MnuScan, EScanLevel.Level1);
+            addMenuItem(_mnuTreeMain, UiStrings.GetString("ScanFull"), MnuScan, EScanLevel.Level3);
+            addMenuItem(_mnuTreeMain, UiStrings.GetString("DatRules"), MnuDirSettings);
+            addMenuItem(_mnuTreeMain, UiStrings.GetString("Mappings"), MnuDirMappings);
             _mnuTreeMain.Items.Add(new ToolStripSeparator());
-            _mnuOpen = addMenuItem(_mnuTreeMain, "Open Directory", MnuOpenClick);
-            addMenuItem(_mnuTreeMain, "Save fix DATs", MnuMakeFixDatClick);
-            addMenuItem(_mnuTreeMain, "Save full DAT", MnuMakeDatClick);
+            _mnuOpen = addMenuItem(_mnuTreeMain, UiStrings.GetString("Directory"), MnuOpenClick);
+            addMenuItem(_mnuTreeMain, UiStrings.GetString("SaveFix"), MnuMakeFixDatClick);
+            addMenuItem(_mnuTreeMain, UiStrings.GetString("SaveFull"), MnuMakeDatClick);
 
             if ((Settings.rvSettings.Permissions & 8) == 8)
-                addMenuItem(_mnuTreeMain, "Reset Corrupt for scanning", MnuResetCorruptClick);
+                addMenuItem(_mnuTreeMain, UiStrings.GetString("ResetCorrupt"), MnuResetCorruptClick);
         }
 
         private void MnuDirSettings(object sender, EventArgs e)
@@ -316,19 +319,19 @@ namespace ROMVault
         private void InitializeTreeToSortMenu()
         {
             _mnuTreeToSort = new ContextMenuStrip();
-            addMenuItem(_mnuTreeToSort, "Scan", MnuScan, EScanLevel.Level2);
-            addMenuItem(_mnuTreeToSort, "Scan Quick (Headers Only)", MnuScan, EScanLevel.Level1);
-            addMenuItem(_mnuTreeToSort, "Scan Full (Complete Re-Scan)", MnuScan, EScanLevel.Level3);
-            _mnuToSortOpen = addMenuItem(_mnuTreeToSort, "Open ToSort Directory", MnuToSortOpen);
+            addMenuItem(_mnuTreeToSort, UiStrings.GetString("Scan"), MnuScan, EScanLevel.Level2);
+            addMenuItem(_mnuTreeToSort, UiStrings.GetString("ScanQuick"), MnuScan, EScanLevel.Level1);
+            addMenuItem(_mnuTreeToSort, UiStrings.GetString("ScanFull"), MnuScan, EScanLevel.Level3);
+            _mnuToSortOpen = addMenuItem(_mnuTreeToSort, UiStrings.GetString("OpenToSort"), MnuToSortOpen);
             _mnuTreeToSort.Items.Add(new ToolStripSeparator());
-            _mnuToSortSetPrimary = addMenuItem(_mnuTreeToSort, "Set To Primary ToSort", MnuToSortSetPrimary);
-            _mnuToSortSetCache = addMenuItem(_mnuTreeToSort, "Set To Cache ToSort", MnuToSortSetCache);
-            _mnuToSortSetFileOnly = addMenuItem(_mnuTreeToSort, "Set To File Only ToSort", MnuToSortSetFileOnly);
-            _mnuToSortClearFileOnly = addMenuItem(_mnuTreeToSort, "Clear File Only ToSort", MnuToSortClearFileOnly);
-            _mnuToSortDelete = addMenuItem(_mnuTreeToSort, "Remove", MnuToSortDelete);
+            _mnuToSortSetPrimary = addMenuItem(_mnuTreeToSort, UiStrings.GetString("Primary"), MnuToSortSetPrimary);
+            _mnuToSortSetCache = addMenuItem(_mnuTreeToSort, UiStrings.GetString("Cache"), MnuToSortSetCache);
+            _mnuToSortSetFileOnly = addMenuItem(_mnuTreeToSort, UiStrings.GetString("FileOnly"), MnuToSortSetFileOnly);
+            _mnuToSortClearFileOnly = addMenuItem(_mnuTreeToSort, UiStrings.GetString("ClearFileOnly"), MnuToSortClearFileOnly);
+            _mnuToSortDelete = addMenuItem(_mnuTreeToSort, UiStrings.GetString("Remove"), MnuToSortDelete);
             _mnuTreeToSort.Items.Add(new ToolStripSeparator());
-            _mnuToSortUp = addMenuItem(_mnuTreeToSort, "Move Up", MnuToSortUp);
-            _mnuToSortDown = addMenuItem(_mnuTreeToSort, "Move Down", MnuToSortDown);
+            _mnuToSortUp = addMenuItem(_mnuTreeToSort, UiStrings.GetString("Up"), MnuToSortUp);
+            _mnuToSortDown = addMenuItem(_mnuTreeToSort, UiStrings.GetString("Down"), MnuToSortDown);
         }
 
         private void MnuToSortOpen(object sender, EventArgs e)
@@ -457,13 +460,13 @@ namespace ROMVault
         private void InitializeGameGridMenu()
         {
             _mnuGameGrid = new ContextMenuStrip();
-            _mnuGameScan1 = addMenuItem(null, "Scan Quick (Headers Only)", MnuGameScan, EScanLevel.Level1);
-            _mnuGameScan2 = addMenuItem(null, "Scan", MnuGameScan, EScanLevel.Level2);
-            _mnuGameScan3 = addMenuItem(null, "Scan Full (Complete Re-Scan)", MnuGameScan, EScanLevel.Level3);
-            _mnuOpenDir = addMenuItem(null, "Open Directory", MnuOpenDir);
-            _mnuOpenParentDir = addMenuItem(null, "Open Parent", MnuOpenParentDir);
-            _mnuDir2Dat = addMenuItem(null, "Dir2Dat", MnuDir2Dat);
-            _mnuLaunchEmulator = addMenuItem(null, "Launch Emulator", LaunchEmulator);
+            _mnuGameScan1 = addMenuItem(null, UiStrings.GetString("ScanQuick"), MnuGameScan, EScanLevel.Level1);
+            _mnuGameScan2 = addMenuItem(null, UiStrings.GetString("Scan"), MnuGameScan, EScanLevel.Level2);
+            _mnuGameScan3 = addMenuItem(null, UiStrings.GetString("ScanFull"), MnuGameScan, EScanLevel.Level3);
+            _mnuOpenDir = addMenuItem(null, UiStrings.GetString("Directory"), MnuOpenDir);
+            _mnuOpenParentDir = addMenuItem(null, UiStrings.GetString("Parent"), MnuOpenParentDir);
+            _mnuDir2Dat = addMenuItem(null, UiStrings.GetString("Dir2Dat"), MnuDir2Dat);
+            _mnuLaunchEmulator = addMenuItem(null, UiStrings.GetString("Launch"), LaunchEmulator);
         }
 
         private Point ControlLoc(Control c)
@@ -504,7 +507,7 @@ namespace ROMVault
                 if (Directory.Exists(folderPath))
                 {
                     found = true;
-                    _mnuOpenDir.Text = "Open Dir";
+                    _mnuOpenDir.Text = UiStrings.GetString("OpenDir");
                     _mnuGameGrid.Items.Add(_mnuOpenDir);
                 }
             }
@@ -516,10 +519,10 @@ namespace ROMVault
                 {
                     found = true;
                     if (thisGame.FileType == FileType.Zip)
-                        _mnuOpenDir.Text = "Open Zip";
+                        _mnuOpenDir.Text = UiStrings.GetString("OpenZip");
 
                     if (thisGame.FileType == FileType.SevenZip)
-                        _mnuOpenDir.Text = "Open 7Zip";
+                        _mnuOpenDir.Text = UiStrings.GetString("Open7Zip");
                     _mnuGameGrid.Items.Add(_mnuOpenDir);
                 }
             }
@@ -529,7 +532,7 @@ namespace ROMVault
                 if (Directory.Exists(parentPath))
                 {
                     found = true;
-                    _mnuOpenParentDir.Text = "Open Parent";
+                    _mnuOpenParentDir.Text = UiStrings.GetString("Parent");
                     _mnuGameGrid.Items.Add(_mnuOpenParentDir);
                 }
             }
@@ -1086,7 +1089,7 @@ namespace ROMVault
             {
                 if (!(item is ToolStripMenuItem menuItem))
                     continue;
-                if (menuItem.Text == "Help")
+                if (menuItem == helpToolStripMenuItem)
                     continue;
                 menuItem.Enabled = false;
             }

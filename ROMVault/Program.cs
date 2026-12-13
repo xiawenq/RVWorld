@@ -5,6 +5,7 @@ using RomVaultCore.RvDB;
 using RomVaultCore.Utils;
 using System;
 using System.Drawing;
+using System.Globalization;
 using System.IO;
 using System.Reflection;
 using System.Threading;
@@ -42,7 +43,10 @@ namespace ROMVault
             Settings.rvSettings = new Settings();
             Settings.rvSettings = Settings.SetDefaults(out string errorReadingSettings);
 
-
+            // 旧配置和不支持的语言回退到英文，保留系统的数字、日期和排序规则。
+            CultureInfo ui = CultureInfo.GetCultureInfo(Settings.rvSettings.UILanguage == "zh-Hans" ? "zh-Hans" : "en");
+            CultureInfo.DefaultThreadCurrentUICulture = ui;
+            Thread.CurrentThread.CurrentUICulture = ui;
 
             if (!string.IsNullOrWhiteSpace(errorReadingSettings))
                 MessageBox.Show(errorReadingSettings, "Error Reading Settings", MessageBoxButtons.OK, MessageBoxIcon.Error);

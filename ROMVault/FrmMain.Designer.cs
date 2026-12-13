@@ -310,14 +310,14 @@
             tsmUpdateDATs.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { updateNewDATsToolStripMenuItem, updateAllDATsToolStripMenuItem });
             tsmUpdateDATs.Name = "tsmUpdateDATs";
             tsmUpdateDATs.Size = new System.Drawing.Size(86, 20);
-            tsmUpdateDATs.Text = "Update DATs";
+            resources.ApplyResources(tsmUpdateDATs, "tsmUpdateDATs");
             // 
             // updateNewDATsToolStripMenuItem
             // 
             updateNewDATsToolStripMenuItem.Name = "updateNewDATsToolStripMenuItem";
             updateNewDATsToolStripMenuItem.ShortcutKeys = System.Windows.Forms.Keys.F5;
             updateNewDATsToolStripMenuItem.Size = new System.Drawing.Size(210, 22);
-            updateNewDATsToolStripMenuItem.Text = "Update New DATs";
+            resources.ApplyResources(updateNewDATsToolStripMenuItem, "updateNewDATsToolStripMenuItem");
             updateNewDATsToolStripMenuItem.Click += updateNewDATsToolStripMenuItem_Click;
             // 
             // updateAllDATsToolStripMenuItem
@@ -325,7 +325,7 @@
             updateAllDATsToolStripMenuItem.Name = "updateAllDATsToolStripMenuItem";
             updateAllDATsToolStripMenuItem.ShortcutKeys = System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.F5;
             updateAllDATsToolStripMenuItem.Size = new System.Drawing.Size(210, 22);
-            updateAllDATsToolStripMenuItem.Text = "Refresh All DATs";
+            resources.ApplyResources(updateAllDATsToolStripMenuItem, "updateAllDATsToolStripMenuItem");
             updateAllDATsToolStripMenuItem.Click += updateAllDATsToolStripMenuItem_Click;
             // 
             // tsmScanROMs
@@ -333,14 +333,14 @@
             tsmScanROMs.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { tsmScanLevel1, tsmScanLevel2, tsmScanLevel3 });
             tsmScanROMs.Name = "tsmScanROMs";
             tsmScanROMs.Size = new System.Drawing.Size(79, 20);
-            tsmScanROMs.Text = "Scan ROMs";
+            resources.ApplyResources(tsmScanROMs, "tsmScanROMs");
             // 
             // tsmScanLevel1
             // 
             tsmScanLevel1.Name = "tsmScanLevel1";
             tsmScanLevel1.ShortcutKeys = System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.F6;
             tsmScanLevel1.Size = new System.Drawing.Size(353, 22);
-            tsmScanLevel1.Text = "Scan ticked new ROMs headers only";
+            resources.ApplyResources(tsmScanLevel1, "tsmScanLevel1");
             tsmScanLevel1.Click += TsmScanLevel1Click;
             // 
             // tsmScanLevel2
@@ -348,7 +348,7 @@
             tsmScanLevel2.Name = "tsmScanLevel2";
             tsmScanLevel2.ShortcutKeys = System.Windows.Forms.Keys.F6;
             tsmScanLevel2.Size = new System.Drawing.Size(353, 22);
-            tsmScanLevel2.Text = "Scan ticked new ROMs with full hash check";
+            resources.ApplyResources(tsmScanLevel2, "tsmScanLevel2");
             tsmScanLevel2.Click += TsmScanLevel2Click;
             // 
             // tsmScanLevel3
@@ -356,7 +356,7 @@
             tsmScanLevel3.Name = "tsmScanLevel3";
             tsmScanLevel3.ShortcutKeys = System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.F6;
             tsmScanLevel3.Size = new System.Drawing.Size(353, 22);
-            tsmScanLevel3.Text = "ReScan All ticked ROMs with full hash check";
+            resources.ApplyResources(tsmScanLevel3, "tsmScanLevel3");
             tsmScanLevel3.Click += TsmScanLevel3Click;
             // 
             // tsmFindFixes
@@ -364,7 +364,7 @@
             tsmFindFixes.Name = "tsmFindFixes";
             tsmFindFixes.ShortcutKeys = System.Windows.Forms.Keys.F7;
             tsmFindFixes.Size = new System.Drawing.Size(70, 20);
-            tsmFindFixes.Text = "Find Fixes";
+            resources.ApplyResources(tsmFindFixes, "tsmFindFixes");
             tsmFindFixes.Click += TsmFindFixesClick;
             // 
             // FixROMsToolStripMenuItem
@@ -372,7 +372,7 @@
             FixROMsToolStripMenuItem.Name = "FixROMsToolStripMenuItem";
             FixROMsToolStripMenuItem.ShortcutKeys = System.Windows.Forms.Keys.F8;
             FixROMsToolStripMenuItem.Size = new System.Drawing.Size(68, 20);
-            FixROMsToolStripMenuItem.Text = "Fix ROMs";
+            resources.ApplyResources(FixROMsToolStripMenuItem, "FixROMsToolStripMenuItem");
             FixROMsToolStripMenuItem.Click += FixFilesToolStripMenuItemClick;
             // 
             // reportsToolStripMenuItem
@@ -380,14 +380,14 @@
             reportsToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { fixDatReportToolStripMenuItem, fullReportToolStripMenuItem, fixReportToolStripMenuItem });
             reportsToolStripMenuItem.Name = "reportsToolStripMenuItem";
             reportsToolStripMenuItem.Size = new System.Drawing.Size(59, 20);
-            reportsToolStripMenuItem.Text = "Reports";
+            resources.ApplyResources(reportsToolStripMenuItem, "reportsToolStripMenuItem");
             // 
             // fixDatReportToolStripMenuItem
             // 
             fixDatReportToolStripMenuItem.Name = "fixDatReportToolStripMenuItem";
             fixDatReportToolStripMenuItem.ShortcutKeys = System.Windows.Forms.Keys.F9;
             fixDatReportToolStripMenuItem.Size = new System.Drawing.Size(182, 22);
-            fixDatReportToolStripMenuItem.Text = "Fix Dat Report";
+            resources.ApplyResources(fixDatReportToolStripMenuItem, "fixDatReportToolStripMenuItem");
             fixDatReportToolStripMenuItem.Click += fixDatReportToolStripMenuItem_Click;
             // 
             // fullReportToolStripMenuItem
@@ -395,7 +395,7 @@
             fullReportToolStripMenuItem.Name = "fullReportToolStripMenuItem";
             fullReportToolStripMenuItem.ShortcutKeys = System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.F9;
             fullReportToolStripMenuItem.Size = new System.Drawing.Size(182, 22);
-            fullReportToolStripMenuItem.Text = "Full Report";
+            resources.ApplyResources(fullReportToolStripMenuItem, "fullReportToolStripMenuItem");
             fullReportToolStripMenuItem.Click += fullReportToolStripMenuItem_Click;
             // 
             // fixReportToolStripMenuItem
@@ -403,7 +403,7 @@
             fixReportToolStripMenuItem.Name = "fixReportToolStripMenuItem";
             fixReportToolStripMenuItem.ShortcutKeys = System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.F9;
             fixReportToolStripMenuItem.Size = new System.Drawing.Size(182, 22);
-            fixReportToolStripMenuItem.Text = "Fix Report";
+            resources.ApplyResources(fixReportToolStripMenuItem, "fixReportToolStripMenuItem");
             fixReportToolStripMenuItem.Click += fixReportToolStripMenuItem_Click;
             // 
             // settingsToolStripMenuItem
@@ -411,14 +411,14 @@
             settingsToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { romVaultSettingsToolStripMenuItem, directorySettingsToolStripMenuItem, directoryMappingsToolStripMenuItem });
             settingsToolStripMenuItem.Name = "settingsToolStripMenuItem";
             settingsToolStripMenuItem.Size = new System.Drawing.Size(61, 20);
-            settingsToolStripMenuItem.Text = "Settings";
+            resources.ApplyResources(settingsToolStripMenuItem, "settingsToolStripMenuItem");
             // 
             // romVaultSettingsToolStripMenuItem
             // 
             romVaultSettingsToolStripMenuItem.Name = "romVaultSettingsToolStripMenuItem";
             romVaultSettingsToolStripMenuItem.ShortcutKeys = System.Windows.Forms.Keys.F10;
             romVaultSettingsToolStripMenuItem.Size = new System.Drawing.Size(231, 22);
-            romVaultSettingsToolStripMenuItem.Text = "RomVault Settings";
+            resources.ApplyResources(romVaultSettingsToolStripMenuItem, "romVaultSettingsToolStripMenuItem");
             romVaultSettingsToolStripMenuItem.Click += RomVaultSettingsToolStripMenuItem_Click;
             // 
             // directorySettingsToolStripMenuItem
@@ -426,7 +426,7 @@
             directorySettingsToolStripMenuItem.Name = "directorySettingsToolStripMenuItem";
             directorySettingsToolStripMenuItem.ShortcutKeys = System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.F10;
             directorySettingsToolStripMenuItem.Size = new System.Drawing.Size(231, 22);
-            directorySettingsToolStripMenuItem.Text = "Directory Dat Rules";
+            resources.ApplyResources(directorySettingsToolStripMenuItem, "directorySettingsToolStripMenuItem");
             directorySettingsToolStripMenuItem.Click += DirectorySettingsToolStripMenuItem_Click;
             // 
             // directoryMappingsToolStripMenuItem
@@ -434,7 +434,7 @@
             directoryMappingsToolStripMenuItem.Name = "directoryMappingsToolStripMenuItem";
             directoryMappingsToolStripMenuItem.ShortcutKeys = System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.F10;
             directoryMappingsToolStripMenuItem.Size = new System.Drawing.Size(231, 22);
-            directoryMappingsToolStripMenuItem.Text = "Directory Mappings";
+            resources.ApplyResources(directoryMappingsToolStripMenuItem, "directoryMappingsToolStripMenuItem");
             directoryMappingsToolStripMenuItem.Click += directoryMappingsToolStripMenuItem_Click;
             // 
             // addToSortToolStripMenuItem
@@ -442,7 +442,7 @@
             addToSortToolStripMenuItem.Name = "addToSortToolStripMenuItem";
             addToSortToolStripMenuItem.ShortcutKeys = System.Windows.Forms.Keys.F11;
             addToSortToolStripMenuItem.Size = new System.Drawing.Size(78, 20);
-            addToSortToolStripMenuItem.Text = "Add ToSort";
+            resources.ApplyResources(addToSortToolStripMenuItem, "addToSortToolStripMenuItem");
             addToSortToolStripMenuItem.Click += AddToSortToolStripMenuItem_Click;
             // 
             // helpToolStripMenuItem
@@ -450,13 +450,13 @@
             helpToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { torrentZipToolStripMenuItem, colorKeyToolStripMenuItem, visitHelpWikiToolStripMenuItem, whatsNewToolStripMenuItem, aboutRomVaultToolStripMenuItem });
             helpToolStripMenuItem.Name = "helpToolStripMenuItem";
             helpToolStripMenuItem.Size = new System.Drawing.Size(44, 20);
-            helpToolStripMenuItem.Text = "Help";
+            resources.ApplyResources(helpToolStripMenuItem, "helpToolStripMenuItem");
             // 
             // torrentZipToolStripMenuItem
             // 
             torrentZipToolStripMenuItem.Name = "torrentZipToolStripMenuItem";
             torrentZipToolStripMenuItem.Size = new System.Drawing.Size(208, 22);
-            torrentZipToolStripMenuItem.Text = "Structured Archive Maker";
+            resources.ApplyResources(torrentZipToolStripMenuItem, "torrentZipToolStripMenuItem");
             torrentZipToolStripMenuItem.Click += torrentZipToolStripMenuItem_Click;
             // 
             // colorKeyToolStripMenuItem
@@ -464,21 +464,21 @@
             colorKeyToolStripMenuItem.Name = "colorKeyToolStripMenuItem";
             colorKeyToolStripMenuItem.ShortcutKeys = System.Windows.Forms.Keys.F1;
             colorKeyToolStripMenuItem.Size = new System.Drawing.Size(208, 22);
-            colorKeyToolStripMenuItem.Text = "Icon Key";
+            resources.ApplyResources(colorKeyToolStripMenuItem, "colorKeyToolStripMenuItem");
             colorKeyToolStripMenuItem.Click += colorKeyToolStripMenuItem_Click;
             // 
             // visitHelpWikiToolStripMenuItem
             // 
             visitHelpWikiToolStripMenuItem.Name = "visitHelpWikiToolStripMenuItem";
             visitHelpWikiToolStripMenuItem.Size = new System.Drawing.Size(208, 22);
-            visitHelpWikiToolStripMenuItem.Text = "Visit Help Wiki";
+            resources.ApplyResources(visitHelpWikiToolStripMenuItem, "visitHelpWikiToolStripMenuItem");
             visitHelpWikiToolStripMenuItem.Click += visitHelpWikiToolStripMenuItem_Click;
             // 
             // whatsNewToolStripMenuItem
             // 
             whatsNewToolStripMenuItem.Name = "whatsNewToolStripMenuItem";
             whatsNewToolStripMenuItem.Size = new System.Drawing.Size(208, 22);
-            whatsNewToolStripMenuItem.Text = "Whats New";
+            resources.ApplyResources(whatsNewToolStripMenuItem, "whatsNewToolStripMenuItem");
             whatsNewToolStripMenuItem.Click += whatsNewToolStripMenuItem_Click;
             // 
             // aboutRomVaultToolStripMenuItem
@@ -486,7 +486,7 @@
             aboutRomVaultToolStripMenuItem.Name = "aboutRomVaultToolStripMenuItem";
             aboutRomVaultToolStripMenuItem.ShortcutKeys = System.Windows.Forms.Keys.F12;
             aboutRomVaultToolStripMenuItem.Size = new System.Drawing.Size(208, 22);
-            aboutRomVaultToolStripMenuItem.Text = "About RomVault";
+            resources.ApplyResources(aboutRomVaultToolStripMenuItem, "aboutRomVaultToolStripMenuItem");
             aboutRomVaultToolStripMenuItem.Click += AboutRomVaultToolStripMenuItemClick;
             // 
             // dataGridViewImageColumn1

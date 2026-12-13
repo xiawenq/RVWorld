@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="label1.Text" xml:space="preserve"><value>DAT 根目录：</value></data>
+  <data name="btnDAT.Text" xml:space="preserve"><value>选择</value></data>
+  <data name="btnOK.Text" xml:space="preserve"><value>确定</value></data>
+  <data name="btnCancel.Text" xml:space="preserve"><value>取消</value></data>
+  <data name="label4.Text" xml:space="preserve"><value>不删除的文件名（每行一条规则）&#13;&#10;通配符用 * 和 ?，正则表达式以 regex: 开头。&#13;&#10;扫描时忽略的规则以 ignore: 开头。</value></data>
+  <data name="label3.Text" xml:space="preserve"><value>修复级别：</value></data>
+  <data name="chkDebugLogs.Text" xml:space="preserve"><value>启用调试日志</value></data>
+  <data name="chkCacheSaveTimer.Text" xml:space="preserve"><value>定时保存缓存，间隔</value></data>
+  <data name="label5.Text" xml:space="preserve"><value>分钟</value></data>
+  <data name="chkDoubleCheckDelete.Text" xml:space="preserve"><value>删除前再次确认其他位置有此文件</value></data>
+  <data name="chkDetailedReporting.Text" xml:space="preserve"><value>在修复状态窗口显示详细操作</value></data>
+  <data name="chkSendFoundMIA.Text" xml:space="preserve"><value>找到 MIA 文件时发送通知</value></data>
+  <data name="chkSendFoundMIAAnon.Text" xml:space="preserve"><value>匿名发送</value></data>
+  <data name="chkDeleteOldCueFiles.Text" xml:space="preserve"><value>删除 ToSort 中旧的 Cue 文件压缩包</value></data>
+  <data name="label2.Text" xml:space="preserve"><value>ZSTD 最大线程数：</value></data>
+  <data name="label7.Text" xml:space="preserve"><value>默认 7Z 类型：</value></data>
+  <data name="chkDarkMode.Text" xml:space="preserve"><value>深色模式（重启生效）</value></data>
+  <data name="chkDoNotReportFeedback.Text" xml:space="preserve"><value>不发送反馈</value></data>
+  <data name="lblMIADays.Text" xml:space="preserve"><value>未找到多久后标记为 MIA：</value></data>
+  <data name="chkShowNewMIA.Text" xml:space="preserve"><value>启用 ROM 的“新增缺失”状态</value></data>
+  <data name="lblDays.Text" xml:space="preserve"><value>天</value></data>
+  <data name="grpCoreSettings.Text" xml:space="preserve"><value>核心设置</value></data>
+  <data name="grpCompression.Text" xml:space="preserve"><value>压缩</value></data>
+  <data name="grpMIA.Text" xml:space="preserve"><value>MIA</value></data>
+  <data name="grpDatVault.Text" xml:space="preserve"><value>DatVault</value></data>
+  <data name="btnValidate.Text" xml:space="preserve"><value>在线验证</value></data>
+  <data name="lblDatVaultKey.Text" xml:space="preserve"><value>DatVault 密钥：</value></data>
+  <data name="grpLogging.Text" xml:space="preserve"><value>日志</value></data>
+  <data name="$this.Text" xml:space="preserve"><value>RomVault 设置</value></data>
+  <data name="lblLanguage.Text" xml:space="preserve"><value>界面语言（重启生效）</value></data>
+  <data name="Fix1" xml:space="preserve"><value>级别 1 - CRC 匹配时快速复制</value></data>
+  <data name="Fix2" xml:space="preserve"><value>级别 2 - 已扫描 SHA1 时快速复制</value></data>
+  <data name="Fix3" xml:space="preserve"><value>级别 3 - 解压、计算哈希并重新压缩</value></data>
+  <data name="Auto" xml:space="preserve"><value>自动</value></data>
+  <data name="LzmaSolid" xml:space="preserve"><value>LZMA 固实 - rv7z</value></data>
+  <data name="LzmaSeparate" xml:space="preserve"><value>LZMA 非固实</value></data>
+  <data name="ZstdSolid" xml:space="preserve"><value>ZSTD 固实</value></data>
+  <data name="ZstdSeparate" xml:space="preserve"><value>ZSTD 非固实</value></data>
+  <data name="SelectDatRoot" xml:space="preserve"><value>选择 DAT 根目录</value></data>
+  <data name="MissingKey" xml:space="preserve"><value>请输入 DATVault 密钥。</value></data>
+  <data name="KeyTitle" xml:space="preserve"><value>验证 DATVault 密钥</value></data>
+  <data name="KeyValid" xml:space="preserve"><value>密钥有效</value></data>
+  <data name="KeyInvalid" xml:space="preserve"><value>密钥无效</value></data>
+</root>

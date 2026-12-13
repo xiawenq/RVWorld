@@ -1793,4 +1793,51 @@
         AAAAAAAAAAAAAAAAAAAAAAAA
 </value>
   </data>
+  <data name="tsmUpdateDATs.Text" xml:space="preserve"><value>Update DATs</value></data>
+  <data name="updateNewDATsToolStripMenuItem.Text" xml:space="preserve"><value>Update New DATs</value></data>
+  <data name="updateAllDATsToolStripMenuItem.Text" xml:space="preserve"><value>Refresh All DATs</value></data>
+  <data name="tsmScanROMs.Text" xml:space="preserve"><value>Scan ROMs</value></data>
+  <data name="tsmScanLevel1.Text" xml:space="preserve"><value>Scan ticked new ROMs headers only</value></data>
+  <data name="tsmScanLevel2.Text" xml:space="preserve"><value>Scan ticked new ROMs with full hash check</value></data>
+  <data name="tsmScanLevel3.Text" xml:space="preserve"><value>ReScan All ticked ROMs with full hash check</value></data>
+  <data name="tsmFindFixes.Text" xml:space="preserve"><value>Find Fixes</value></data>
+  <data name="FixROMsToolStripMenuItem.Text" xml:space="preserve"><value>Fix ROMs</value></data>
+  <data name="reportsToolStripMenuItem.Text" xml:space="preserve"><value>Reports</value></data>
+  <data name="fixDatReportToolStripMenuItem.Text" xml:space="preserve"><value>Fix Dat Report</value></data>
+  <data name="fullReportToolStripMenuItem.Text" xml:space="preserve"><value>Full Report</value></data>
+  <data name="fixReportToolStripMenuItem.Text" xml:space="preserve"><value>Fix Report</value></data>
+  <data name="settingsToolStripMenuItem.Text" xml:space="preserve"><value>Settings</value></data>
+  <data name="romVaultSettingsToolStripMenuItem.Text" xml:space="preserve"><value>RomVault Settings</value></data>
+  <data name="directorySettingsToolStripMenuItem.Text" xml:space="preserve"><value>Directory Dat Rules</value></data>
+  <data name="directoryMappingsToolStripMenuItem.Text" xml:space="preserve"><value>Directory Mappings</value></data>
+  <data name="addToSortToolStripMenuItem.Text" xml:space="preserve"><value>Add ToSort</value></data>
+  <data name="helpToolStripMenuItem.Text" xml:space="preserve"><value>Help</value></data>
+  <data name="torrentZipToolStripMenuItem.Text" xml:space="preserve"><value>Structured Archive Maker</value></data>
+  <data name="colorKeyToolStripMenuItem.Text" xml:space="preserve"><value>Icon Key</value></data>
+  <data name="visitHelpWikiToolStripMenuItem.Text" xml:space="preserve"><value>Visit Help Wiki</value></data>
+  <data name="whatsNewToolStripMenuItem.Text" xml:space="preserve"><value>Whats New</value></data>
+  <data name="aboutRomVaultToolStripMenuItem.Text" xml:space="preserve"><value>About RomVault</value></data>
+  <data name="Scan" xml:space="preserve"><value>Scan</value></data>
+  <data name="ScanQuick" xml:space="preserve"><value>Scan Quick (Headers Only)</value></data>
+  <data name="ScanFull" xml:space="preserve"><value>Scan Full (Complete Re-Scan)</value></data>
+  <data name="DatRules" xml:space="preserve"><value>Set Dir Dat Settings</value></data>
+  <data name="Mappings" xml:space="preserve"><value>Set Dir Mappings</value></data>
+  <data name="Directory" xml:space="preserve"><value>Open Directory</value></data>
+  <data name="SaveFix" xml:space="preserve"><value>Save fix DATs</value></data>
+  <data name="SaveFull" xml:space="preserve"><value>Save full DAT</value></data>
+  <data name="ResetCorrupt" xml:space="preserve"><value>Reset Corrupt for scanning</value></data>
+  <data name="OpenToSort" xml:space="preserve"><value>Open ToSort Directory</value></data>
+  <data name="Primary" xml:space="preserve"><value>Set To Primary ToSort</value></data>
+  <data name="Cache" xml:space="preserve"><value>Set To Cache ToSort</value></data>
+  <data name="FileOnly" xml:space="preserve"><value>Set To File Only ToSort</value></data>
+  <data name="ClearFileOnly" xml:space="preserve"><value>Clear File Only ToSort</value></data>
+  <data name="Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="Up" xml:space="preserve"><value>Move Up</value></data>
+  <data name="Down" xml:space="preserve"><value>Move Down</value></data>
+  <data name="Parent" xml:space="preserve"><value>Open Parent</value></data>
+  <data name="Dir2Dat" xml:space="preserve"><value>Dir2Dat</value></data>
+  <data name="Launch" xml:space="preserve"><value>Launch Emulator</value></data>
+  <data name="OpenDir" xml:space="preserve"><value>Open Dir</value></data>
+  <data name="OpenZip" xml:space="preserve"><value>Open Zip</value></data>
+  <data name="Open7Zip" xml:space="preserve"><value>Open 7Zip</value></data>
 </root>
