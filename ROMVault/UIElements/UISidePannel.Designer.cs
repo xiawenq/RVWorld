@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(UISidePannel));
             tabSideArtwork = new System.Windows.Forms.TabControl();
             tabArtWork = new System.Windows.Forms.TabPage();
             picLogo = new System.Windows.Forms.PictureBox();
@@ -85,7 +86,7 @@
             tabArtWork.Padding = new System.Windows.Forms.Padding(3);
             tabArtWork.Size = new System.Drawing.Size(405, 821);
             tabArtWork.TabIndex = 0;
-            tabArtWork.Text = "ArtWork";
+            resources.ApplyResources(tabArtWork, "tabArtWork");
             tabArtWork.Resize += tabArtWork_Resize;
             // 
             // picLogo
@@ -120,7 +121,7 @@
             tabMedium.Padding = new System.Windows.Forms.Padding(3);
             tabMedium.Size = new System.Drawing.Size(405, 821);
             tabMedium.TabIndex = 3;
-            tabMedium.Text = "Medium";
+            resources.ApplyResources(tabMedium, "tabMedium");
             tabMedium.Resize += tabMedium_Resize;
             // 
             // picMedium2
@@ -155,7 +156,7 @@
             tabScreens.Padding = new System.Windows.Forms.Padding(3);
             tabScreens.Size = new System.Drawing.Size(405, 821);
             tabScreens.TabIndex = 1;
-            tabScreens.Text = "Screens";
+            resources.ApplyResources(tabScreens, "tabScreens");
             tabScreens.Resize += tabScreens_Resize;
             // 
             // picScreenShot
@@ -189,7 +190,7 @@
             tabInfo.Name = "tabInfo";
             tabInfo.Size = new System.Drawing.Size(405, 765);
             tabInfo.TabIndex = 2;
-            tabInfo.Text = "Info";
+            resources.ApplyResources(tabInfo, "tabInfo");
             // 
             // trbFontSize
             // 
@@ -225,7 +226,7 @@
             tabInfo2.Name = "tabInfo2";
             tabInfo2.Size = new System.Drawing.Size(405, 765);
             tabInfo2.TabIndex = 4;
-            tabInfo2.Text = "Info2";
+            resources.ApplyResources(tabInfo2, "tabInfo2");
             // 
             // trbFontSize2
             // 

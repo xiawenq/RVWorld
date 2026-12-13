@@ -9,6 +9,8 @@ namespace ROMVault.UIElements
 {
     public partial class UIGameInfo : UserControl
     {
+        private static readonly System.ComponentModel.ComponentResourceManager UiStrings = new System.ComponentModel.ComponentResourceManager(typeof(UIGameInfo));
+
         private float _scaleFactorX = 1;
         private float _scaleFactorY = 1;
         private Label _labelGameName;
@@ -157,40 +159,40 @@ namespace ROMVault.UIElements
         private void AddGameMetaData()
         {
             _buttonGameName = AddLinkLabel();
-            AddTextBox(0, "Name", 6, 84, out _labelGameName, out _textGameName);
+            AddTextBox(0, UiStrings.GetString("GameName"), 6, 84, out _labelGameName, out _textGameName);
 
-            AddTextBox(1, "Description", 6, 84, out _labelGameDescription, out _textGameDescription);
-            AddTextBox(2, "Manufacturer", 6, 84, out _labelGameManufacturer, out _textGameManufacturer);
+            AddTextBox(1, UiStrings.GetString("Description"), 6, 84, out _labelGameDescription, out _textGameDescription);
+            AddTextBox(2, UiStrings.GetString("Manufacturer"), 6, 84, out _labelGameManufacturer, out _textGameManufacturer);
 
             _buttonGameCloneOf = AddLinkLabel();
-            AddTextBox(3, "Clone of", 6, 84, out _labelGameCloneOf, out _textGameCloneOf);
+            AddTextBox(3, UiStrings.GetString("CloneOf"), 6, 84, out _labelGameCloneOf, out _textGameCloneOf);
 
-            AddTextBox(4, "Rom of", 6, 84, out _labelGameRomOf, out _textGameRomOf);
+            AddTextBox(4, UiStrings.GetString("RomOf"), 6, 84, out _labelGameRomOf, out _textGameRomOf);
 
-            AddTextBox(5, "Category", 6, 84, out _labelGameCategory, out _textGameCategory);
-            AddTextBox(5, "Serial / Game ID", 160, 264, out _labelGameSerial, out _textGameSerial);
+            AddTextBox(5, UiStrings.GetString("Category"), 6, 84, out _labelGameCategory, out _textGameCategory);
+            AddTextBox(5, UiStrings.GetString("Serial"), 160, 264, out _labelGameSerial, out _textGameSerial);
 
-            AddTextBox(6, "Year", 6, 84, out _labelGameYear, out _textGameYear);
-            AddTextBox(6, "Version", 160, 264, out _labelGameVersion, out _textGameVersion);
+            AddTextBox(6, UiStrings.GetString("Year"), 6, 84, out _labelGameYear, out _textGameYear);
+            AddTextBox(6, UiStrings.GetString("Version"), 160, 264, out _labelGameVersion, out _textGameVersion);
 
             //Trurip
 
-            AddTextBox(2, "Publisher", 6, 84, out _labelTruripPublisher, out _textTruripPublisher);
-            AddTextBox(2, "Title ID", 406, 484, out _labelTruripTitleId, out _textTruripTitleId);
+            AddTextBox(2, UiStrings.GetString("Publisher"), 6, 84, out _labelTruripPublisher, out _textTruripPublisher);
+            AddTextBox(2, UiStrings.GetString("TitleId"), 406, 484, out _labelTruripTitleId, out _textTruripTitleId);
 
-            AddTextBox(3, "Developer", 6, 84, out _labelTruripDeveloper, out _textTruripDeveloper);
-            AddTextBox(3, "Source", 406, 484, out _labelTruripSource, out _textTruripSource);
+            AddTextBox(3, UiStrings.GetString("Developer"), 6, 84, out _labelTruripDeveloper, out _textTruripDeveloper);
+            AddTextBox(3, UiStrings.GetString("Source"), 406, 484, out _labelTruripSource, out _textTruripSource);
 
-            AddTextBox(4, "Clone of", 6, 84, out _labelTruripCloneOf, out _textTruripCloneOf);
-            AddTextBox(5, "Related to", 6, 84, out _labelTruripRelatedTo, out _textTruripRelatedTo);
+            AddTextBox(4, UiStrings.GetString("CloneOf"), 6, 84, out _labelTruripCloneOf, out _textTruripCloneOf);
+            AddTextBox(5, UiStrings.GetString("RelatedTo"), 6, 84, out _labelTruripRelatedTo, out _textTruripRelatedTo);
 
-            AddTextBox(6, "Year", 6, 84, out _labelTruripYear, out _textTruripYear);
-            AddTextBox(6, "Genre", 206, 284, out _labelTruripGenre, out _textTruripGenre);
-            AddTextBox(6, "Ratings", 406, 484, out _labelTruripRatings, out _textTruripRatings);
+            AddTextBox(6, UiStrings.GetString("Year"), 6, 84, out _labelTruripYear, out _textTruripYear);
+            AddTextBox(6, UiStrings.GetString("Genre"), 206, 284, out _labelTruripGenre, out _textTruripGenre);
+            AddTextBox(6, UiStrings.GetString("Ratings"), 406, 484, out _labelTruripRatings, out _textTruripRatings);
 
-            AddTextBox(7, "Players", 6, 84, out _labelTruripPlayers, out _textTruripPlayers);
-            AddTextBox(7, "SubGenre", 206, 284, out _labelTruripSubGenre, out _textTruripSubGenre);
-            AddTextBox(7, "Score", 406, 484, out _labelTruripScore, out _textTruripScore);
+            AddTextBox(7, UiStrings.GetString("Players"), 6, 84, out _labelTruripPlayers, out _textTruripPlayers);
+            AddTextBox(7, UiStrings.GetString("SubGenre"), 206, 284, out _labelTruripSubGenre, out _textTruripSubGenre);
+            AddTextBox(7, UiStrings.GetString("Score"), 406, 484, out _labelTruripScore, out _textTruripScore);
 
 
             gbSetInfo_Resize(null, new EventArgs());
@@ -239,7 +241,7 @@ namespace ROMVault.UIElements
             if (homepage == "redump.org")
             {
                 //https://forum.redump.info/viewtopic.php?p=117559
-                _buttonGameName.Text = $"Obsolete";
+                _buttonGameName.Text = UiStrings.GetString("Obsolete");
                 _buttonGameName.Tag = $"https://www.romvault.com/redump.html";
                 _buttonGameName.Visible = true;
                 return;

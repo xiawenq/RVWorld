@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(UIFilterOptions));
             chkBoxShowEmpty = new System.Windows.Forms.CheckBox();
             chkBoxShowMIA = new System.Windows.Forms.CheckBox();
             btnClear = new System.Windows.Forms.Button();
@@ -47,7 +48,7 @@
             chkBoxShowEmpty.Name = "chkBoxShowEmpty";
             chkBoxShowEmpty.Size = new System.Drawing.Size(92, 19);
             chkBoxShowEmpty.TabIndex = 28;
-            chkBoxShowEmpty.Text = "Show Empty";
+            resources.ApplyResources(chkBoxShowEmpty, "chkBoxShowEmpty");
             chkBoxShowEmpty.UseVisualStyleBackColor = true;
             chkBoxShowEmpty.CheckedChanged += chkBoxShowEmpty_CheckedChanged;
             // 
@@ -60,7 +61,7 @@
             chkBoxShowMIA.Name = "chkBoxShowMIA";
             chkBoxShowMIA.Size = new System.Drawing.Size(80, 19);
             chkBoxShowMIA.TabIndex = 27;
-            chkBoxShowMIA.Text = "Show MIA";
+            resources.ApplyResources(chkBoxShowMIA, "chkBoxShowMIA");
             chkBoxShowMIA.UseVisualStyleBackColor = true;
             chkBoxShowMIA.CheckedChanged += chkBoxShowMIA_CheckedChanged;
             // 
@@ -89,7 +90,7 @@
             chkBoxShowMerged.Name = "chkBoxShowMerged";
             chkBoxShowMerged.Size = new System.Drawing.Size(158, 19);
             chkBoxShowMerged.TabIndex = 24;
-            chkBoxShowMerged.Text = "Show Merged / Deduped";
+            resources.ApplyResources(chkBoxShowMerged, "chkBoxShowMerged");
             chkBoxShowMerged.UseVisualStyleBackColor = true;
             chkBoxShowMerged.CheckedChanged += chkBoxShowMerged_CheckedChanged;
             // 
@@ -102,7 +103,7 @@
             chkBoxShowFixes.Name = "chkBoxShowFixes";
             chkBoxShowFixes.Size = new System.Drawing.Size(83, 19);
             chkBoxShowFixes.TabIndex = 23;
-            chkBoxShowFixes.Text = "Show Fixes";
+            resources.ApplyResources(chkBoxShowFixes, "chkBoxShowFixes");
             chkBoxShowFixes.UseVisualStyleBackColor = true;
             chkBoxShowFixes.CheckedChanged += chkBoxShowFixes_CheckedChanged;
             // 
@@ -115,7 +116,7 @@
             chkBoxShowPartial.Name = "chkBoxShowPartial";
             chkBoxShowPartial.Size = new System.Drawing.Size(91, 19);
             chkBoxShowPartial.TabIndex = 22;
-            chkBoxShowPartial.Text = "Show Partial";
+            resources.ApplyResources(chkBoxShowPartial, "chkBoxShowPartial");
             chkBoxShowPartial.UseVisualStyleBackColor = true;
             chkBoxShowPartial.CheckedChanged += chkBoxShowPartial_CheckedChanged;
             // 
@@ -128,7 +129,7 @@
             chkBoxShowComplete.Name = "chkBoxShowComplete";
             chkBoxShowComplete.Size = new System.Drawing.Size(110, 19);
             chkBoxShowComplete.TabIndex = 21;
-            chkBoxShowComplete.Text = "Show Complete";
+            resources.ApplyResources(chkBoxShowComplete, "chkBoxShowComplete");
             chkBoxShowComplete.UseVisualStyleBackColor = true;
             chkBoxShowComplete.CheckedChanged += chkBoxShowComplete_CheckedChanged;
             // 

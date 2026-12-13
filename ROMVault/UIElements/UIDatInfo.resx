@@ -117,4 +117,16 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="gbDatInfo.Text" xml:space="preserve"><value>Dat Info :</value></data>
+  <data name="lblDIRomsUnknown.Text" xml:space="preserve"><value>ROMs Unknown :</value></data>
+  <data name="lblDIROMsGot.Text" xml:space="preserve"><value>ROMs Got :</value></data>
+  <data name="lblDIRomPath.Text" xml:space="preserve"><value>ROM Path :</value></data>
+  <data name="lblDIDate.Text" xml:space="preserve"><value>Date :</value></data>
+  <data name="lblDIAuthor.Text" xml:space="preserve"><value>Author :</value></data>
+  <data name="lblDIVersion.Text" xml:space="preserve"><value>Version :</value></data>
+  <data name="lblDICategory.Text" xml:space="preserve"><value>Category :</value></data>
+  <data name="lblDIDescription.Text" xml:space="preserve"><value>Description :</value></data>
+  <data name="lblDIName.Text" xml:space="preserve"><value>Name :</value></data>
+  <data name="lblDIRomsFixable.Text" xml:space="preserve"><value>ROMs Fixable :</value></data>
+  <data name="lblDIROMsMissing.Text" xml:space="preserve"><value>ROMs Missing :</value></data>
 </root>

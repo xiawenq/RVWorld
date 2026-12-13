@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(UIGameInfo));
             gbSetInfo = new System.Windows.Forms.GroupBox();
             SuspendLayout();
             // 
@@ -39,7 +40,7 @@
             gbSetInfo.Size = new System.Drawing.Size(532, 147);
             gbSetInfo.TabIndex = 5;
             gbSetInfo.TabStop = false;
-            gbSetInfo.Text = "Game Info :";
+            resources.ApplyResources(gbSetInfo, "gbSetInfo");
             gbSetInfo.Resize += gbSetInfo_Resize;
             // 
             // GameInfo

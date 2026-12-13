@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="gbDatInfo.Text" xml:space="preserve"><value>DAT 信息</value></data>
+  <data name="lblDIRomsUnknown.Text" xml:space="preserve"><value>未知 ROM：</value></data>
+  <data name="lblDIROMsGot.Text" xml:space="preserve"><value>已有 ROM：</value></data>
+  <data name="lblDIRomPath.Text" xml:space="preserve"><value>ROM 路径：</value></data>
+  <data name="lblDIDate.Text" xml:space="preserve"><value>日期：</value></data>
+  <data name="lblDIAuthor.Text" xml:space="preserve"><value>作者：</value></data>
+  <data name="lblDIVersion.Text" xml:space="preserve"><value>版本：</value></data>
+  <data name="lblDICategory.Text" xml:space="preserve"><value>类别：</value></data>
+  <data name="lblDIDescription.Text" xml:space="preserve"><value>描述：</value></data>
+  <data name="lblDIName.Text" xml:space="preserve"><value>名称：</value></data>
+  <data name="lblDIRomsFixable.Text" xml:space="preserve"><value>可修复 ROM：</value></data>
+  <data name="lblDIROMsMissing.Text" xml:space="preserve"><value>缺失 ROM：</value></data>
+</root>

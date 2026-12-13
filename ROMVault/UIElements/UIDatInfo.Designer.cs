@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(UIDatInfo));
             gbDatInfo = new System.Windows.Forms.GroupBox();
             lblDIRomsUnknown = new System.Windows.Forms.Label();
             lblDIROMsGot = new System.Windows.Forms.Label();
@@ -84,7 +85,7 @@
             gbDatInfo.Size = new System.Drawing.Size(468, 147);
             gbDatInfo.TabIndex = 4;
             gbDatInfo.TabStop = false;
-            gbDatInfo.Text = "Dat Info :";
+            resources.ApplyResources(gbDatInfo, "gbDatInfo");
             gbDatInfo.Resize += gbDatInfo_Resize;
             // 
             // lblDIRomsUnknown
@@ -93,7 +94,7 @@
             lblDIRomsUnknown.Name = "lblDIRomsUnknown";
             lblDIRomsUnknown.Size = new System.Drawing.Size(92, 13);
             lblDIRomsUnknown.TabIndex = 26;
-            lblDIRomsUnknown.Text = "ROMs Unknown :";
+            resources.ApplyResources(lblDIRomsUnknown, "lblDIRomsUnknown");
             lblDIRomsUnknown.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // lblDIROMsGot
@@ -102,7 +103,7 @@
             lblDIROMsGot.Name = "lblDIROMsGot";
             lblDIROMsGot.Size = new System.Drawing.Size(75, 13);
             lblDIROMsGot.TabIndex = 23;
-            lblDIROMsGot.Text = "ROMs Got :";
+            resources.ApplyResources(lblDIROMsGot, "lblDIROMsGot");
             lblDIROMsGot.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // lblDITRomsUnknown
@@ -155,7 +156,7 @@
             lblDIRomPath.Name = "lblDIRomPath";
             lblDIRomPath.Size = new System.Drawing.Size(75, 13);
             lblDIRomPath.TabIndex = 15;
-            lblDIRomPath.Text = "ROM Path :";
+            resources.ApplyResources(lblDIRomPath, "lblDIRomPath");
             lblDIRomPath.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // lblDITPath
@@ -175,7 +176,7 @@
             lblDIDate.Name = "lblDIDate";
             lblDIDate.Size = new System.Drawing.Size(92, 13);
             lblDIDate.TabIndex = 12;
-            lblDIDate.Text = "Date :";
+            resources.ApplyResources(lblDIDate, "lblDIDate");
             lblDIDate.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // lblDIAuthor
@@ -184,7 +185,7 @@
             lblDIAuthor.Name = "lblDIAuthor";
             lblDIAuthor.Size = new System.Drawing.Size(75, 13);
             lblDIAuthor.TabIndex = 11;
-            lblDIAuthor.Text = "Author :";
+            resources.ApplyResources(lblDIAuthor, "lblDIAuthor");
             lblDIAuthor.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // lblDITDate
@@ -215,7 +216,7 @@
             lblDIVersion.Name = "lblDIVersion";
             lblDIVersion.Size = new System.Drawing.Size(92, 13);
             lblDIVersion.TabIndex = 8;
-            lblDIVersion.Text = "Version :";
+            resources.ApplyResources(lblDIVersion, "lblDIVersion");
             lblDIVersion.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // lblDICategory
@@ -224,7 +225,7 @@
             lblDICategory.Name = "lblDICategory";
             lblDICategory.Size = new System.Drawing.Size(75, 13);
             lblDICategory.TabIndex = 7;
-            lblDICategory.Text = "Category :";
+            resources.ApplyResources(lblDICategory, "lblDICategory");
             lblDICategory.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // lblDITVersion
@@ -255,7 +256,7 @@
             lblDIDescription.Name = "lblDIDescription";
             lblDIDescription.Size = new System.Drawing.Size(75, 13);
             lblDIDescription.TabIndex = 4;
-            lblDIDescription.Text = "Description :";
+            resources.ApplyResources(lblDIDescription, "lblDIDescription");
             lblDIDescription.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // lblDIName
@@ -264,7 +265,7 @@
             lblDIName.Name = "lblDIName";
             lblDIName.Size = new System.Drawing.Size(75, 13);
             lblDIName.TabIndex = 3;
-            lblDIName.Text = "Name :";
+            resources.ApplyResources(lblDIName, "lblDIName");
             lblDIName.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // lblDITDescription
@@ -295,7 +296,7 @@
             lblDIRomsFixable.Name = "lblDIRomsFixable";
             lblDIRomsFixable.Size = new System.Drawing.Size(92, 13);
             lblDIRomsFixable.TabIndex = 25;
-            lblDIRomsFixable.Text = "ROMs Fixable :";
+            resources.ApplyResources(lblDIRomsFixable, "lblDIRomsFixable");
             lblDIRomsFixable.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // lblDIROMsMissing
@@ -304,7 +305,7 @@
             lblDIROMsMissing.Name = "lblDIROMsMissing";
             lblDIROMsMissing.Size = new System.Drawing.Size(83, 13);
             lblDIROMsMissing.TabIndex = 24;
-            lblDIROMsMissing.Text = "ROMs Missing :";
+            resources.ApplyResources(lblDIROMsMissing, "lblDIROMsMissing");
             lblDIROMsMissing.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // UCDatInfo

@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(UIGameGrid));
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
@@ -100,7 +101,7 @@
             // CType
             // 
             CType.FillWeight = 40F;
-            CType.HeaderText = "Type";
+            resources.ApplyResources(CType, "CType");
             CType.MinimumWidth = 9;
             CType.Name = "CType";
             CType.ReadOnly = true;
@@ -110,7 +111,7 @@
             // 
             // CGame
             // 
-            CGame.HeaderText = "Game (Directory / Zip)";
+            resources.ApplyResources(CGame, "CGame");
             CGame.MinimumWidth = 9;
             CGame.Name = "CGame";
             CGame.ReadOnly = true;
@@ -119,7 +120,7 @@
             // 
             // CDescription
             // 
-            CDescription.HeaderText = "Description";
+            resources.ApplyResources(CDescription, "CDescription");
             CDescription.MinimumWidth = 9;
             CDescription.Name = "CDescription";
             CDescription.ReadOnly = true;
@@ -128,7 +129,7 @@
             // 
             // CDateTime
             // 
-            CDateTime.HeaderText = "Modified";
+            resources.ApplyResources(CDateTime, "CDateTime");
             CDateTime.MinimumWidth = 8;
             CDateTime.Name = "CDateTime";
             CDateTime.ReadOnly = true;
@@ -139,7 +140,7 @@
             // 
             CROMStatus.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
             CROMStatus.FillWeight = 450F;
-            CROMStatus.HeaderText = "ROM Status";
+            resources.ApplyResources(CROMStatus, "CROMStatus");
             CROMStatus.MinimumWidth = 200;
             CROMStatus.Name = "CROMStatus";
             CROMStatus.ReadOnly = true;

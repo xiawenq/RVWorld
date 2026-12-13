@@ -17,6 +17,8 @@ namespace ROMVault.UIElements
 
     public partial class UITree : UserControl
     {
+        private static readonly System.ComponentModel.ComponentResourceManager UiStrings = new System.ComponentModel.ComponentResourceManager(typeof(UITree));
+
         public bool CoreActive;
 
         private class UiTree
@@ -308,9 +310,9 @@ namespace ROMVault.UIElements
                 int intMIA = pTree.DirStatus.CountMIA();
                 int intFoundMIA = pTree.DirStatus.CountFoundMIA();
 
-                string strMIA = intMIA > 0 ? $" \\ MIA: {intMIA.ToRvString()}" : "";
-                string strFoundMIA = intFoundMIA > 0 ? $" \\ Found MIA: {intFoundMIA.ToRvString()}" : "";
-                string subtxt = $"( Have: {pTree.DirStatus.CountCorrect().ToRvString()}{strFoundMIA} \\ Missing: {pTree.DirStatus.CountMissing().ToRvString()}{strMIA} )";
+                string strMIA = intMIA > 0 ? string.Format(UiStrings.GetString("SummaryMia"), intMIA.ToRvString()) : "";
+                string strFoundMIA = intFoundMIA > 0 ? string.Format(UiStrings.GetString("SummaryFoundMia"), intFoundMIA.ToRvString()) : "";
+                string subtxt = string.Format(UiStrings.GetString("SummaryCounts"), pTree.DirStatus.CountCorrect().ToRvString(), strFoundMIA, pTree.DirStatus.CountMissing().ToRvString(), strMIA);
 
                 if (pTree.Dat == null && pTree.DirDatCount == 0) // Directory above DAT's in Tree
                 {
@@ -356,23 +358,23 @@ namespace ROMVault.UIElements
 
                 if (pTree.IsInToSort)
                 {
-                    subtxt = $"(Files: {pTree.DirStatus.CountInToSort().ToRvString()})";
+                    subtxt = string.Format(UiStrings.GetString("SummaryFiles"), pTree.DirStatus.CountInToSort().ToRvString());
                 }
                 if (pTree.ToSortStatusIs(RvFile.ToSortDirType.ToSortPrimary | RvFile.ToSortDirType.ToSortCache))
                 {
-                    thistxt += " (Primary)";
+                    thistxt += UiStrings.GetString("RolePrimary");
                 }
                 else if (pTree.ToSortStatusIs(RvFile.ToSortDirType.ToSortPrimary))
                 {
-                    thistxt += " (Primary)";
+                    thistxt += UiStrings.GetString("RolePrimary");
                 }
                 else if (pTree.ToSortStatusIs(RvFile.ToSortDirType.ToSortCache))
                 {
-                    thistxt += " (Cache)";
+                    thistxt += UiStrings.GetString("RoleCache");
                 }
                 else if (pTree.ToSortStatusIs(RvFile.ToSortDirType.ToSortFileOnly))
                 {
-                    thistxt += " (File Only)";
+                    thistxt += UiStrings.GetString("RoleFileOnly");
                 }
 
                 Brush textBrush;

@@ -120,4 +120,13 @@
   <metadata name="toolTip1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>17, 17</value>
   </metadata>
+  <data name="lblTreePreSets.Text" xml:space="preserve"><value>Tree Pre-Sets</value></data>
+  <data name="TreePresetTip" xml:space="preserve"><value>Right Click: Save Tree Settings&#10;Left Click: Load Tree Settings</value></data>
+  <data name="UpdateTip" xml:space="preserve"><value>Left Click: Dat Update&#10;Shift Left Click: Full Dat Rescan&#10;&#10;Right Click: Open DatVault</value></data>
+  <data name="FixTip" xml:space="preserve"><value>Left Click: Fix Files&#10;Right Click: Scan / Find Fix / Fix</value></data>
+  <data name="UpdateButton" xml:space="preserve"><value>Update DATs</value></data>
+  <data name="ScanButton" xml:space="preserve"><value>Scan ROMs</value></data>
+  <data name="FindButton" xml:space="preserve"><value>Find Fixes</value></data>
+  <data name="FixButton" xml:space="preserve"><value>Fix ROMs</value></data>
+  <data name="ReportButton" xml:space="preserve"><value>Generate Reports</value></data>
 </root>

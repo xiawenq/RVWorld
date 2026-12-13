@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(UIRomGrid));
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
@@ -108,7 +109,7 @@
             // CGot
             // 
             CGot.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
-            CGot.HeaderText = "Got";
+            resources.ApplyResources(CGot, "CGot");
             CGot.MinimumWidth = 9;
             CGot.Name = "CGot";
             CGot.ReadOnly = true;
@@ -118,7 +119,7 @@
             // 
             // CRom
             // 
-            CRom.HeaderText = "ROM (File)";
+            resources.ApplyResources(CRom, "CRom");
             CRom.MinimumWidth = 9;
             CRom.Name = "CRom";
             CRom.ReadOnly = true;
@@ -127,7 +128,7 @@
             // 
             // CMerge
             // 
-            CMerge.HeaderText = "Merge";
+            resources.ApplyResources(CMerge, "CMerge");
             CMerge.MinimumWidth = 9;
             CMerge.Name = "CMerge";
             CMerge.ReadOnly = true;
@@ -136,7 +137,7 @@
             // 
             // CSize
             // 
-            CSize.HeaderText = "Size";
+            resources.ApplyResources(CSize, "CSize");
             CSize.MinimumWidth = 9;
             CSize.Name = "CSize";
             CSize.ReadOnly = true;
@@ -172,7 +173,7 @@
             // 
             // CAltSize
             // 
-            CAltSize.HeaderText = "AltSize";
+            resources.ApplyResources(CAltSize, "CAltSize");
             CAltSize.MinimumWidth = 9;
             CAltSize.Name = "CAltSize";
             CAltSize.ReadOnly = true;
@@ -212,7 +213,7 @@
             // 
             // CStatus
             // 
-            CStatus.HeaderText = "Status";
+            resources.ApplyResources(CStatus, "CStatus");
             CStatus.MinimumWidth = 9;
             CStatus.Name = "CStatus";
             CStatus.ReadOnly = true;
@@ -221,7 +222,7 @@
             // 
             // CFileModDate
             // 
-            CFileModDate.HeaderText = "Modified Date/Time";
+            resources.ApplyResources(CFileModDate, "CFileModDate");
             CFileModDate.MinimumWidth = 9;
             CFileModDate.Name = "CFileModDate";
             CFileModDate.ReadOnly = true;
@@ -229,7 +230,7 @@
             // 
             // CZipIndex
             // 
-            CZipIndex.HeaderText = "ZipIndex";
+            resources.ApplyResources(CZipIndex, "CZipIndex");
             CZipIndex.MinimumWidth = 9;
             CZipIndex.Name = "CZipIndex";
             CZipIndex.ReadOnly = true;
@@ -238,7 +239,7 @@
             // 
             // CInstanceCount
             // 
-            CInstanceCount.HeaderText = "Instance Count";
+            resources.ApplyResources(CInstanceCount, "CInstanceCount");
             CInstanceCount.MinimumWidth = 6;
             CInstanceCount.Name = "CInstanceCount";
             CInstanceCount.ReadOnly = true;

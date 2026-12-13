@@ -1,9 +1,15 @@
-﻿using System.Windows.Forms;
+﻿using System.Collections.Generic;
+using System.Drawing;
+using System.Globalization;
+using System.Windows.Forms;
 
 namespace ROMVault.UIElements
 {
     public partial class UISideButtons : UserControl
     {
+        private static readonly System.ComponentModel.ComponentResourceManager UiStrings = new System.ComponentModel.ComponentResourceManager(typeof(UISideButtons));
+        private readonly Dictionary<Button, Bitmap> _localizedImages = new Dictionary<Button, Bitmap>();
+
         public event MouseEventHandler BtnUpdateDats_MouseUp;
         public event MouseEventHandler BtnScanRoms_MouseUp;
         public event MouseEventHandler BtnFindFixes_MouseUp;
@@ -21,11 +27,7 @@ namespace ROMVault.UIElements
 
             SetButtonsPos();
 
-            btnUpdateDats.BackgroundImage = rvImages.GetBitmap("btnUpdateDats_Enabled");
-            btnScanRoms.BackgroundImage = rvImages.GetBitmap("btnScanRoms_Enabled");
-            btnFindFixes.BackgroundImage = rvImages.GetBitmap("btnFindFixes_Enabled");
-            btnFixFiles.BackgroundImage = rvImages.GetBitmap("btnFixFiles_Enabled");
-            btnReport.BackgroundImage = rvImages.GetBitmap("btnReport_Enabled");
+            SetActionImages(true);
 
             btnDefault1.BackgroundImage = rvImages.GetBitmap("default1");
             btnDefault2.BackgroundImage = rvImages.GetBitmap("default2");
@@ -33,22 +35,18 @@ namespace ROMVault.UIElements
             btnDefault4.BackgroundImage = rvImages.GetBitmap("default4");
 
 
-            tooltip.SetToolTip(btnDefault1, "Right Click: Save Tree Settings\nLeft Click: Load Tree Settings");
-            tooltip.SetToolTip(btnDefault2, "Right Click: Save Tree Settings\nLeft Click: Load Tree Settings");
-            tooltip.SetToolTip(btnDefault3, "Right Click: Save Tree Settings\nLeft Click: Load Tree Settings");
-            tooltip.SetToolTip(btnDefault4, "Right Click: Save Tree Settings\nLeft Click: Load Tree Settings");
+            tooltip.SetToolTip(btnDefault1, UiStrings.GetString("TreePresetTip"));
+            tooltip.SetToolTip(btnDefault2, UiStrings.GetString("TreePresetTip"));
+            tooltip.SetToolTip(btnDefault3, UiStrings.GetString("TreePresetTip"));
+            tooltip.SetToolTip(btnDefault4, UiStrings.GetString("TreePresetTip"));
 
-            tooltip.SetToolTip(btnUpdateDats, "Left Click: Dat Update\nShift Left Click: Full Dat Rescan\n\nRight Click: Open DatVault");
-            tooltip.SetToolTip(btnFixFiles, "Left Click: Fix Files\nRight Click: Scan / Find Fix / Fix");
+            tooltip.SetToolTip(btnUpdateDats, UiStrings.GetString("UpdateTip"));
+            tooltip.SetToolTip(btnFixFiles, UiStrings.GetString("FixTip"));
         }
 
         public void Enable()
         {
-            btnUpdateDats.BackgroundImage = rvImages.GetBitmap("btnUpdateDats_Enabled");
-            btnScanRoms.BackgroundImage = rvImages.GetBitmap("btnScanRoms_Enabled");
-            btnFindFixes.BackgroundImage = rvImages.GetBitmap("btnFindFixes_Enabled");
-            btnFixFiles.BackgroundImage = rvImages.GetBitmap("btnFixFiles_Enabled");
-            btnReport.BackgroundImage = rvImages.GetBitmap("btnReport_Enabled");
+            SetActionImages(true);
 
             btnDefault1.Enabled = true;
             btnDefault2.Enabled = true;
@@ -74,11 +72,57 @@ namespace ROMVault.UIElements
             btnDefault3.Enabled = false;
             btnDefault4.Enabled = false;
 
-            btnUpdateDats.BackgroundImage = rvImages.GetBitmap("btnUpdateDats_Disabled");
-            btnScanRoms.BackgroundImage = rvImages.GetBitmap("btnScanRoms_Disabled");
-            btnFindFixes.BackgroundImage = rvImages.GetBitmap("btnFindFixes_Disabled");
-            btnFixFiles.BackgroundImage = rvImages.GetBitmap("btnFixFiles_Disabled");
-            btnReport.BackgroundImage = rvImages.GetBitmap("btnReport_Disabled");
+            SetActionImages(false);
+        }
+
+        private void SetActionImages(bool enabled)
+        {
+            string suffix = enabled ? "_Enabled" : "_Disabled";
+            SetActionImage(btnUpdateDats, "btnUpdateDats" + suffix, "UpdateButton", enabled);
+            SetActionImage(btnScanRoms, "btnScanRoms" + suffix, "ScanButton", enabled);
+            SetActionImage(btnFindFixes, "btnFindFixes" + suffix, "FindButton", enabled);
+            SetActionImage(btnFixFiles, "btnFixFiles" + suffix, "FixButton", enabled);
+            SetActionImage(btnReport, "btnReport" + suffix, "ReportButton", enabled);
+        }
+
+        private void SetActionImage(Button button, string imageName, string textKey, bool enabled)
+        {
+            string caption = UiStrings.GetString(textKey);
+            string english = UiStrings.GetString(textKey, CultureInfo.GetCultureInfo("en"));
+            Bitmap original = rvImages.GetBitmap(imageName, false);
+            Image image = original;
+
+            // 上游图标的文字绘制在 80x80 图片底部；保留图标并用当前语言重新绘制文字。
+            if (original != null && original.Width == 80 && original.Height == 80 && caption != english)
+            {
+                Bitmap translated = new Bitmap(original);
+                using (Graphics graphics = Graphics.FromImage(translated))
+                using (Brush background = new SolidBrush(translated.GetPixel(0, 79)))
+                {
+                    Rectangle textArea = new Rectangle(0, 55, 80, 25);
+                    graphics.FillRectangle(background, textArea);
+                    TextRenderer.DrawText(graphics, caption, button.Font, textArea,
+                        enabled ? Color.Black : SystemColors.GrayText,
+                        TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix);
+                }
+                image = translated;
+            }
+
+            button.BackgroundImage = image;
+            button.AccessibleName = caption;
+            if (_localizedImages.TryGetValue(button, out Bitmap previous))
+                previous.Dispose();
+            if (image != original)
+                _localizedImages[button] = (Bitmap)image;
+            else
+                _localizedImages.Remove(button);
+        }
+
+        private void DisposeLocalizedImages()
+        {
+            foreach (Bitmap image in _localizedImages.Values)
+                image.Dispose();
+            _localizedImages.Clear();
         }
 
         private void btnUpdateDats_MouseUp(object sender, MouseEventArgs e)

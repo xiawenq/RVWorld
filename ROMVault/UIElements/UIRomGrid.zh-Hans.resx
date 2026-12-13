@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="CGot.HeaderText" xml:space="preserve"><value>已有</value></data>
+  <data name="CRom.HeaderText" xml:space="preserve"><value>ROM（文件）</value></data>
+  <data name="CMerge.HeaderText" xml:space="preserve"><value>合并</value></data>
+  <data name="CSize.HeaderText" xml:space="preserve"><value>大小</value></data>
+  <data name="CAltSize.HeaderText" xml:space="preserve"><value>备用大小</value></data>
+  <data name="CStatus.HeaderText" xml:space="preserve"><value>状态</value></data>
+  <data name="CFileModDate.HeaderText" xml:space="preserve"><value>修改日期 / 时间</value></data>
+  <data name="CZipIndex.HeaderText" xml:space="preserve"><value>ZIP 索引</value></data>
+  <data name="CInstanceCount.HeaderText" xml:space="preserve"><value>实例数</value></data>
+</root>

@@ -17,6 +17,8 @@
             {
                 components.Dispose();
             }
+            if (disposing)
+                DisposeLocalizedImages();
             base.Dispose(disposing);
         }
 
@@ -28,6 +30,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(UISideButtons));
             components = new System.ComponentModel.Container();
             lblTreePreSets = new System.Windows.Forms.Label();
             btnDefault4 = new System.Windows.Forms.Button();
@@ -50,7 +53,7 @@
             lblTreePreSets.Name = "lblTreePreSets";
             lblTreePreSets.Size = new System.Drawing.Size(75, 15);
             lblTreePreSets.TabIndex = 28;
-            lblTreePreSets.Text = "Tree Pre-Sets";
+            resources.ApplyResources(lblTreePreSets, "lblTreePreSets");
             // 
             // btnDefault4
             // 

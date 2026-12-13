@@ -117,4 +117,25 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="gbSetInfo.Text" xml:space="preserve"><value>Game Info :</value></data>
+  <data name="GameName" xml:space="preserve"><value>Name</value></data>
+  <data name="Description" xml:space="preserve"><value>Description</value></data>
+  <data name="Manufacturer" xml:space="preserve"><value>Manufacturer</value></data>
+  <data name="CloneOf" xml:space="preserve"><value>Clone of</value></data>
+  <data name="RomOf" xml:space="preserve"><value>Rom of</value></data>
+  <data name="Category" xml:space="preserve"><value>Category</value></data>
+  <data name="Serial" xml:space="preserve"><value>Serial / Game ID</value></data>
+  <data name="Year" xml:space="preserve"><value>Year</value></data>
+  <data name="Version" xml:space="preserve"><value>Version</value></data>
+  <data name="Publisher" xml:space="preserve"><value>Publisher</value></data>
+  <data name="TitleId" xml:space="preserve"><value>Title ID</value></data>
+  <data name="Developer" xml:space="preserve"><value>Developer</value></data>
+  <data name="Source" xml:space="preserve"><value>Source</value></data>
+  <data name="RelatedTo" xml:space="preserve"><value>Related to</value></data>
+  <data name="Genre" xml:space="preserve"><value>Genre</value></data>
+  <data name="Ratings" xml:space="preserve"><value>Ratings</value></data>
+  <data name="Players" xml:space="preserve"><value>Players</value></data>
+  <data name="SubGenre" xml:space="preserve"><value>SubGenre</value></data>
+  <data name="Score" xml:space="preserve"><value>Score</value></data>
+  <data name="Obsolete" xml:space="preserve"><value>Obsolete</value></data>
 </root>

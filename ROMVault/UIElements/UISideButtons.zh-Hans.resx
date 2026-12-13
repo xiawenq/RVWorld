@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="lblTreePreSets.Text" xml:space="preserve"><value>目录树预设</value></data>
+  <data name="TreePresetTip" xml:space="preserve"><value>右键：保存目录树设置&#10;左键：加载目录树设置</value></data>
+  <data name="UpdateTip" xml:space="preserve"><value>左键：更新 DAT&#10;Shift + 左键：重新扫描全部 DAT&#10;&#10;右键：打开 DatVault</value></data>
+  <data name="FixTip" xml:space="preserve"><value>左键：修复文件&#10;右键：扫描 / 查找修复方案 / 修复</value></data>
+  <data name="UpdateButton" xml:space="preserve"><value>更新 DAT</value></data>
+  <data name="ScanButton" xml:space="preserve"><value>扫描 ROM</value></data>
+  <data name="FindButton" xml:space="preserve"><value>查找修复</value></data>
+  <data name="FixButton" xml:space="preserve"><value>修复 ROM</value></data>
+  <data name="ReportButton" xml:space="preserve"><value>生成报告</value></data>
+</root>

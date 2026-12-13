@@ -117,4 +117,11 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="SummaryMia" xml:space="preserve"><value> \ MIA: {0}</value></data>
+  <data name="SummaryFoundMia" xml:space="preserve"><value> \ Found MIA: {0}</value></data>
+  <data name="SummaryCounts" xml:space="preserve"><value>( Have: {0}{1} \ Missing: {2}{3} )</value></data>
+  <data name="SummaryFiles" xml:space="preserve"><value>(Files: {0})</value></data>
+  <data name="RolePrimary" xml:space="preserve"><value> (Primary)</value></data>
+  <data name="RoleCache" xml:space="preserve"><value> (Cache)</value></data>
+  <data name="RoleFileOnly" xml:space="preserve"><value> (File Only)</value></data>
 </root>

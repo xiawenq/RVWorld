@@ -147,4 +147,13 @@
   <metadata name="CZipIndex.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
+  <data name="CGot.HeaderText" xml:space="preserve"><value>Got</value></data>
+  <data name="CRom.HeaderText" xml:space="preserve"><value>ROM (File)</value></data>
+  <data name="CMerge.HeaderText" xml:space="preserve"><value>Merge</value></data>
+  <data name="CSize.HeaderText" xml:space="preserve"><value>Size</value></data>
+  <data name="CAltSize.HeaderText" xml:space="preserve"><value>AltSize</value></data>
+  <data name="CStatus.HeaderText" xml:space="preserve"><value>Status</value></data>
+  <data name="CFileModDate.HeaderText" xml:space="preserve"><value>Modified Date/Time</value></data>
+  <data name="CZipIndex.HeaderText" xml:space="preserve"><value>ZipIndex</value></data>
+  <data name="CInstanceCount.HeaderText" xml:space="preserve"><value>Instance Count</value></data>
 </root>

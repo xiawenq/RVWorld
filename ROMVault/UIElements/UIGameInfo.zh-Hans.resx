@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="gbSetInfo.Text" xml:space="preserve"><value>游戏信息</value></data>
+  <data name="GameName" xml:space="preserve"><value>名称</value></data>
+  <data name="Description" xml:space="preserve"><value>描述</value></data>
+  <data name="Manufacturer" xml:space="preserve"><value>制造商</value></data>
+  <data name="CloneOf" xml:space="preserve"><value>克隆自</value></data>
+  <data name="RomOf" xml:space="preserve"><value>ROM 属于</value></data>
+  <data name="Category" xml:space="preserve"><value>类别</value></data>
+  <data name="Serial" xml:space="preserve"><value>序列号 / 游戏 ID</value></data>
+  <data name="Year" xml:space="preserve"><value>年份</value></data>
+  <data name="Version" xml:space="preserve"><value>版本</value></data>
+  <data name="Publisher" xml:space="preserve"><value>发行商</value></data>
+  <data name="TitleId" xml:space="preserve"><value>标题 ID</value></data>
+  <data name="Developer" xml:space="preserve"><value>开发商</value></data>
+  <data name="Source" xml:space="preserve"><value>来源</value></data>
+  <data name="RelatedTo" xml:space="preserve"><value>相关游戏</value></data>
+  <data name="Genre" xml:space="preserve"><value>类型</value></data>
+  <data name="Ratings" xml:space="preserve"><value>分级</value></data>
+  <data name="Players" xml:space="preserve"><value>玩家数</value></data>
+  <data name="SubGenre" xml:space="preserve"><value>子类型</value></data>
+  <data name="Score" xml:space="preserve"><value>评分</value></data>
+  <data name="Obsolete" xml:space="preserve"><value>已停用</value></data>
+</root>

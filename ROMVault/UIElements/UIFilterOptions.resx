@@ -117,4 +117,10 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="chkBoxShowEmpty.Text" xml:space="preserve"><value>Show Empty</value></data>
+  <data name="chkBoxShowMIA.Text" xml:space="preserve"><value>Show MIA</value></data>
+  <data name="chkBoxShowMerged.Text" xml:space="preserve"><value>Show Merged / Deduped</value></data>
+  <data name="chkBoxShowFixes.Text" xml:space="preserve"><value>Show Fixes</value></data>
+  <data name="chkBoxShowPartial.Text" xml:space="preserve"><value>Show Partial</value></data>
+  <data name="chkBoxShowComplete.Text" xml:space="preserve"><value>Show Complete</value></data>
 </root>

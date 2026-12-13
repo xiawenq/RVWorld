@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="chkBoxShowEmpty.Text" xml:space="preserve"><value>显示空目录</value></data>
+  <data name="chkBoxShowMIA.Text" xml:space="preserve"><value>显示 MIA</value></data>
+  <data name="chkBoxShowMerged.Text" xml:space="preserve"><value>显示已合并 / 去重</value></data>
+  <data name="chkBoxShowFixes.Text" xml:space="preserve"><value>显示可修复</value></data>
+  <data name="chkBoxShowPartial.Text" xml:space="preserve"><value>显示不完整</value></data>
+  <data name="chkBoxShowComplete.Text" xml:space="preserve"><value>显示完整</value></data>
+</root>
