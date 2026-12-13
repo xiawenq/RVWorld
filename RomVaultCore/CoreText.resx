@@ -77,4 +77,7 @@
   <data name="ArchiveError_ZipTrrntZipIncorrectDataStream" xml:space="preserve"><value>ZipTrrntZipIncorrectDataStream</value></data>
   <data name="ArchiveError_ZipTrrntZipIncorrectDirectorySeparator" xml:space="preserve"><value>ZipTrrntZipIncorrectDirectorySeparator</value></data>
   <data name="ArchiveError_ZipUntested" xml:space="preserve"><value>ZipUntested</value></data>
+  <data name="InvalidDatFile" xml:space="preserve"><value>Invalid DAT File</value></data>
+  <data name="DatOpeningError" xml:space="preserve"><value>Error Occured Opening Dat:</value></data>
+  <data name="DatReadingError" xml:space="preserve"><value>Error Occured Reading Dat:</value></data>
 </root>

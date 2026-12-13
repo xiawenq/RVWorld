@@ -5,12 +5,15 @@ using System.Drawing;
 using System.Globalization;
 using System.IO;
 using System.IO.Compression;
+using System.Linq;
 using System.Reflection;
 using System.Runtime.Loader;
 using System.Security.Cryptography;
+using System.Text;
 using System.Text.Json;
 using System.Threading;
 using System.Windows.Forms;
+using System.Xml.Linq;
 using System.Xml.Serialization;
 
 internal static class Program
@@ -26,7 +29,10 @@ internal static class Program
     private static readonly List<string> WorkerErrorFiles = new List<string>();
     private static string _referenceSnapshot;
     private static string _referenceRepairedSnapshot;
+    private static string _referenceDatExport;
     private static object _cancelWorker;
+    private static readonly List<string> DatErrors = new List<string>();
+    private static readonly List<string> DatErrorFiles = new List<string>();
 
     [STAThread]
     private static int Main(string[] args)
@@ -55,6 +61,7 @@ internal static class Program
             TestSettingsDiagnostics();
             TestCoreDefaultLanguage();
             TestArchiveErrorText();
+            TestDatInputs();
             string english = TestLanguage("en", "Set DAT Rules", "Uncompressed", "Update DATs");
             string chinese = TestLanguage("zh-Hans", "设置 DAT 规则", "不压缩", "更新 DAT");
             string fallback = TestLanguage("fr-FR", "Set DAT Rules", "Uncompressed", "Update DATs");
@@ -223,6 +230,7 @@ internal static class Program
         Assert(scanned.Contains("/damaged.zip/damaged.bin|NotInDat|Got|Unknown|36|FA0545A1"), language + " 损坏文件的实际状态错误");
         Assert(scanned.Contains("/ToSort/alternate-name.bin|InToSort|Got|InToSort|39|250562E1"), language + " 待整理文件状态错误");
         AssertDatHashes();
+        TestDatExport(language, workingDirectory);
         string presentPath = Path.Combine(workingDirectory, "RomRoot", "Synthetic", "present.zip");
         File.Delete(presentPath);
         RunWorker(scanType.GetMethod("ScanFiles"));
@@ -458,6 +466,114 @@ internal static class Program
         Console.WriteLine("CRC 碰撞：加入正确候选后，只将强哈希匹配的文件标记为修复来源");
     }
 
+    private static void TestDatInputs()
+    {
+        Assembly datAssembly = Assembly.LoadFrom(Path.Combine(_appDirectory, "DATReader.dll"));
+        Type parser = datAssembly.GetType("DATReader.DatRead", true);
+        Type callbackType = datAssembly.GetType("DATReader.ReportError", true);
+        Type headerType = datAssembly.GetType("DATReader.DatStore.DatHeader", true);
+        MethodInfo readBytes = parser.GetMethod("ReadDat", new[] { typeof(byte[]), typeof(string), callbackType, headerType.MakeByRefType() });
+        Delegate callback = Delegate.CreateDelegate(callbackType, typeof(Program).GetMethod(nameof(RecordDatError), BindingFlags.Static | BindingFlags.NonPublic));
+        string sampleName = @"D:\测试\broken {1}.dat";
+        foreach ((string input, string prefix, bool success) in new[] {
+            ("", "", false),
+            ("not a recognized DAT", "Invalid DAT File", false),
+            ("<?xml version=\"1.0\"?><datafile><header>", "Error Occured Reading Dat:\r\n", false),
+            (File.ReadAllText(Path.Combine(_fixtureDirectory, "DatRoot", "synthetic.dat")), "", true) })
+        {
+            DatErrors.Clear();
+            DatErrorFiles.Clear();
+            object[] args = { Encoding.UTF8.GetBytes(input), sampleName, callback, null };
+            bool actual = (bool)readBytes.Invoke(null, args);
+            Assert(actual == success && (args[3] != null) == success, "DAT 解析结果错误：" + prefix);
+            if (prefix.Length == 0)
+            {
+                Assert(DatErrors.Count == 0, "空文件或有效 DAT 意外报错");
+                continue;
+            }
+            Assert(DatErrors.Count == 1 && DatErrorFiles[0] == sampleName && DatErrors[0].StartsWith(prefix, StringComparison.Ordinal), "DAT 错误或路径不正确");
+            string original = DatErrors[0];
+            Type text = _core.GetType("RomVaultCore.CoreText", true);
+            MethodInfo translate = text.GetMethod("DatError");
+            foreach (string language in new[] { "en", "zh-Hans", "fr-FR" })
+            {
+                text.GetProperty("UICulture").SetValue(null, CultureInfo.GetCultureInfo(language));
+                string translated = (string)translate.Invoke(null, new object[] { original });
+                string expectedPrefix = language == "zh-Hans"
+                    ? (prefix == "Invalid DAT File" ? "DAT 文件格式无效。" : "读取 DAT 文件时出错：\r\n") : prefix;
+                Assert(translated.StartsWith(expectedPrefix, StringComparison.Ordinal), language + " DAT 错误文本错误");
+                if (prefix.EndsWith("\r\n", StringComparison.Ordinal))
+                    Assert(translated.Substring(expectedPrefix.Length) == original.Substring(prefix.Length), language + " DAT 解析详情被改变");
+                else if (language != "zh-Hans")
+                    Assert(translated == original, language + " DAT 默认错误被改变");
+
+                Type workerType = _core.GetType("RomVaultCore.ThreadWorker", true);
+                Delegate start = Delegate.CreateDelegate(_core.GetType("RomVaultCore.WorkerStart", true),
+                    _core.GetType("RomVaultCore.Scanner.FileScanning", true).GetMethod("ScanFiles"));
+                object worker = Activator.CreateInstance(workerType, new object[] { start });
+                workerType.GetField("wReport").SetValue(worker, Delegate.CreateDelegate(_core.GetType("RomVaultCore.WorkerReport", true),
+                    typeof(Program).GetMethod(nameof(RecordProgress), BindingFlags.Static | BindingFlags.NonPublic)));
+                Type adapter = _core.GetType("RomVaultCore.ReadDat.DatReader", true);
+                adapter.GetField("_thWrk", BindingFlags.Static | BindingFlags.NonPublic).SetValue(null, worker);
+                WorkerErrors.Clear();
+                WorkerErrorFiles.Clear();
+                adapter.GetMethod("ReadError", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, new object[] { sampleName, original });
+                Assert(WorkerErrors.Count == 1 && WorkerErrors[0] == translated && WorkerErrorFiles[0] == sampleName,
+                    language + " DAT 错误事件的文本或路径不正确");
+            }
+        }
+        DatErrors.Clear();
+        DatErrorFiles.Clear();
+        string absentPath = Path.Combine(_testDirectory, "absent {1}.dat");
+        object[] absentArgs = { absentPath, callback, null };
+        MethodInfo readPath = parser.GetMethod("ReadDat", new[] { typeof(string), callbackType, headerType.MakeByRefType() });
+        Assert(!(bool)readPath.Invoke(null, absentArgs) && DatErrors.Count == 1 && DatErrorFiles[0] == absentPath &&
+            DatErrors[0].StartsWith("Error Occured Opening Dat:\r\n", StringComparison.Ordinal), "缺失 DAT 的打开错误不正确");
+        Type coreText = _core.GetType("RomVaultCore.CoreText", true);
+        coreText.GetProperty("UICulture").SetValue(null, CultureInfo.GetCultureInfo("zh-Hans"));
+        Assert((string)coreText.GetMethod("DatError").Invoke(null, new object[] { "unknown {0}" }) == "unknown {0}", "未知 DAT 错误被改变");
+        Assert(((string)coreText.GetMethod("DatError").Invoke(null, new object[] { DatErrors[0] })).StartsWith("打开 DAT 文件时出错：\r\n", StringComparison.Ordinal), "打开 DAT 错误未汉化");
+        coreText.GetProperty("UICulture").SetValue(null, CultureInfo.GetCultureInfo("en"));
+        Console.WriteLine("DAT 输入：有效、空文件、无效类型及损坏 XML 的结果和错误回退通过");
+    }
+
+    private static void TestDatExport(string language, string directory)
+    {
+        object selected = FindNamedNode(Root(), "Synthetic");
+        Assert(selected != null, language + " 导出时找不到 Synthetic 目录");
+        Type converterType = _core.GetType("RomVaultCore.ReadDat.ExternalDatConverterTo", true);
+        Assembly datAssembly = Assembly.LoadFrom(Path.Combine(_appDirectory, "DATReader.dll"));
+        Type headerType = datAssembly.GetType("DATReader.DatStore.DatHeader", true);
+        MethodInfo write = datAssembly.GetType("DATReader.DatWriter.DatXMLWriter", true)
+            .GetMethod("WriteDat", new[] { typeof(string), headerType, typeof(bool) });
+        string[] outputs = new string[2];
+        for (int i = 0; i < outputs.Length; i++)
+        {
+            object converter = Activator.CreateInstance(converterType);
+            converterType.GetField("filterZIPs").SetValue(converter, i == 0);
+            converterType.GetField("filterFiles").SetValue(converter, i == 1);
+            object header = converterType.GetMethod("ConvertToExternalDat").Invoke(converter, new[] { selected });
+            string path = Path.Combine(directory, "export", i == 0 ? "archives.dat" : "files.dat");
+            write.Invoke(null, new object[] { path, header, false });
+            XDocument xml = XDocument.Load(path);
+            Assert(xml.Root.Name.LocalName == "datafile", language + " 导出 DAT 格式错误");
+            foreach (string filename in new[] { "present.bin", "missing.bin", "damaged.bin" })
+                Assert(xml.Descendants("rom").Any(element => (string)element.Attribute("name") == filename), language + " 导出 DAT 缺少 " + filename);
+            outputs[i] = File.ReadAllText(path);
+        }
+        if (_referenceDatExport == null)
+            _referenceDatExport = outputs[0];
+        else
+            Assert(outputs[0] == _referenceDatExport, language + " 导出 DAT 随界面语言发生变化");
+        Console.WriteLine(language + "：DAT 导出包含三个预期条目；ZIP/文件选项输出相同=" + (outputs[0] == outputs[1]));
+    }
+
+    private static void RecordDatError(string filename, string error)
+    {
+        DatErrorFiles.Add(filename);
+        DatErrors.Add(error);
+    }
+
     private static string TestRealFixture(string language, string fixture)
     {
         string directory = Path.Combine(_testDirectory, "FBNeo-" + language);
@@ -589,6 +705,21 @@ internal static class Program
                     if (name != "invalid-header.chd")
                         Assert(Convert.ToUInt32(args[3]) == 5 && args[4] is byte[] bytes && bytes.Length == 20, name + " CHD 版本或 SHA1 错误");
                     Console.WriteLine(Path.GetFileName(path) + (deep ? " 深检：" : " 头部：") + result + " 版本 " + args[3]);
+                }
+            }
+            string ikaruga = Path.Combine(chdDirectory, "ikaruga.chd");
+            if (File.Exists(ikaruga))
+            {
+                bool runDeep = Environment.GetEnvironmentVariable("RV_CHD_IKARUGA_DEEP") == "1";
+                foreach (bool deep in runDeep ? new[] { false, true } : new[] { false })
+                {
+                    using FileStream stream = File.OpenRead(ikaruga);
+                    object[] args = { stream, ikaruga, deep, null, null, null };
+                    object result = chd.GetMethod("CheckFile").Invoke(null, args);
+                    string sha1 = args[4] is byte[] bytes ? BitConverter.ToString(bytes).Replace("-", "") : "";
+                    Assert(result.ToString() == "CHDERR_NONE" && Convert.ToUInt32(args[3]) == 5 &&
+                        sha1.Equals("58a592ba217847808940608548a1bfdf0ae9e713", StringComparison.OrdinalIgnoreCase), "Ikaruga CHD 版本、状态或头部 SHA1 不正确");
+                    Console.WriteLine("Ikaruga CHD " + (deep ? "深检" : "头部") + "：" + result + "，版本 5，SHA1 " + sha1);
                 }
             }
             foreach (string name in new[] { "2048.chd", "parent-required.chd" })

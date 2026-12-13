@@ -25,7 +25,7 @@ namespace RomVaultCore.ReadDat
 
         private static void ReadError(string filename, string error)
         {
-            _thWrk.Report(new bgwShowError(filename, error));
+            _thWrk.Report(new bgwShowError(filename, CoreText.DatError(error)));
         }
 
 

@@ -20,4 +20,4 @@ tests\LocalizationSmoke\bin\Release\net10.0-windows\LocalizationSmoke.exe <应�
 
 再设置 `REAL_FULL_DAT=1` 可额外复制并导入完整 FBNeo Arcade DAT，然后扫描唯一放入的 `1941.zip`；检查导入总数的变化及 19 个成员，并在测试前后对比原 DAT、ZIP 与副本。这项检查需要额外空间，默认关闭。
 
-若系统提供 `7z`，脚本还会生成 ZIP/7Z 格式样本，检查正常数据的哈希以及损坏数据的浅扫、深扫和不支持方法。设置 `REAL_DATA_ROOT` 时会复制四个 CHD 演示样本，验证头部、深检、坏签名及构造的父盘依赖；未设置时会跳过 CHD 部分。
+若系统提供 `7z`，脚本还会生成 ZIP/7Z 格式样本，检查正常数据的哈希以及损坏数据的浅扫、深扫和不支持方法。设置 `REAL_DATA_ROOT` 时会复制四个 CHD 演示样本，验证头部、深检、坏签名及构造的父盘依赖，并检查真实 Ikaruga 单盘副本的头部；设置 `REAL_IKARUGA_DEEP=1` 可对该副本做深检。测试前后会比较原件和副本。未设置真实数据路径时跳过 CHD 部分。

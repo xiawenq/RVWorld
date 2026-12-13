@@ -77,4 +77,7 @@
   <data name="ArchiveError_ZipTrrntZipIncorrectDataStream" xml:space="preserve"><value>TorrentZip 的数据流不正确。</value></data>
   <data name="ArchiveError_ZipTrrntZipIncorrectDirectorySeparator" xml:space="preserve"><value>TorrentZip 的目录分隔符不正确。</value></data>
   <data name="ArchiveError_ZipUntested" xml:space="preserve"><value>压缩包尚未验证。</value></data>
+  <data name="InvalidDatFile" xml:space="preserve"><value>DAT 文件格式无效。</value></data>
+  <data name="DatOpeningError" xml:space="preserve"><value>打开 DAT 文件时出错：</value></data>
+  <data name="DatReadingError" xml:space="preserve"><value>读取 DAT 文件时出错：</value></data>
 </root>

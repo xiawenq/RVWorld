@@ -1,3 +1,4 @@
+using System;
 using System.Globalization;
 using System.Resources;
 using Compress;
@@ -31,6 +32,19 @@ namespace RomVaultCore
             if (result == ZipReturn.ZipGood)
                 return "";
             return Resources.GetString("ArchiveError_" + result, UICulture) ?? CompressUtils.ZipErrorMessageText(result);
+        }
+
+        public static string DatError(string error)
+        {
+            const string opening = "Error Occured Opening Dat:\r\n";
+            const string reading = "Error Occured Reading Dat:\r\n";
+            if (error == "Invalid DAT File")
+                return Get("InvalidDatFile");
+            if (error != null && error.StartsWith(opening, StringComparison.Ordinal))
+                return Get("DatOpeningError") + "\r\n" + error.Substring(opening.Length);
+            if (error != null && error.StartsWith(reading, StringComparison.Ordinal))
+                return Get("DatReadingError") + "\r\n" + error.Substring(reading.Length);
+            return error;
         }
     }
 }
